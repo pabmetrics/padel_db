@@ -1,0 +1,3033 @@
+{
+  "source": "padelapi",
+  "endpoint": "/tournaments/1234/matches",
+  "ingest_ts": "2026-12-07T19:12:24.603696+00:00",
+  "sha256": "50bdbea752f35343f81f0f369e24379bf2a0f1c0800dcf8e9aebd7f2dd2cd550",
+  "tournament": {
+    "id": 1234,
+    "name": "Cupra FIP Finals",
+    "country": "ES",
+    "level": "fip_finals",
+    "start_date": "2026-12-03",
+    "end_date": "2026-12-06"
+  },
+  "n_items": 30,
+  "items": [
+    {
+      "id": 15372,
+      "self": "/api/matches/15372",
+      "name": "Esbri/Bergamini - Mouriño/Sanchez",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 1,
+      "round_name": "Finals",
+      "index": 0,
+      "seeds": {
+        "team_1": "3",
+        "team_2": null
+      },
+      "played_at": "2026-12-06",
+      "schedule_label": "Not before 2:00 PM",
+      "scheduled_at": "2026-12-06T14:00:00+01:00",
+      "scheduled_at_local": "2026-12-06T14:00:00+01:00",
+      "court": "Central Court",
+      "court_order": 2,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "1",
+          "team_2": "6"
+        },
+        {
+          "team_1": "2",
+          "team_2": "6"
+        }
+      ],
+      "winner": "team_2",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 153,
+            "self": "/api/players/153",
+            "name": "Juanlu Esbri",
+            "short_name": "Esbri",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/juanlu-esbri.webp",
+            "connections": {
+              "pair": "/api/pairs/153-76"
+            }
+          },
+          {
+            "id": 76,
+            "self": "/api/players/76",
+            "name": "Lucas Bergamini",
+            "short_name": "Bergamini",
+            "nationality": "BR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/lucas-bergamini.webp",
+            "connections": {
+              "pair": "/api/pairs/153-76"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 107,
+            "self": "/api/players/107",
+            "name": "Federico Mouriño",
+            "short_name": "Mouriño",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/federico-mourino.webp",
+            "connections": {
+              "pair": "/api/pairs/107-252"
+            }
+          },
+          {
+            "id": 252,
+            "self": "/api/players/252",
+            "name": "Maxi Sanchez Blasco",
+            "short_name": "Sanchez",
+            "nationality": "AR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/maxi-sanchez-blasco.webp",
+            "connections": {
+              "pair": "/api/pairs/107-252"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-06T15:19:05+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15372/headtohead",
+        "stats": "/api/matches/15372/stats",
+        "live": "/api/matches/15372/live",
+        "prev": "/api/matches/15387"
+      }
+    },
+    {
+      "id": 15387,
+      "self": "/api/matches/15387",
+      "name": "Caldera/Goenaga - Velasco/Eugenio",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 1,
+      "round_name": "Finals",
+      "index": 0,
+      "seeds": {
+        "team_1": "1",
+        "team_2": "3"
+      },
+      "played_at": "2026-12-06",
+      "schedule_label": "Starting at 12:00 PM",
+      "scheduled_at": "2026-12-06T12:00:00+01:00",
+      "scheduled_at_local": "2026-12-06T12:00:00+01:00",
+      "court": "Central Court",
+      "court_order": 1,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "3",
+          "team_2": "6"
+        },
+        {
+          "team_1": "2",
+          "team_2": "6"
+        }
+      ],
+      "winner": "team_2",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 394,
+            "self": "/api/players/394",
+            "name": "Beatriz Caldera Sanchez",
+            "short_name": "Caldera",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/beatriz-caldera-sanchez.webp",
+            "connections": {
+              "pair": "/api/pairs/394-395"
+            }
+          },
+          {
+            "id": 395,
+            "self": "/api/players/395",
+            "name": "Carmen Goenaga Garcia",
+            "short_name": "Goenaga",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/carmen-goenaga-garcia.webp",
+            "connections": {
+              "pair": "/api/pairs/394-395"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 415,
+            "self": "/api/players/415",
+            "name": "Jimena Velasco Postiguillo",
+            "short_name": "Velasco",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/jimena-velasco-postiguillo.webp",
+            "connections": {
+              "pair": "/api/pairs/415-409"
+            }
+          },
+          {
+            "id": 409,
+            "self": "/api/players/409",
+            "name": "Raquel Eugenio Barrera",
+            "short_name": "Eugenio",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/raquel-eugenio-barrera.webp",
+            "connections": {
+              "pair": "/api/pairs/415-409"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-06T13:20:53+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15387/headtohead",
+        "stats": "/api/matches/15387/stats",
+        "live": "/api/matches/15387/live",
+        "next": "/api/matches/15372"
+      }
+    },
+    {
+      "id": 15370,
+      "self": "/api/matches/15370",
+      "name": "Aragon/Roglan - Esbri/Bergamini",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 2,
+      "round_name": "Semifinals",
+      "index": 0,
+      "seeds": {
+        "team_1": null,
+        "team_2": "3"
+      },
+      "played_at": "2026-12-05",
+      "schedule_label": "Estimated around 6:00 PM",
+      "scheduled_at": "2026-12-05T18:00:00+01:00",
+      "scheduled_at_local": "2026-12-05T18:00:00+01:00",
+      "court": "Central Court",
+      "court_order": 4,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "4",
+          "team_2": "6"
+        },
+        {
+          "team_1": "6",
+          "team_2": "4"
+        },
+        {
+          "team_1": "2",
+          "team_2": "6"
+        }
+      ],
+      "winner": "team_2",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 126,
+            "self": "/api/players/126",
+            "name": "Manuel Aragon Herrera",
+            "short_name": "Aragon",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/126-542"
+            }
+          },
+          {
+            "id": 542,
+            "self": "/api/players/542",
+            "name": "Albert Roglan Pons",
+            "short_name": "Roglan",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/126-542"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 153,
+            "self": "/api/players/153",
+            "name": "Juanlu Esbri",
+            "short_name": "Esbri",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/juanlu-esbri.webp",
+            "connections": {
+              "pair": "/api/pairs/153-76"
+            }
+          },
+          {
+            "id": 76,
+            "self": "/api/players/76",
+            "name": "Lucas Bergamini",
+            "short_name": "Bergamini",
+            "nationality": "BR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/lucas-bergamini.webp",
+            "connections": {
+              "pair": "/api/pairs/153-76"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-05T20:00:45+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15370/headtohead",
+        "stats": "/api/matches/15370/stats",
+        "live": "/api/matches/15370/live",
+        "prev": "/api/matches/15385"
+      }
+    },
+    {
+      "id": 15371,
+      "self": "/api/matches/15371",
+      "name": "Mouriño/Sanchez - Gonzalez/Alonso",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 2,
+      "round_name": "Semifinals",
+      "index": 1,
+      "seeds": {
+        "team_1": null,
+        "team_2": "2"
+      },
+      "played_at": "2026-12-05",
+      "schedule_label": "Estimated around 2:00 PM",
+      "scheduled_at": "2026-12-05T14:00:00+01:00",
+      "scheduled_at_local": "2026-12-05T14:00:00+01:00",
+      "court": "Central Court",
+      "court_order": 2,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "4",
+          "team_2": "6"
+        },
+        {
+          "team_1": "6",
+          "team_2": "2"
+        },
+        {
+          "team_1": "6",
+          "team_2": "4"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 107,
+            "self": "/api/players/107",
+            "name": "Federico Mouriño",
+            "short_name": "Mouriño",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/federico-mourino.webp",
+            "connections": {
+              "pair": "/api/pairs/107-252"
+            }
+          },
+          {
+            "id": 252,
+            "self": "/api/players/252",
+            "name": "Maxi Sanchez Blasco",
+            "short_name": "Sanchez",
+            "nationality": "AR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/maxi-sanchez-blasco.webp",
+            "connections": {
+              "pair": "/api/pairs/107-252"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 78,
+            "self": "/api/players/78",
+            "name": "Momo Gonzalez",
+            "short_name": "Gonzalez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/momo-gonzalez.webp",
+            "connections": {
+              "pair": "/api/pairs/78-101"
+            }
+          },
+          {
+            "id": 101,
+            "self": "/api/players/101",
+            "name": "Edu Alonso",
+            "short_name": "Alonso",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/edu-alonso.webp",
+            "connections": {
+              "pair": "/api/pairs/78-101"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-05T16:21:05+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15371/headtohead",
+        "stats": "/api/matches/15371/stats",
+        "live": "/api/matches/15371/live",
+        "prev": "/api/matches/15386",
+        "next": "/api/matches/15385"
+      }
+    },
+    {
+      "id": 15385,
+      "self": "/api/matches/15385",
+      "name": "Caldera/Goenaga - Fassio/Bidahorria",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 2,
+      "round_name": "Semifinals",
+      "index": 0,
+      "seeds": {
+        "team_1": "1",
+        "team_2": null
+      },
+      "played_at": "2026-12-05",
+      "schedule_label": "Estimated around 4:00 PM",
+      "scheduled_at": "2026-12-05T16:00:00+01:00",
+      "scheduled_at_local": "2026-12-05T16:00:00+01:00",
+      "court": "Central Court",
+      "court_order": 3,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "6",
+          "team_2": "2"
+        },
+        {
+          "team_1": "6",
+          "team_2": "1"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 394,
+            "self": "/api/players/394",
+            "name": "Beatriz Caldera Sanchez",
+            "short_name": "Caldera",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/beatriz-caldera-sanchez.webp",
+            "connections": {
+              "pair": "/api/pairs/394-395"
+            }
+          },
+          {
+            "id": 395,
+            "self": "/api/players/395",
+            "name": "Carmen Goenaga Garcia",
+            "short_name": "Goenaga",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/carmen-goenaga-garcia.webp",
+            "connections": {
+              "pair": "/api/pairs/394-395"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 440,
+            "self": "/api/players/440",
+            "name": "Martina Fassio Goyeneche",
+            "short_name": "Fassio",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/martina-fassio-goyeneche.webp",
+            "connections": {
+              "pair": "/api/pairs/440-451"
+            }
+          },
+          {
+            "id": 451,
+            "self": "/api/players/451",
+            "name": "Julieta Bidahorria",
+            "short_name": "Bidahorria",
+            "nationality": "AR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/julieta-evangelina-bidahorria.webp",
+            "connections": {
+              "pair": "/api/pairs/440-451"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-05T17:56:04+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15385/headtohead",
+        "stats": "/api/matches/15385/stats",
+        "live": "/api/matches/15385/live",
+        "prev": "/api/matches/15371",
+        "next": "/api/matches/15370"
+      }
+    },
+    {
+      "id": 15386,
+      "self": "/api/matches/15386",
+      "name": "Velasco/Eugenio - Iglesias/Montes",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 2,
+      "round_name": "Semifinals",
+      "index": 1,
+      "seeds": {
+        "team_1": "3",
+        "team_2": "5"
+      },
+      "played_at": "2026-12-05",
+      "schedule_label": "Starting at 12:00 PM",
+      "scheduled_at": "2026-12-05T12:00:00+01:00",
+      "scheduled_at_local": "2026-12-05T12:00:00+01:00",
+      "court": "Central Court",
+      "court_order": 1,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "7",
+          "team_2": "6(4)"
+        },
+        {
+          "team_1": "6",
+          "team_2": "4"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 415,
+            "self": "/api/players/415",
+            "name": "Jimena Velasco Postiguillo",
+            "short_name": "Velasco",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/jimena-velasco-postiguillo.webp",
+            "connections": {
+              "pair": "/api/pairs/415-409"
+            }
+          },
+          {
+            "id": 409,
+            "self": "/api/players/409",
+            "name": "Raquel Eugenio Barrera",
+            "short_name": "Eugenio",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/raquel-eugenio-barrera.webp",
+            "connections": {
+              "pair": "/api/pairs/415-409"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 430,
+            "self": "/api/players/430",
+            "name": "Victoria Iglesias Segador",
+            "short_name": "Iglesias",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/victoria-iglesias-segador.webp",
+            "connections": {
+              "pair": "/api/pairs/430-396"
+            }
+          },
+          {
+            "id": 396,
+            "self": "/api/players/396",
+            "name": "Jana Montes Cabruja",
+            "short_name": "Montes",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/jana-montes-cabruja.webp",
+            "connections": {
+              "pair": "/api/pairs/430-396"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-05T14:21:04+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15386/headtohead",
+        "stats": "/api/matches/15386/stats",
+        "live": "/api/matches/15386/live",
+        "next": "/api/matches/15371"
+      }
+    },
+    {
+      "id": 15366,
+      "self": "/api/matches/15366",
+      "name": "Nieto/Sanz - Aragon/Roglan",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 4,
+      "round_name": "Quarter",
+      "index": 0,
+      "seeds": {
+        "team_1": "1",
+        "team_2": null
+      },
+      "played_at": "2026-12-04",
+      "schedule_label": "Estimated around 6:00 PM",
+      "scheduled_at": "2026-12-04T18:00:00+01:00",
+      "scheduled_at_local": "2026-12-04T18:00:00+01:00",
+      "court": "Central Court",
+      "court_order": 5,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "4",
+          "team_2": "6"
+        },
+        {
+          "team_1": "4",
+          "team_2": "6"
+        }
+      ],
+      "winner": "team_2",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 90,
+            "self": "/api/players/90",
+            "name": "Jorge Nieto",
+            "short_name": "Nieto",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/jorge-nieto.webp",
+            "connections": {
+              "pair": "/api/pairs/90-79"
+            }
+          },
+          {
+            "id": 79,
+            "self": "/api/players/79",
+            "name": "Jon Sanz",
+            "short_name": "Sanz",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/jon-sanz.webp",
+            "connections": {
+              "pair": "/api/pairs/90-79"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 126,
+            "self": "/api/players/126",
+            "name": "Manuel Aragon Herrera",
+            "short_name": "Aragon",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/126-542"
+            }
+          },
+          {
+            "id": 542,
+            "self": "/api/players/542",
+            "name": "Albert Roglan Pons",
+            "short_name": "Roglan",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/126-542"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-04T19:51:03+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15366/headtohead",
+        "stats": "/api/matches/15366/stats",
+        "live": "/api/matches/15366/live",
+        "prev": "/api/matches/15381",
+        "next": "/api/matches/15367"
+      }
+    },
+    {
+      "id": 15367,
+      "self": "/api/matches/15367",
+      "name": "Zamora/Sintes - Esbri/Bergamini",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 4,
+      "round_name": "Quarter",
+      "index": 1,
+      "seeds": {
+        "team_1": null,
+        "team_2": "3"
+      },
+      "played_at": "2026-12-04",
+      "schedule_label": "Estimated around 8:00 PM",
+      "scheduled_at": "2026-12-04T20:00:00+01:00",
+      "scheduled_at_local": "2026-12-04T20:00:00+01:00",
+      "court": "Central Court",
+      "court_order": 6,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "6(4)",
+          "team_2": "7"
+        },
+        {
+          "team_1": "3",
+          "team_2": "6"
+        }
+      ],
+      "winner": "team_2",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 181,
+            "self": "/api/players/181",
+            "name": "Juan Zamora Perez",
+            "short_name": "Zamora",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/181-129"
+            }
+          },
+          {
+            "id": 129,
+            "self": "/api/players/129",
+            "name": "Marc Sintes Villalonga",
+            "short_name": "Sintes",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/marc-sintes-villalonga.webp",
+            "connections": {
+              "pair": "/api/pairs/181-129"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 153,
+            "self": "/api/players/153",
+            "name": "Juanlu Esbri",
+            "short_name": "Esbri",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/juanlu-esbri.webp",
+            "connections": {
+              "pair": "/api/pairs/153-76"
+            }
+          },
+          {
+            "id": 76,
+            "self": "/api/players/76",
+            "name": "Lucas Bergamini",
+            "short_name": "Bergamini",
+            "nationality": "BR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/lucas-bergamini.webp",
+            "connections": {
+              "pair": "/api/pairs/153-76"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-04T21:36:04+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15367/headtohead",
+        "stats": "/api/matches/15367/stats",
+        "live": "/api/matches/15367/live",
+        "prev": "/api/matches/15366"
+      }
+    },
+    {
+      "id": 15368,
+      "self": "/api/matches/15368",
+      "name": "Mouriño/Sanchez - Hernandez/Castaño",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 4,
+      "round_name": "Quarter",
+      "index": 2,
+      "seeds": {
+        "team_1": null,
+        "team_2": null
+      },
+      "played_at": "2026-12-04",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": "Court 2",
+      "court_order": 2,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "6",
+          "team_2": "2"
+        },
+        {
+          "team_1": "6",
+          "team_2": "1"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 107,
+            "self": "/api/players/107",
+            "name": "Federico Mouriño",
+            "short_name": "Mouriño",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/federico-mourino.webp",
+            "connections": {
+              "pair": "/api/pairs/107-252"
+            }
+          },
+          {
+            "id": 252,
+            "self": "/api/players/252",
+            "name": "Maxi Sanchez Blasco",
+            "short_name": "Sanchez",
+            "nationality": "AR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/maxi-sanchez-blasco.webp",
+            "connections": {
+              "pair": "/api/pairs/107-252"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 157,
+            "self": "/api/players/157",
+            "name": "Pol Hernandez",
+            "short_name": "Hernandez",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/pol-hernandez.webp",
+            "connections": {
+              "pair": "/api/pairs/157-49"
+            }
+          },
+          {
+            "id": 49,
+            "self": "/api/players/49",
+            "name": "Manuel Castaño",
+            "short_name": "Castaño",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/manuel-castano-salguero.webp",
+            "connections": {
+              "pair": "/api/pairs/157-49"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-04T13:42:14+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15368/headtohead",
+        "stats": "/api/matches/15368/stats",
+        "live": "/api/matches/15368/live",
+        "prev": "/api/matches/15384"
+      }
+    },
+    {
+      "id": 15369,
+      "self": "/api/matches/15369",
+      "name": "Geens/Guichard - Gonzalez/Alonso",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 4,
+      "round_name": "Quarter",
+      "index": 3,
+      "seeds": {
+        "team_1": null,
+        "team_2": "2"
+      },
+      "played_at": "2026-12-04",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": "Central Court",
+      "court_order": 2,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "6",
+          "team_2": "4"
+        },
+        {
+          "team_1": "2",
+          "team_2": "6"
+        },
+        {
+          "team_1": "2",
+          "team_2": "6"
+        }
+      ],
+      "winner": "team_2",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 122,
+            "self": "/api/players/122",
+            "name": "Clement Geens",
+            "short_name": "Geens",
+            "nationality": "BE",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/clement-geens.webp",
+            "connections": {
+              "pair": "/api/pairs/122-281"
+            }
+          },
+          {
+            "id": 281,
+            "self": "/api/players/281",
+            "name": "Dylan Guichard",
+            "short_name": "Guichard",
+            "nationality": "FR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/dylan-guichard.webp",
+            "connections": {
+              "pair": "/api/pairs/122-281"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 78,
+            "self": "/api/players/78",
+            "name": "Momo Gonzalez",
+            "short_name": "Gonzalez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/momo-gonzalez.webp",
+            "connections": {
+              "pair": "/api/pairs/78-101"
+            }
+          },
+          {
+            "id": 101,
+            "self": "/api/players/101",
+            "name": "Edu Alonso",
+            "short_name": "Alonso",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/edu-alonso.webp",
+            "connections": {
+              "pair": "/api/pairs/78-101"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-04T13:30:34+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15369/headtohead",
+        "stats": "/api/matches/15369/stats",
+        "live": "/api/matches/15369/live",
+        "prev": "/api/matches/15383",
+        "next": "/api/matches/15382"
+      }
+    },
+    {
+      "id": 15381,
+      "self": "/api/matches/15381",
+      "name": "Caldera/Goenaga - Perez/Lobo",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 4,
+      "round_name": "Quarter",
+      "index": 0,
+      "seeds": {
+        "team_1": "1",
+        "team_2": null
+      },
+      "played_at": "2026-12-04",
+      "schedule_label": "Not before 4:00 PM",
+      "scheduled_at": "2026-12-04T16:00:00+01:00",
+      "scheduled_at_local": "2026-12-04T16:00:00+01:00",
+      "court": "Central Court",
+      "court_order": 4,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "4",
+          "team_2": "6"
+        },
+        {
+          "team_1": "6",
+          "team_2": "3"
+        },
+        {
+          "team_1": "6",
+          "team_2": "2"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 394,
+            "self": "/api/players/394",
+            "name": "Beatriz Caldera Sanchez",
+            "short_name": "Caldera",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/beatriz-caldera-sanchez.webp",
+            "connections": {
+              "pair": "/api/pairs/394-395"
+            }
+          },
+          {
+            "id": 395,
+            "self": "/api/players/395",
+            "name": "Carmen Goenaga Garcia",
+            "short_name": "Goenaga",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/carmen-goenaga-garcia.webp",
+            "connections": {
+              "pair": "/api/pairs/394-395"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 453,
+            "self": "/api/players/453",
+            "name": "Agueda Perez Ortiz",
+            "short_name": "Perez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/agueda-perez-ortiz.webp",
+            "connections": {
+              "pair": "/api/pairs/453-456"
+            }
+          },
+          {
+            "id": 456,
+            "self": "/api/players/456",
+            "name": "Marina Lobo",
+            "short_name": "Lobo",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/marina-lobo.webp",
+            "connections": {
+              "pair": "/api/pairs/453-456"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-04T18:21:05+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15381/headtohead",
+        "stats": "/api/matches/15381/stats",
+        "live": "/api/matches/15381/live",
+        "prev": "/api/matches/15382",
+        "next": "/api/matches/15366"
+      }
+    },
+    {
+      "id": 15382,
+      "self": "/api/matches/15382",
+      "name": "Fassio/Bidahorria - Escacena/Osoro",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 4,
+      "round_name": "Quarter",
+      "index": 1,
+      "seeds": {
+        "team_1": null,
+        "team_2": "4"
+      },
+      "played_at": "2026-12-04",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": "Central Court",
+      "court_order": 3,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "6",
+          "team_2": "3"
+        },
+        {
+          "team_1": "6",
+          "team_2": "3"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 440,
+            "self": "/api/players/440",
+            "name": "Martina Fassio Goyeneche",
+            "short_name": "Fassio",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/martina-fassio-goyeneche.webp",
+            "connections": {
+              "pair": "/api/pairs/440-451"
+            }
+          },
+          {
+            "id": 451,
+            "self": "/api/players/451",
+            "name": "Julieta Bidahorria",
+            "short_name": "Bidahorria",
+            "nationality": "AR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/julieta-evangelina-bidahorria.webp",
+            "connections": {
+              "pair": "/api/pairs/440-451"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 661,
+            "self": "/api/players/661",
+            "name": "Claudia Escacena Montero",
+            "short_name": "Escacena",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/661-406"
+            }
+          },
+          {
+            "id": 406,
+            "self": "/api/players/406",
+            "name": "Aranzazu Osoro Ulrich",
+            "short_name": "Osoro",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/aranzazu-osoro-ulrich.webp",
+            "connections": {
+              "pair": "/api/pairs/661-406"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-04T15:06:05+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15382/headtohead",
+        "stats": "/api/matches/15382/stats",
+        "live": "/api/matches/15382/live",
+        "prev": "/api/matches/15369",
+        "next": "/api/matches/15381"
+      }
+    },
+    {
+      "id": 15383,
+      "self": "/api/matches/15383",
+      "name": "Velasco/Eugenio - Sainz/Manquillo",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 4,
+      "round_name": "Quarter",
+      "index": 2,
+      "seeds": {
+        "team_1": "3",
+        "team_2": null
+      },
+      "played_at": "2026-12-04",
+      "schedule_label": "Starting at 10:00 AM",
+      "scheduled_at": "2026-12-04T10:00:00+01:00",
+      "scheduled_at_local": "2026-12-04T10:00:00+01:00",
+      "court": "Central Court",
+      "court_order": 1,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "6",
+          "team_2": "0"
+        },
+        {
+          "team_1": "6",
+          "team_2": "3"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 415,
+            "self": "/api/players/415",
+            "name": "Jimena Velasco Postiguillo",
+            "short_name": "Velasco",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/jimena-velasco-postiguillo.webp",
+            "connections": {
+              "pair": "/api/pairs/415-409"
+            }
+          },
+          {
+            "id": 409,
+            "self": "/api/players/409",
+            "name": "Raquel Eugenio Barrera",
+            "short_name": "Eugenio",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/raquel-eugenio-barrera.webp",
+            "connections": {
+              "pair": "/api/pairs/415-409"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 400,
+            "self": "/api/players/400",
+            "name": "Lucia Sainz Pelegri",
+            "short_name": "Sainz",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/lucia-sainz-pelegri.webp",
+            "connections": {
+              "pair": "/api/pairs/400-464"
+            }
+          },
+          {
+            "id": 464,
+            "self": "/api/players/464",
+            "name": "Letizia Manquillo Alarza",
+            "short_name": "Manquillo",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/letizia-maria-manquillo-alarza.webp",
+            "connections": {
+              "pair": "/api/pairs/400-464"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-04T11:28:36+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15383/headtohead",
+        "stats": "/api/matches/15383/stats",
+        "live": "/api/matches/15383/live",
+        "next": "/api/matches/15369"
+      }
+    },
+    {
+      "id": 15384,
+      "self": "/api/matches/15384",
+      "name": "Borrero/Marchetti - Iglesias/Montes",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 4,
+      "round_name": "Quarter",
+      "index": 3,
+      "seeds": {
+        "team_1": null,
+        "team_2": "5"
+      },
+      "played_at": "2026-12-04",
+      "schedule_label": "Starting at 10:00 AM",
+      "scheduled_at": "2026-12-04T10:00:00+01:00",
+      "scheduled_at_local": "2026-12-04T10:00:00+01:00",
+      "court": "Court 2",
+      "court_order": 1,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "1",
+          "team_2": "6"
+        },
+        {
+          "team_1": "7",
+          "team_2": "5"
+        },
+        {
+          "team_1": "3",
+          "team_2": "6"
+        }
+      ],
+      "winner": "team_2",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 454,
+            "self": "/api/players/454",
+            "name": "Marta Borrero",
+            "short_name": "Borrero",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/marta-borrero.webp",
+            "connections": {
+              "pair": "/api/pairs/454-449"
+            }
+          },
+          {
+            "id": 449,
+            "self": "/api/players/449",
+            "name": "Giorgia Marchetti",
+            "short_name": "Marchetti",
+            "nationality": "IT",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/giorgia-marchetti.webp",
+            "connections": {
+              "pair": "/api/pairs/454-449"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 430,
+            "self": "/api/players/430",
+            "name": "Victoria Iglesias Segador",
+            "short_name": "Iglesias",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/victoria-iglesias-segador.webp",
+            "connections": {
+              "pair": "/api/pairs/430-396"
+            }
+          },
+          {
+            "id": 396,
+            "self": "/api/players/396",
+            "name": "Jana Montes Cabruja",
+            "short_name": "Montes",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/jana-montes-cabruja.webp",
+            "connections": {
+              "pair": "/api/pairs/430-396"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-04T12:27:13+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15384/headtohead",
+        "stats": "/api/matches/15384/stats",
+        "live": "/api/matches/15384/live",
+        "next": "/api/matches/15368"
+      }
+    },
+    {
+      "id": 15358,
+      "self": "/api/matches/15358",
+      "name": "Nieto/Sanz - Sans/Insa",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 0,
+      "seeds": {
+        "team_1": "1",
+        "team_2": "WC"
+      },
+      "played_at": "2026-12-03",
+      "schedule_label": "Not before 5:00 PM",
+      "scheduled_at": "2026-12-03T17:00:00+01:00",
+      "scheduled_at_local": "2026-12-03T17:00:00+01:00",
+      "court": "Central Court",
+      "court_order": 6,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "6",
+          "team_2": "4"
+        },
+        {
+          "team_1": "6",
+          "team_2": "0"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 90,
+            "self": "/api/players/90",
+            "name": "Jorge Nieto",
+            "short_name": "Nieto",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/jorge-nieto.webp",
+            "connections": {
+              "pair": "/api/pairs/90-79"
+            }
+          },
+          {
+            "id": 79,
+            "self": "/api/players/79",
+            "name": "Jon Sanz",
+            "short_name": "Sanz",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/jon-sanz.webp",
+            "connections": {
+              "pair": "/api/pairs/90-79"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 158,
+            "self": "/api/players/158",
+            "name": "Anton Sans",
+            "short_name": "Sans",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/anton-sans.webp",
+            "connections": {
+              "pair": "/api/pairs/158-254"
+            }
+          },
+          {
+            "id": 254,
+            "self": "/api/players/254",
+            "name": "Ferran Insa Sotillo",
+            "short_name": "Insa",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/ferran-insa-sotillo.webp",
+            "connections": {
+              "pair": "/api/pairs/158-254"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-04T07:55:03+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15358/headtohead",
+        "stats": "/api/matches/15358/stats",
+        "live": "/api/matches/15358/live",
+        "prev": "/api/matches/15376",
+        "next": "/api/matches/15373"
+      }
+    },
+    {
+      "id": 15359,
+      "self": "/api/matches/15359",
+      "name": "Aragon/Roglan - Gonzalez/Garcia",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 1,
+      "seeds": {
+        "team_1": null,
+        "team_2": null
+      },
+      "played_at": "2026-12-03",
+      "schedule_label": "Not before 5:00 PM",
+      "scheduled_at": "2026-12-03T17:00:00+01:00",
+      "scheduled_at_local": "2026-12-03T17:00:00+01:00",
+      "court": "Court 2",
+      "court_order": 6,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "7",
+          "team_2": "6(5)"
+        },
+        {
+          "team_1": "6(5)",
+          "team_2": "7"
+        },
+        {
+          "team_1": "7",
+          "team_2": "6(5)"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 126,
+            "self": "/api/players/126",
+            "name": "Manuel Aragon Herrera",
+            "short_name": "Aragon",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/126-542"
+            }
+          },
+          {
+            "id": 542,
+            "self": "/api/players/542",
+            "name": "Albert Roglan Pons",
+            "short_name": "Roglan",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/126-542"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 722,
+            "self": "/api/players/722",
+            "name": "Marcos Gonzalez Blanco",
+            "short_name": "Gonzalez",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/marcos-gonzalez-blanco.webp",
+            "connections": {
+              "pair": "/api/pairs/722-741"
+            }
+          },
+          {
+            "id": 741,
+            "self": "/api/players/741",
+            "name": "Diego Garcia",
+            "short_name": "Garcia",
+            "nationality": "MX",
+            "side": null,
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/722-741"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-04T07:55:03+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15359/headtohead",
+        "stats": "/api/matches/15359/stats",
+        "live": "/api/matches/15359/live",
+        "prev": "/api/matches/15375",
+        "next": "/api/matches/15374"
+      }
+    },
+    {
+      "id": 15360,
+      "self": "/api/matches/15360",
+      "name": "Sintes/Zamora - Dominguez/Ortega",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 2,
+      "seeds": {
+        "team_1": null,
+        "team_2": "ALT"
+      },
+      "played_at": "2026-12-03",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": "Court 2",
+      "court_order": 8,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "7",
+          "team_2": "6(10)"
+        },
+        {
+          "team_1": "7",
+          "team_2": "6(8)"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 129,
+            "self": "/api/players/129",
+            "name": "Marc Sintes Villalonga",
+            "short_name": "Sintes",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/marc-sintes-villalonga.webp",
+            "connections": {
+              "pair": "/api/pairs/129-181"
+            }
+          },
+          {
+            "id": 181,
+            "self": "/api/players/181",
+            "name": "Juan Zamora Perez",
+            "short_name": "Zamora",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/129-181"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 1,
+            "self": "/api/players/1",
+            "name": "Facundo Dominguez",
+            "short_name": "Dominguez",
+            "nationality": "IT",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/facundo-dominguez.webp",
+            "connections": {
+              "pair": "/api/pairs/1-205"
+            }
+          },
+          {
+            "id": 205,
+            "self": "/api/players/205",
+            "name": "Mario Ortega",
+            "short_name": "Ortega",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/mario-ortega.webp",
+            "connections": {
+              "pair": "/api/pairs/1-205"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-04T07:55:04+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15360/headtohead",
+        "stats": "/api/matches/15360/stats",
+        "live": "/api/matches/15360/live",
+        "prev": "/api/matches/15374"
+      }
+    },
+    {
+      "id": 15361,
+      "self": "/api/matches/15361",
+      "name": "Montiel/Santigosa - Esbri/Bergamini",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 3,
+      "seeds": {
+        "team_1": null,
+        "team_2": "3"
+      },
+      "played_at": "2026-12-03",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": "Central Court",
+      "court_order": 8,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "6",
+          "team_2": "4"
+        },
+        {
+          "team_1": "3",
+          "team_2": "6"
+        },
+        {
+          "team_1": "5",
+          "team_2": "7"
+        }
+      ],
+      "winner": "team_2",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 228,
+            "self": "/api/players/228",
+            "name": "Alvaro Montiel Caruso",
+            "short_name": "Montiel",
+            "nationality": "IT",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/alvaro-montiel-caruso.webp",
+            "connections": {
+              "pair": "/api/pairs/228-198"
+            }
+          },
+          {
+            "id": 198,
+            "self": "/api/players/198",
+            "name": "Daniel Santigosa",
+            "short_name": "Santigosa",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/228-198"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 153,
+            "self": "/api/players/153",
+            "name": "Juanlu Esbri",
+            "short_name": "Esbri",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/juanlu-esbri.webp",
+            "connections": {
+              "pair": "/api/pairs/153-76"
+            }
+          },
+          {
+            "id": 76,
+            "self": "/api/players/76",
+            "name": "Lucas Bergamini",
+            "short_name": "Bergamini",
+            "nationality": "BR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/lucas-bergamini.webp",
+            "connections": {
+              "pair": "/api/pairs/153-76"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-04T07:55:03+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15361/headtohead",
+        "stats": "/api/matches/15361/stats",
+        "live": "/api/matches/15361/live",
+        "prev": "/api/matches/15373"
+      }
+    },
+    {
+      "id": 15362,
+      "self": "/api/matches/15362",
+      "name": "Abbate/Garcia - Mouriño/Sanchez",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 4,
+      "seeds": {
+        "team_1": "4",
+        "team_2": null
+      },
+      "played_at": "2026-12-03",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": "Court 2",
+      "court_order": 4,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "2",
+          "team_2": "6"
+        },
+        {
+          "team_1": "4",
+          "team_2": "6"
+        }
+      ],
+      "winner": "team_2",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 284,
+            "self": "/api/players/284",
+            "name": "Flavio Abbate",
+            "short_name": "Abbate",
+            "nationality": "IT",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/flavio-abbate.webp",
+            "connections": {
+              "pair": "/api/pairs/284-71"
+            }
+          },
+          {
+            "id": 71,
+            "self": "/api/players/71",
+            "name": "Javier Garcia",
+            "short_name": "Garcia",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/javier-garcia.webp",
+            "connections": {
+              "pair": "/api/pairs/284-71"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 107,
+            "self": "/api/players/107",
+            "name": "Federico Mouriño",
+            "short_name": "Mouriño",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/federico-mourino.webp",
+            "connections": {
+              "pair": "/api/pairs/107-252"
+            }
+          },
+          {
+            "id": 252,
+            "self": "/api/players/252",
+            "name": "Maxi Sanchez Blasco",
+            "short_name": "Sanchez",
+            "nationality": "AR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/maxi-sanchez-blasco.webp",
+            "connections": {
+              "pair": "/api/pairs/107-252"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-04T07:55:03+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15362/headtohead",
+        "stats": "/api/matches/15362/stats",
+        "live": "/api/matches/15362/live",
+        "prev": "/api/matches/15379",
+        "next": "/api/matches/15375"
+      }
+    },
+    {
+      "id": 15363,
+      "self": "/api/matches/15363",
+      "name": "Hernandez/Castaño - Rodriguez/Garcia",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 5,
+      "seeds": {
+        "team_1": null,
+        "team_2": null
+      },
+      "played_at": "2026-12-03",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": "Court 2",
+      "court_order": 2,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "6",
+          "team_2": "3"
+        },
+        {
+          "team_1": "6",
+          "team_2": "4"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 157,
+            "self": "/api/players/157",
+            "name": "Pol Hernandez",
+            "short_name": "Hernandez",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/pol-hernandez.webp",
+            "connections": {
+              "pair": "/api/pairs/157-49"
+            }
+          },
+          {
+            "id": 49,
+            "self": "/api/players/49",
+            "name": "Manuel Castaño",
+            "short_name": "Castaño",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/manuel-castano-salguero.webp",
+            "connections": {
+              "pair": "/api/pairs/157-49"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 47,
+            "self": "/api/players/47",
+            "name": "Alonso Rodriguez Martinez",
+            "short_name": "Rodriguez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/alonso-rodriguez-martinez.webp",
+            "connections": {
+              "pair": "/api/pairs/47-199"
+            }
+          },
+          {
+            "id": 199,
+            "self": "/api/players/199",
+            "name": "Pablo Garcia",
+            "short_name": "Garcia",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/pablo-garcia-rodrigo.webp",
+            "connections": {
+              "pair": "/api/pairs/47-199"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-04T07:55:03+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15363/headtohead",
+        "stats": "/api/matches/15363/stats",
+        "live": "/api/matches/15363/live",
+        "prev": "/api/matches/15378",
+        "next": "/api/matches/15379"
+      }
+    },
+    {
+      "id": 15364,
+      "self": "/api/matches/15364",
+      "name": "Barahona/Piotto - Geens/Guichard",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 6,
+      "seeds": {
+        "team_1": null,
+        "team_2": null
+      },
+      "played_at": "2026-12-03",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": "Central Court",
+      "court_order": 2,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "3",
+          "team_2": "6"
+        },
+        {
+          "team_1": "5",
+          "team_2": "7"
+        }
+      ],
+      "winner": "team_2",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 70,
+            "self": "/api/players/70",
+            "name": "Javier Barahona",
+            "short_name": "Barahona",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/javier-barahona.webp",
+            "connections": {
+              "pair": "/api/pairs/70-74"
+            }
+          },
+          {
+            "id": 74,
+            "self": "/api/players/74",
+            "name": "Ignacio Piotto",
+            "short_name": "Piotto",
+            "nationality": "AR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/ignacio-piotto.webp",
+            "connections": {
+              "pair": "/api/pairs/70-74"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 122,
+            "self": "/api/players/122",
+            "name": "Clement Geens",
+            "short_name": "Geens",
+            "nationality": "BE",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/clement-geens.webp",
+            "connections": {
+              "pair": "/api/pairs/122-281"
+            }
+          },
+          {
+            "id": 281,
+            "self": "/api/players/281",
+            "name": "Dylan Guichard",
+            "short_name": "Guichard",
+            "nationality": "FR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/dylan-guichard.webp",
+            "connections": {
+              "pair": "/api/pairs/122-281"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-04T07:55:03+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15364/headtohead",
+        "stats": "/api/matches/15364/stats",
+        "live": "/api/matches/15364/live",
+        "prev": "/api/matches/15377",
+        "next": "/api/matches/15380"
+      }
+    },
+    {
+      "id": 15365,
+      "self": "/api/matches/15365",
+      "name": "Pineda/Fdz Lancha - Gonzalez/Alonso",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 7,
+      "seeds": {
+        "team_1": "ALT",
+        "team_2": "2"
+      },
+      "played_at": "2026-12-03",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": "Central Court",
+      "court_order": 4,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "3",
+          "team_2": "6"
+        },
+        {
+          "team_1": "3",
+          "team_2": "6"
+        }
+      ],
+      "winner": "team_2",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 380,
+            "self": "/api/players/380",
+            "name": "Santiago Jose Pineda Cabello",
+            "short_name": "Pineda",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/380-146"
+            }
+          },
+          {
+            "id": 146,
+            "self": "/api/players/146",
+            "name": "Andres Fdz Lancha",
+            "short_name": "Fdz Lancha",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/andres-fdz-lancha.webp",
+            "connections": {
+              "pair": "/api/pairs/380-146"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 78,
+            "self": "/api/players/78",
+            "name": "Momo Gonzalez",
+            "short_name": "Gonzalez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/momo-gonzalez.webp",
+            "connections": {
+              "pair": "/api/pairs/78-101"
+            }
+          },
+          {
+            "id": 101,
+            "self": "/api/players/101",
+            "name": "Edu Alonso",
+            "short_name": "Alonso",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/edu-alonso.webp",
+            "connections": {
+              "pair": "/api/pairs/78-101"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-04T07:55:03+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15365/headtohead",
+        "stats": "/api/matches/15365/stats",
+        "live": "/api/matches/15365/live",
+        "prev": "/api/matches/15380",
+        "next": "/api/matches/15376"
+      }
+    },
+    {
+      "id": 15373,
+      "self": "/api/matches/15373",
+      "name": "Caldera/Goenaga - Vano/Castillon",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 0,
+      "seeds": {
+        "team_1": "1",
+        "team_2": null
+      },
+      "played_at": "2026-12-03",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": "Central Court",
+      "court_order": 7,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "6",
+          "team_2": "3"
+        },
+        {
+          "team_1": "7",
+          "team_2": "6(3)"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 394,
+            "self": "/api/players/394",
+            "name": "Beatriz Caldera Sanchez",
+            "short_name": "Caldera",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/beatriz-caldera-sanchez.webp",
+            "connections": {
+              "pair": "/api/pairs/394-395"
+            }
+          },
+          {
+            "id": 395,
+            "self": "/api/players/395",
+            "name": "Carmen Goenaga Garcia",
+            "short_name": "Goenaga",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/carmen-goenaga-garcia.webp",
+            "connections": {
+              "pair": "/api/pairs/394-395"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 444,
+            "self": "/api/players/444",
+            "name": "Lorena Vano",
+            "short_name": "Vano",
+            "nationality": "IT",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/lorena-vano.webp",
+            "connections": {
+              "pair": "/api/pairs/444-511"
+            }
+          },
+          {
+            "id": 511,
+            "self": "/api/players/511",
+            "name": "Carmen Castillon Gamez",
+            "short_name": "Castillon",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/carmen-castillon-gamez.webp",
+            "connections": {
+              "pair": "/api/pairs/444-511"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-04T07:55:03+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15373/headtohead",
+        "stats": "/api/matches/15373/stats",
+        "live": "/api/matches/15373/live",
+        "prev": "/api/matches/15358",
+        "next": "/api/matches/15361"
+      }
+    },
+    {
+      "id": 15374,
+      "self": "/api/matches/15374",
+      "name": "Castello/Rodriguez - Perez/Lobo",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 1,
+      "seeds": {
+        "team_1": null,
+        "team_2": null
+      },
+      "played_at": "2026-12-03",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": "Court 2",
+      "court_order": 7,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "2",
+          "team_2": "6"
+        },
+        {
+          "team_1": "5",
+          "team_2": "7"
+        }
+      ],
+      "winner": "team_2",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 416,
+            "self": "/api/players/416",
+            "name": "Jessica Castello Lopez",
+            "short_name": "Castello",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/jessica-castello-lopez.webp",
+            "connections": {
+              "pair": "/api/pairs/416-426"
+            }
+          },
+          {
+            "id": 426,
+            "self": "/api/players/426",
+            "name": "Maria Eulalia Rodriguez Abajo",
+            "short_name": "Rodriguez",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/maria-eulalia-rodriguez-abajo.webp",
+            "connections": {
+              "pair": "/api/pairs/416-426"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 453,
+            "self": "/api/players/453",
+            "name": "Agueda Perez Ortiz",
+            "short_name": "Perez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/agueda-perez-ortiz.webp",
+            "connections": {
+              "pair": "/api/pairs/453-456"
+            }
+          },
+          {
+            "id": 456,
+            "self": "/api/players/456",
+            "name": "Marina Lobo",
+            "short_name": "Lobo",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/marina-lobo.webp",
+            "connections": {
+              "pair": "/api/pairs/453-456"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-04T07:55:03+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15374/headtohead",
+        "stats": "/api/matches/15374/stats",
+        "live": "/api/matches/15374/live",
+        "prev": "/api/matches/15359",
+        "next": "/api/matches/15360"
+      }
+    },
+    {
+      "id": 15375,
+      "self": "/api/matches/15375",
+      "name": "Fassio/Bidahorria - Lopez/Martinez",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 2,
+      "seeds": {
+        "team_1": null,
+        "team_2": null
+      },
+      "played_at": "2026-12-03",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": "Court 2",
+      "court_order": 5,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "6",
+          "team_2": "2"
+        },
+        {
+          "team_1": "7",
+          "team_2": "5"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 440,
+            "self": "/api/players/440",
+            "name": "Martina Fassio Goyeneche",
+            "short_name": "Fassio",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/martina-fassio-goyeneche.webp",
+            "connections": {
+              "pair": "/api/pairs/440-451"
+            }
+          },
+          {
+            "id": 451,
+            "self": "/api/players/451",
+            "name": "Julieta Bidahorria",
+            "short_name": "Bidahorria",
+            "nationality": "AR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/julieta-evangelina-bidahorria.webp",
+            "connections": {
+              "pair": "/api/pairs/440-451"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 481,
+            "self": "/api/players/481",
+            "name": "Natividad Lopez Diaz",
+            "short_name": "Lopez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/natividad-lopez-diaz.webp",
+            "connections": {
+              "pair": "/api/pairs/481-492"
+            }
+          },
+          {
+            "id": 492,
+            "self": "/api/players/492",
+            "name": "Aida Martinez Sanjuan",
+            "short_name": "Martinez",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/aida-martinez-sanjuan.webp",
+            "connections": {
+              "pair": "/api/pairs/481-492"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-04T07:55:03+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15375/headtohead",
+        "stats": "/api/matches/15375/stats",
+        "live": "/api/matches/15375/live",
+        "prev": "/api/matches/15362",
+        "next": "/api/matches/15359"
+      }
+    },
+    {
+      "id": 15376,
+      "self": "/api/matches/15376",
+      "name": "Santos/Navarro - Escacena/Osoro",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 3,
+      "seeds": {
+        "team_1": null,
+        "team_2": "4"
+      },
+      "played_at": "2026-12-03",
+      "schedule_label": "Not before 3:00 PM",
+      "scheduled_at": "2026-12-03T15:00:00+01:00",
+      "scheduled_at_local": "2026-12-03T15:00:00+01:00",
+      "court": "Central Court",
+      "court_order": 5,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "4",
+          "team_2": "6"
+        },
+        {
+          "team_1": "1",
+          "team_2": "6"
+        }
+      ],
+      "winner": "team_2",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 688,
+            "self": "/api/players/688",
+            "name": "Clarinha Santos",
+            "short_name": "Santos",
+            "nationality": "PT",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/688-421"
+            }
+          },
+          {
+            "id": 421,
+            "self": "/api/players/421",
+            "name": "Teresa Navarro Lopez-Barajas",
+            "short_name": "Navarro",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/teresa-navarro-lopez-barajas.webp",
+            "connections": {
+              "pair": "/api/pairs/688-421"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 661,
+            "self": "/api/players/661",
+            "name": "Claudia Escacena Montero",
+            "short_name": "Escacena",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/661-406"
+            }
+          },
+          {
+            "id": 406,
+            "self": "/api/players/406",
+            "name": "Aranzazu Osoro Ulrich",
+            "short_name": "Osoro",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/aranzazu-osoro-ulrich.webp",
+            "connections": {
+              "pair": "/api/pairs/661-406"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-04T07:55:03+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15376/headtohead",
+        "stats": "/api/matches/15376/stats",
+        "live": "/api/matches/15376/live",
+        "prev": "/api/matches/15365",
+        "next": "/api/matches/15358"
+      }
+    },
+    {
+      "id": 15377,
+      "self": "/api/matches/15377",
+      "name": "Velasco/Eugenio - Dominguez/Bellver",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 4,
+      "seeds": {
+        "team_1": "3",
+        "team_2": null
+      },
+      "played_at": "2026-12-03",
+      "schedule_label": "Starting at 9:00 AM",
+      "scheduled_at": "2026-12-03T09:00:00+01:00",
+      "scheduled_at_local": "2026-12-03T09:00:00+01:00",
+      "court": "Central Court",
+      "court_order": 1,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "6",
+          "team_2": "3"
+        },
+        {
+          "team_1": "6",
+          "team_2": "1"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 415,
+            "self": "/api/players/415",
+            "name": "Jimena Velasco Postiguillo",
+            "short_name": "Velasco",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/jimena-velasco-postiguillo.webp",
+            "connections": {
+              "pair": "/api/pairs/415-409"
+            }
+          },
+          {
+            "id": 409,
+            "self": "/api/players/409",
+            "name": "Raquel Eugenio Barrera",
+            "short_name": "Eugenio",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/raquel-eugenio-barrera.webp",
+            "connections": {
+              "pair": "/api/pairs/415-409"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 493,
+            "self": "/api/players/493",
+            "name": "Ana Dominguez Gracia",
+            "short_name": "Dominguez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/ana-dominguez-gracia.webp",
+            "connections": {
+              "pair": "/api/pairs/493-483"
+            }
+          },
+          {
+            "id": 483,
+            "self": "/api/players/483",
+            "name": "Sandra Bellver Fructuoso",
+            "short_name": "Bellver",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/sandra-bellver-fructuoso.webp",
+            "connections": {
+              "pair": "/api/pairs/493-483"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-04T07:55:02+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15377/headtohead",
+        "stats": "/api/matches/15377/stats",
+        "live": "/api/matches/15377/live",
+        "next": "/api/matches/15364"
+      }
+    },
+    {
+      "id": 15378,
+      "self": "/api/matches/15378",
+      "name": "Sainz/Manquillo - Portilla/Vera",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 5,
+      "seeds": {
+        "team_1": null,
+        "team_2": "ALT"
+      },
+      "played_at": "2026-12-03",
+      "schedule_label": "Starting at 9:00 AM",
+      "scheduled_at": "2026-12-03T09:00:00+01:00",
+      "scheduled_at_local": "2026-12-03T09:00:00+01:00",
+      "court": "Court 2",
+      "court_order": 1,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "6",
+          "team_2": "2"
+        },
+        {
+          "team_1": "6",
+          "team_2": "2"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 400,
+            "self": "/api/players/400",
+            "name": "Lucia Sainz Pelegri",
+            "short_name": "Sainz",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/lucia-sainz-pelegri.webp",
+            "connections": {
+              "pair": "/api/pairs/400-464"
+            }
+          },
+          {
+            "id": 464,
+            "self": "/api/players/464",
+            "name": "Letizia Manquillo Alarza",
+            "short_name": "Manquillo",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/letizia-maria-manquillo-alarza.webp",
+            "connections": {
+              "pair": "/api/pairs/400-464"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 793,
+            "self": "/api/players/793",
+            "name": "Daniela Portilla Gomez",
+            "short_name": "Portilla",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/793-812"
+            }
+          },
+          {
+            "id": 812,
+            "self": "/api/players/812",
+            "name": "Martina Vera Cebollero",
+            "short_name": "Vera",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/793-812"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-04T07:55:03+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15378/headtohead",
+        "stats": "/api/matches/15378/stats",
+        "live": "/api/matches/15378/live",
+        "next": "/api/matches/15363"
+      }
+    },
+    {
+      "id": 15379,
+      "self": "/api/matches/15379",
+      "name": "Lopez/Fassio - Borrero/Marchetti",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 6,
+      "seeds": {
+        "team_1": null,
+        "team_2": null
+      },
+      "played_at": "2026-12-03",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": "Court 2",
+      "court_order": 3,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "2",
+          "team_2": "6"
+        },
+        {
+          "team_1": "6(4)",
+          "team_2": "7"
+        }
+      ],
+      "winner": "team_2",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 468,
+            "self": "/api/players/468",
+            "name": "Amanda Lopez Moral",
+            "short_name": "Lopez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/amanda-lopez-moral.webp",
+            "connections": {
+              "pair": "/api/pairs/468-494"
+            }
+          },
+          {
+            "id": 494,
+            "self": "/api/players/494",
+            "name": "Camila Fassio Goyeneche",
+            "short_name": "Fassio",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/468-494"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 454,
+            "self": "/api/players/454",
+            "name": "Marta Borrero",
+            "short_name": "Borrero",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/marta-borrero.webp",
+            "connections": {
+              "pair": "/api/pairs/454-449"
+            }
+          },
+          {
+            "id": 449,
+            "self": "/api/players/449",
+            "name": "Giorgia Marchetti",
+            "short_name": "Marchetti",
+            "nationality": "IT",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/giorgia-marchetti.webp",
+            "connections": {
+              "pair": "/api/pairs/454-449"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-04T07:55:03+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15379/headtohead",
+        "stats": "/api/matches/15379/stats",
+        "live": "/api/matches/15379/live",
+        "prev": "/api/matches/15363",
+        "next": "/api/matches/15362"
+      }
+    },
+    {
+      "id": 15380,
+      "self": "/api/matches/15380",
+      "name": "Guimet/Gallardo - Iglesias/Montes",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 7,
+      "seeds": {
+        "team_1": "WC",
+        "team_2": "5"
+      },
+      "played_at": "2026-12-03",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": "Central Court",
+      "court_order": 3,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "3",
+          "team_2": "6"
+        },
+        {
+          "team_1": "3",
+          "team_2": "6"
+        }
+      ],
+      "winner": "team_2",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 1204,
+            "self": "/api/players/1204",
+            "name": "Eugenia Guimet",
+            "short_name": "Guimet",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1204-461"
+            }
+          },
+          {
+            "id": 461,
+            "self": "/api/players/461",
+            "name": "Alba Gallardo Salvado",
+            "short_name": "Gallardo",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/alba-gallardo-salvado.webp",
+            "connections": {
+              "pair": "/api/pairs/1204-461"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 430,
+            "self": "/api/players/430",
+            "name": "Victoria Iglesias Segador",
+            "short_name": "Iglesias",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/victoria-iglesias-segador.webp",
+            "connections": {
+              "pair": "/api/pairs/430-396"
+            }
+          },
+          {
+            "id": 396,
+            "self": "/api/players/396",
+            "name": "Jana Montes Cabruja",
+            "short_name": "Montes",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/jana-montes-cabruja.webp",
+            "connections": {
+              "pair": "/api/pairs/430-396"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-12-04T07:55:03+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/1234",
+        "headtohead": "/api/matches/15380/headtohead",
+        "stats": "/api/matches/15380/stats",
+        "live": "/api/matches/15380/live",
+        "prev": "/api/matches/15364",
+        "next": "/api/matches/15365"
+      }
+    }
+  ]
+}

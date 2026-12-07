@@ -1,0 +1,3067 @@
+{
+  "source": "padelapi",
+  "endpoint": "/tournaments/860/matches",
+  "ingest_ts": "2026-12-07T19:12:32.198937+00:00",
+  "sha256": "056025aa846cbf2f31da92899a56b006df4137283567c430ca122db549401e7b",
+  "tournament": {
+    "id": 860,
+    "name": "FIP Silver Roeselare",
+    "country": "BE",
+    "level": "fip_silver",
+    "start_date": "2026-11-25",
+    "end_date": "2026-11-29"
+  },
+  "n_items": 31,
+  "items": [
+    {
+      "id": 15355,
+      "self": "/api/matches/15355",
+      "name": "Lasgoity/Guy De Chamisso - Richters/Olsson",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 2,
+      "round_name": "Semifinals",
+      "index": 0,
+      "seeds": {
+        "team_1": null,
+        "team_2": null
+      },
+      "played_at": "2026-11-29",
+      "schedule_label": "Not before 11:00 AM",
+      "scheduled_at": "2026-11-29T11:00:00+01:00",
+      "scheduled_at_local": "2026-11-29T11:00:00+01:00",
+      "court": "Court 1",
+      "court_order": 1,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "6",
+          "team_2": "2"
+        },
+        {
+          "team_1": "6",
+          "team_2": "2"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 1588,
+            "self": "/api/players/1588",
+            "name": "Juan Manuel Lasgoity",
+            "short_name": "Lasgoity",
+            "nationality": "IT",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1588-545"
+            }
+          },
+          {
+            "id": 545,
+            "self": "/api/players/545",
+            "name": "Olivier Guy De Chamisso",
+            "short_name": "Guy De Chamisso",
+            "nationality": "FR",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1588-545"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 124,
+            "self": "/api/players/124",
+            "name": "Sten Richters",
+            "short_name": "Richters",
+            "nationality": "NL",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/124-189"
+            }
+          },
+          {
+            "id": 189,
+            "self": "/api/players/189",
+            "name": "Albin Olsson",
+            "short_name": "Olsson",
+            "nationality": "SE",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/124-189"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-29T12:45:06+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15355/headtohead"
+      }
+    },
+    {
+      "id": 15356,
+      "self": "/api/matches/15356",
+      "name": "Melendez/Luna - Ortega/Axelsson",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 2,
+      "round_name": "Semifinals",
+      "index": 1,
+      "seeds": {
+        "team_1": "4",
+        "team_2": "2"
+      },
+      "played_at": "2026-11-29",
+      "schedule_label": "Not before 11:00 AM",
+      "scheduled_at": "2026-11-29T11:00:00+01:00",
+      "scheduled_at_local": "2026-11-29T11:00:00+01:00",
+      "court": "Center Court",
+      "court_order": 1,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "6",
+          "team_2": "4"
+        },
+        {
+          "team_1": "6",
+          "team_2": "4"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 250,
+            "self": "/api/players/250",
+            "name": "Pedro Melendez Amaya",
+            "short_name": "Melendez",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/pedro-melendez-amaya.webp",
+            "connections": {
+              "pair": "/api/pairs/250-381"
+            }
+          },
+          {
+            "id": 381,
+            "self": "/api/players/381",
+            "name": "Daniel Luna Peinado",
+            "short_name": "Luna",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/250-381"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 205,
+            "self": "/api/players/205",
+            "name": "Mario Ortega",
+            "short_name": "Ortega",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/mario-ortega.webp",
+            "connections": {
+              "pair": "/api/pairs/205-141"
+            }
+          },
+          {
+            "id": 141,
+            "self": "/api/players/141",
+            "name": "Adam Axelsson",
+            "short_name": "Axelsson",
+            "nationality": "SE",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/205-141"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-29T13:45:08+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15356/headtohead",
+        "next": "/api/matches/15357"
+      }
+    },
+    {
+      "id": 15357,
+      "self": "/api/matches/15357",
+      "name": "Lasgoity/Guy De Chamisso - Melendez/Luna",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 1,
+      "round_name": "Finals",
+      "index": 0,
+      "seeds": {
+        "team_1": null,
+        "team_2": "4"
+      },
+      "played_at": "2026-11-29",
+      "schedule_label": "Not before 5:00 PM",
+      "scheduled_at": "2026-11-29T17:00:00+01:00",
+      "scheduled_at_local": "2026-11-29T17:00:00+01:00",
+      "court": "Center Court",
+      "court_order": 2,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "1",
+          "team_2": "6"
+        },
+        {
+          "team_1": "4",
+          "team_2": "6"
+        }
+      ],
+      "winner": "team_2",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 1588,
+            "self": "/api/players/1588",
+            "name": "Juan Manuel Lasgoity",
+            "short_name": "Lasgoity",
+            "nationality": "IT",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1588-545"
+            }
+          },
+          {
+            "id": 545,
+            "self": "/api/players/545",
+            "name": "Olivier Guy De Chamisso",
+            "short_name": "Guy De Chamisso",
+            "nationality": "FR",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1588-545"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 250,
+            "self": "/api/players/250",
+            "name": "Pedro Melendez Amaya",
+            "short_name": "Melendez",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/pedro-melendez-amaya.webp",
+            "connections": {
+              "pair": "/api/pairs/250-381"
+            }
+          },
+          {
+            "id": 381,
+            "self": "/api/players/381",
+            "name": "Daniel Luna Peinado",
+            "short_name": "Luna",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/250-381"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-29T19:15:15+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15357/headtohead",
+        "prev": "/api/matches/15356"
+      }
+    },
+    {
+      "id": 15343,
+      "self": "/api/matches/15343",
+      "name": "Prins/De Kroon - Bergeron/Seurin",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 0,
+      "seeds": {
+        "team_1": "9",
+        "team_2": null
+      },
+      "played_at": "2026-11-28",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": "Center Court",
+      "court_order": 2,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "6",
+          "team_2": "4"
+        },
+        {
+          "team_1": "6",
+          "team_2": "7"
+        },
+        {
+          "team_1": "6",
+          "team_2": "1"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 184,
+            "self": "/api/players/184",
+            "name": "Julian Prins",
+            "short_name": "Prins",
+            "nationality": "NL",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/184-185"
+            }
+          },
+          {
+            "id": 185,
+            "self": "/api/players/185",
+            "name": "Youp De Kroon",
+            "short_name": "De Kroon",
+            "nationality": "NL",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/184-185"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 292,
+            "self": "/api/players/292",
+            "name": "Johan Bergeron",
+            "short_name": "Bergeron",
+            "nationality": "FR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/johan-bergeron.webp",
+            "connections": {
+              "pair": "/api/pairs/292-120"
+            }
+          },
+          {
+            "id": 120,
+            "self": "/api/players/120",
+            "name": "Julien Seurin",
+            "short_name": "Seurin",
+            "nationality": "FR",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/292-120"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-28T15:45:14+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15343/headtohead",
+        "prev": "/api/matches/15348",
+        "next": "/api/matches/15354"
+      }
+    },
+    {
+      "id": 15344,
+      "self": "/api/matches/15344",
+      "name": "Muesser/Courrin - Lasgoity/Guy De Chamisso",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 1,
+      "seeds": {
+        "team_1": "Q",
+        "team_2": null
+      },
+      "played_at": "2026-11-28",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": "Court 1",
+      "court_order": 2,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "4",
+          "team_2": "6"
+        },
+        {
+          "team_1": "4",
+          "team_2": "6"
+        }
+      ],
+      "winner": "team_2",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 1364,
+            "self": "/api/players/1364",
+            "name": "Yanis Muesser",
+            "short_name": "Muesser",
+            "nationality": "FR",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1364-1358"
+            }
+          },
+          {
+            "id": 1358,
+            "self": "/api/players/1358",
+            "name": "Nathan Courrin",
+            "short_name": "Courrin",
+            "nationality": "FR",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1364-1358"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 1588,
+            "self": "/api/players/1588",
+            "name": "Juan Manuel Lasgoity",
+            "short_name": "Lasgoity",
+            "nationality": "IT",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1588-545"
+            }
+          },
+          {
+            "id": 545,
+            "self": "/api/players/545",
+            "name": "Olivier Guy De Chamisso",
+            "short_name": "Guy De Chamisso",
+            "nationality": "FR",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1588-545"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-28T15:45:15+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15344/headtohead",
+        "prev": "/api/matches/15350",
+        "next": "/api/matches/15351"
+      }
+    },
+    {
+      "id": 15345,
+      "self": "/api/matches/15345",
+      "name": "Mena/Garcia - Oliver/Rivas",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 2,
+      "seeds": {
+        "team_1": "8",
+        "team_2": null
+      },
+      "played_at": "2026-11-28",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": "Court 2",
+      "court_order": 2,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "6",
+          "team_2": "2"
+        },
+        {
+          "team_1": "6",
+          "team_2": "7"
+        },
+        {
+          "team_1": "7",
+          "team_2": "6"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 267,
+            "self": "/api/players/267",
+            "name": "Victor Mena",
+            "short_name": "Mena",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/victor-mena.webp",
+            "connections": {
+              "pair": "/api/pairs/267-169"
+            }
+          },
+          {
+            "id": 169,
+            "self": "/api/players/169",
+            "name": "Alberto Garcia Trabanco",
+            "short_name": "Garcia",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/alberto-garcia-trabanco.webp",
+            "connections": {
+              "pair": "/api/pairs/267-169"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 543,
+            "self": "/api/players/543",
+            "name": "Luis Oliver Artigas",
+            "short_name": "Oliver",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/543-177"
+            }
+          },
+          {
+            "id": 177,
+            "self": "/api/players/177",
+            "name": "Samuel Rivas Garcia",
+            "short_name": "Rivas",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/543-177"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-28T15:45:15+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15345/headtohead",
+        "prev": "/api/matches/15349",
+        "next": "/api/matches/15353"
+      }
+    },
+    {
+      "id": 15346,
+      "self": "/api/matches/15346",
+      "name": "Richters/Olsson - Galli/Rosingana",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 3,
+      "seeds": {
+        "team_1": null,
+        "team_2": null
+      },
+      "played_at": "2026-11-28",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": "Court 3",
+      "court_order": 2,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "6",
+          "team_2": "4"
+        },
+        {
+          "team_1": "6",
+          "team_2": "2"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 124,
+            "self": "/api/players/124",
+            "name": "Sten Richters",
+            "short_name": "Richters",
+            "nationality": "NL",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/124-189"
+            }
+          },
+          {
+            "id": 189,
+            "self": "/api/players/189",
+            "name": "Albin Olsson",
+            "short_name": "Olsson",
+            "nationality": "SE",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/124-189"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 1443,
+            "self": "/api/players/1443",
+            "name": "Federico Galli",
+            "short_name": "Galli",
+            "nationality": "IT",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1443-1339"
+            }
+          },
+          {
+            "id": 1339,
+            "self": "/api/players/1339",
+            "name": "Matteo Rosingana",
+            "short_name": "Rosingana",
+            "nationality": "IT",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1443-1339"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-28T15:45:15+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15346/headtohead",
+        "prev": "/api/matches/15347",
+        "next": "/api/matches/15352"
+      }
+    },
+    {
+      "id": 15347,
+      "self": "/api/matches/15347",
+      "name": "Melendez/Luna - Arias/Garcia",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 4,
+      "seeds": {
+        "team_1": "4",
+        "team_2": null
+      },
+      "played_at": "2026-11-28",
+      "schedule_label": "Not before 12:00 PM",
+      "scheduled_at": "2026-11-28T12:00:00+01:00",
+      "scheduled_at_local": "2026-11-28T12:00:00+01:00",
+      "court": "Court 3",
+      "court_order": 1,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "7",
+          "team_2": "5"
+        },
+        {
+          "team_1": "6",
+          "team_2": "3"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 250,
+            "self": "/api/players/250",
+            "name": "Pedro Melendez Amaya",
+            "short_name": "Melendez",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/pedro-melendez-amaya.webp",
+            "connections": {
+              "pair": "/api/pairs/250-381"
+            }
+          },
+          {
+            "id": 381,
+            "self": "/api/players/381",
+            "name": "Daniel Luna Peinado",
+            "short_name": "Luna",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/250-381"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 191,
+            "self": "/api/players/191",
+            "name": "Sergio Arias Aznar",
+            "short_name": "Arias",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/191-2856"
+            }
+          },
+          {
+            "id": 2856,
+            "self": "/api/players/2856",
+            "name": "Aaron Garcia Rubio",
+            "short_name": "Garcia",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/191-2856"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-28T13:45:06+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15347/headtohead",
+        "next": "/api/matches/15346"
+      }
+    },
+    {
+      "id": 15348,
+      "self": "/api/matches/15348",
+      "name": "Blanque/Hugounenq - Sanchez/Fuertes",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 5,
+      "seeds": {
+        "team_1": null,
+        "team_2": "6"
+      },
+      "played_at": "2026-11-28",
+      "schedule_label": "Not before 12:00 PM",
+      "scheduled_at": "2026-11-28T12:00:00+01:00",
+      "scheduled_at_local": "2026-11-28T12:00:00+01:00",
+      "court": "Center Court",
+      "court_order": 1,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "3",
+          "team_2": "6"
+        },
+        {
+          "team_1": "1",
+          "team_2": "6"
+        }
+      ],
+      "winner": "team_2",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 280,
+            "self": "/api/players/280",
+            "name": "Bastien Blanque",
+            "short_name": "Blanque",
+            "nationality": "FR",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/280-1246"
+            }
+          },
+          {
+            "id": 1246,
+            "self": "/api/players/1246",
+            "name": "Arthur Hugounenq",
+            "short_name": "Hugounenq",
+            "nationality": "FR",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/280-1246"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 1271,
+            "self": "/api/players/1271",
+            "name": "Pablo Sanchez Vicente",
+            "short_name": "Sanchez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1271-908"
+            }
+          },
+          {
+            "id": 908,
+            "self": "/api/players/908",
+            "name": "Iago Fuertes Leonardo",
+            "short_name": "Fuertes",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1271-908"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-28T13:45:06+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15348/headtohead",
+        "next": "/api/matches/15343"
+      }
+    },
+    {
+      "id": 15349,
+      "self": "/api/matches/15349",
+      "name": "Cassetta/Oviedo - Groen/Groen",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 6,
+      "seeds": {
+        "team_1": "7",
+        "team_2": "Q"
+      },
+      "played_at": "2026-11-28",
+      "schedule_label": "Not before 12:00 PM",
+      "scheduled_at": "2026-11-28T12:00:00+01:00",
+      "scheduled_at_local": "2026-11-28T12:00:00+01:00",
+      "court": "Court 2",
+      "court_order": 1,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "6",
+          "team_2": "3"
+        },
+        {
+          "team_1": "6",
+          "team_2": "2"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 232,
+            "self": "/api/players/232",
+            "name": "Marco Cassetta",
+            "short_name": "Cassetta",
+            "nationality": "IT",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/marco-cassetta.webp",
+            "connections": {
+              "pair": "/api/pairs/232-1437"
+            }
+          },
+          {
+            "id": 1437,
+            "self": "/api/players/1437",
+            "name": "Fabian Oviedo Berazategui",
+            "short_name": "Oviedo",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/232-1437"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 2511,
+            "self": "/api/players/2511",
+            "name": "Kai Groen",
+            "short_name": "Groen",
+            "nationality": "NL",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/2511-2510"
+            }
+          },
+          {
+            "id": 2510,
+            "self": "/api/players/2510",
+            "name": "Mats Groen",
+            "short_name": "Groen",
+            "nationality": "NL",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/2511-2510"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-28T13:45:07+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15349/headtohead",
+        "next": "/api/matches/15345"
+      }
+    },
+    {
+      "id": 15350,
+      "self": "/api/matches/15350",
+      "name": "Platania/Guerrero - Ortega/Axelsson",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 7,
+      "seeds": {
+        "team_1": null,
+        "team_2": "2"
+      },
+      "played_at": "2026-11-28",
+      "schedule_label": "Not before 12:00 PM",
+      "scheduled_at": "2026-11-28T12:00:00+01:00",
+      "scheduled_at_local": "2026-11-28T12:00:00+01:00",
+      "court": "Court 1",
+      "court_order": 1,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "4",
+          "team_2": "6"
+        },
+        {
+          "team_1": "3",
+          "team_2": "6"
+        }
+      ],
+      "winner": "team_2",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 178,
+            "self": "/api/players/178",
+            "name": "Matteo Platania",
+            "short_name": "Platania",
+            "nationality": "IT",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/178-1259"
+            }
+          },
+          {
+            "id": 1259,
+            "self": "/api/players/1259",
+            "name": "Jairo Guerrero Escarcena",
+            "short_name": "Guerrero",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/178-1259"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 205,
+            "self": "/api/players/205",
+            "name": "Mario Ortega",
+            "short_name": "Ortega",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/mario-ortega.webp",
+            "connections": {
+              "pair": "/api/pairs/205-141"
+            }
+          },
+          {
+            "id": 141,
+            "self": "/api/players/141",
+            "name": "Adam Axelsson",
+            "short_name": "Axelsson",
+            "nationality": "SE",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/205-141"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-28T14:15:07+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15350/headtohead",
+        "next": "/api/matches/15344"
+      }
+    },
+    {
+      "id": 15351,
+      "self": "/api/matches/15351",
+      "name": "Prins/De Kroon - Lasgoity/Guy De Chamisso",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 4,
+      "round_name": "Quarter",
+      "index": 0,
+      "seeds": {
+        "team_1": "9",
+        "team_2": null
+      },
+      "played_at": "2026-11-28",
+      "schedule_label": "Starting at 8:00 PM",
+      "scheduled_at": "2026-11-28T20:00:00+01:00",
+      "scheduled_at_local": "2026-11-28T20:00:00+01:00",
+      "court": "Court 1",
+      "court_order": 3,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "4",
+          "team_2": "6"
+        },
+        {
+          "team_1": "3",
+          "team_2": "6"
+        }
+      ],
+      "winner": "team_2",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 184,
+            "self": "/api/players/184",
+            "name": "Julian Prins",
+            "short_name": "Prins",
+            "nationality": "NL",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/184-185"
+            }
+          },
+          {
+            "id": 185,
+            "self": "/api/players/185",
+            "name": "Youp De Kroon",
+            "short_name": "De Kroon",
+            "nationality": "NL",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/184-185"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 1588,
+            "self": "/api/players/1588",
+            "name": "Juan Manuel Lasgoity",
+            "short_name": "Lasgoity",
+            "nationality": "IT",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1588-545"
+            }
+          },
+          {
+            "id": 545,
+            "self": "/api/players/545",
+            "name": "Olivier Guy De Chamisso",
+            "short_name": "Guy De Chamisso",
+            "nationality": "FR",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1588-545"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-28T21:45:14+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15351/headtohead",
+        "prev": "/api/matches/15344"
+      }
+    },
+    {
+      "id": 15352,
+      "self": "/api/matches/15352",
+      "name": "Mena/Garcia - Richters/Olsson",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 4,
+      "round_name": "Quarter",
+      "index": 1,
+      "seeds": {
+        "team_1": "8",
+        "team_2": null
+      },
+      "played_at": "2026-11-28",
+      "schedule_label": "Starting at 8:00 PM",
+      "scheduled_at": "2026-11-28T20:00:00+01:00",
+      "scheduled_at_local": "2026-11-28T20:00:00+01:00",
+      "court": "Court 3",
+      "court_order": 3,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "3",
+          "team_2": "6"
+        },
+        {
+          "team_1": "6",
+          "team_2": "3"
+        },
+        {
+          "team_1": "6",
+          "team_2": "7"
+        }
+      ],
+      "winner": "team_2",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 267,
+            "self": "/api/players/267",
+            "name": "Victor Mena",
+            "short_name": "Mena",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/victor-mena.webp",
+            "connections": {
+              "pair": "/api/pairs/267-169"
+            }
+          },
+          {
+            "id": 169,
+            "self": "/api/players/169",
+            "name": "Alberto Garcia Trabanco",
+            "short_name": "Garcia",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/alberto-garcia-trabanco.webp",
+            "connections": {
+              "pair": "/api/pairs/267-169"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 124,
+            "self": "/api/players/124",
+            "name": "Sten Richters",
+            "short_name": "Richters",
+            "nationality": "NL",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/124-189"
+            }
+          },
+          {
+            "id": 189,
+            "self": "/api/players/189",
+            "name": "Albin Olsson",
+            "short_name": "Olsson",
+            "nationality": "SE",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/124-189"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-28T22:15:16+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15352/headtohead",
+        "prev": "/api/matches/15346"
+      }
+    },
+    {
+      "id": 15353,
+      "self": "/api/matches/15353",
+      "name": "Melendez/Luna - Sanchez/Fuertes",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 4,
+      "round_name": "Quarter",
+      "index": 2,
+      "seeds": {
+        "team_1": "4",
+        "team_2": "6"
+      },
+      "played_at": "2026-11-28",
+      "schedule_label": "Starting at 8:00 PM",
+      "scheduled_at": "2026-11-28T20:00:00+01:00",
+      "scheduled_at_local": "2026-11-28T20:00:00+01:00",
+      "court": "Court 2",
+      "court_order": 3,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "6",
+          "team_2": "2"
+        },
+        {
+          "team_1": "6",
+          "team_2": "3"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 250,
+            "self": "/api/players/250",
+            "name": "Pedro Melendez Amaya",
+            "short_name": "Melendez",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/pedro-melendez-amaya.webp",
+            "connections": {
+              "pair": "/api/pairs/250-381"
+            }
+          },
+          {
+            "id": 381,
+            "self": "/api/players/381",
+            "name": "Daniel Luna Peinado",
+            "short_name": "Luna",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/250-381"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 1271,
+            "self": "/api/players/1271",
+            "name": "Pablo Sanchez Vicente",
+            "short_name": "Sanchez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1271-908"
+            }
+          },
+          {
+            "id": 908,
+            "self": "/api/players/908",
+            "name": "Iago Fuertes Leonardo",
+            "short_name": "Fuertes",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1271-908"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-28T21:45:14+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15353/headtohead",
+        "prev": "/api/matches/15345"
+      }
+    },
+    {
+      "id": 15354,
+      "self": "/api/matches/15354",
+      "name": "Cassetta/Oviedo - Ortega/Axelsson",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 4,
+      "round_name": "Quarter",
+      "index": 3,
+      "seeds": {
+        "team_1": "7",
+        "team_2": "2"
+      },
+      "played_at": "2026-11-28",
+      "schedule_label": "Starting at 8:00 PM",
+      "scheduled_at": "2026-11-28T20:00:00+01:00",
+      "scheduled_at_local": "2026-11-28T20:00:00+01:00",
+      "court": "Center Court",
+      "court_order": 3,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "4",
+          "team_2": "6"
+        },
+        {
+          "team_1": "6",
+          "team_2": "4"
+        },
+        {
+          "team_1": "4",
+          "team_2": "6"
+        }
+      ],
+      "winner": "team_2",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 232,
+            "self": "/api/players/232",
+            "name": "Marco Cassetta",
+            "short_name": "Cassetta",
+            "nationality": "IT",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/marco-cassetta.webp",
+            "connections": {
+              "pair": "/api/pairs/232-1437"
+            }
+          },
+          {
+            "id": 1437,
+            "self": "/api/players/1437",
+            "name": "Fabian Oviedo Berazategui",
+            "short_name": "Oviedo",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/232-1437"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 205,
+            "self": "/api/players/205",
+            "name": "Mario Ortega",
+            "short_name": "Ortega",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/mario-ortega.webp",
+            "connections": {
+              "pair": "/api/pairs/205-141"
+            }
+          },
+          {
+            "id": 141,
+            "self": "/api/players/141",
+            "name": "Adam Axelsson",
+            "short_name": "Axelsson",
+            "nationality": "SE",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/205-141"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-28T22:45:15+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15354/headtohead",
+        "prev": "/api/matches/15343"
+      }
+    },
+    {
+      "id": 15327,
+      "self": "/api/matches/15327",
+      "name": "Prins/De Kroon - Nieto/Olivera",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 0,
+      "seeds": {
+        "team_1": "9",
+        "team_2": null
+      },
+      "played_at": "2026-11-27",
+      "schedule_label": "Not before 7:00 PM",
+      "scheduled_at": "2026-11-27T19:00:00+01:00",
+      "scheduled_at_local": "2026-11-27T19:00:00+01:00",
+      "court": "Center Court",
+      "court_order": 3,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "7",
+          "team_2": "5"
+        },
+        {
+          "team_1": "7",
+          "team_2": "5"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 184,
+            "self": "/api/players/184",
+            "name": "Julian Prins",
+            "short_name": "Prins",
+            "nationality": "NL",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/184-185"
+            }
+          },
+          {
+            "id": 185,
+            "self": "/api/players/185",
+            "name": "Youp De Kroon",
+            "short_name": "De Kroon",
+            "nationality": "NL",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/184-185"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 2660,
+            "self": "/api/players/2660",
+            "name": "Sergio Nieto Simon",
+            "short_name": "Nieto",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/2660-137"
+            }
+          },
+          {
+            "id": 137,
+            "self": "/api/players/137",
+            "name": "Joel Olivera Palos",
+            "short_name": "Olivera",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/2660-137"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-27T22:15:14+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15327/headtohead",
+        "prev": "/api/matches/15340",
+        "next": "/api/matches/15330"
+      }
+    },
+    {
+      "id": 15328,
+      "self": "/api/matches/15328",
+      "name": "Seurin/Bergeron - De Peuter/Morvan",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 1,
+      "seeds": {
+        "team_1": null,
+        "team_2": "LL"
+      },
+      "played_at": "2026-11-27",
+      "schedule_label": "Not before 7:00 PM",
+      "scheduled_at": "2026-11-27T19:00:00+01:00",
+      "scheduled_at_local": "2026-11-27T19:00:00+01:00",
+      "court": "Court 1",
+      "court_order": 3,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "6",
+          "team_2": "2"
+        },
+        {
+          "team_1": "6",
+          "team_2": "4"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 120,
+            "self": "/api/players/120",
+            "name": "Julien Seurin",
+            "short_name": "Seurin",
+            "nationality": "FR",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/120-292"
+            }
+          },
+          {
+            "id": 292,
+            "self": "/api/players/292",
+            "name": "Johan Bergeron",
+            "short_name": "Bergeron",
+            "nationality": "FR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/johan-bergeron.webp",
+            "connections": {
+              "pair": "/api/pairs/120-292"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 2506,
+            "self": "/api/players/2506",
+            "name": "Maxim De Peuter",
+            "short_name": "De Peuter",
+            "nationality": "BE",
+            "side": null,
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/2506-2904"
+            }
+          },
+          {
+            "id": 2904,
+            "self": "/api/players/2904",
+            "name": "Loris Morvan",
+            "short_name": "Morvan",
+            "nationality": "FR",
+            "side": null,
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/2506-2904"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-27T20:45:14+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15328/headtohead",
+        "prev": "/api/matches/15338",
+        "next": "/api/matches/15333"
+      }
+    },
+    {
+      "id": 15329,
+      "self": "/api/matches/15329",
+      "name": "Courrin/Muesser - Loughlan/Deloyer",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 2,
+      "seeds": {
+        "team_1": "Q",
+        "team_2": "WC"
+      },
+      "played_at": "2026-11-27",
+      "schedule_label": "Not before 7:00 PM",
+      "scheduled_at": "2026-11-27T19:00:00+01:00",
+      "scheduled_at_local": "2026-11-27T19:00:00+01:00",
+      "court": "Court 2",
+      "court_order": 3,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "6",
+          "team_2": "4"
+        },
+        {
+          "team_1": "7",
+          "team_2": "6"
+        },
+        {
+          "team_1": "6",
+          "team_2": "2"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 1358,
+            "self": "/api/players/1358",
+            "name": "Nathan Courrin",
+            "short_name": "Courrin",
+            "nationality": "FR",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1358-1364"
+            }
+          },
+          {
+            "id": 1364,
+            "self": "/api/players/1364",
+            "name": "Yanis Muesser",
+            "short_name": "Muesser",
+            "nationality": "FR",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1358-1364"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 2135,
+            "self": "/api/players/2135",
+            "name": "Alexander Loughlan",
+            "short_name": "Loughlan",
+            "nationality": "GB",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/2135-208"
+            }
+          },
+          {
+            "id": 208,
+            "self": "/api/players/208",
+            "name": "Maxime Deloyer",
+            "short_name": "Deloyer",
+            "nationality": "BE",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/2135-208"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-27T21:15:14+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15329/headtohead",
+        "prev": "/api/matches/15337",
+        "next": "/api/matches/15331"
+      }
+    },
+    {
+      "id": 15330,
+      "self": "/api/matches/15330",
+      "name": "Lasgoity/Guy De Chamisso - Insa/Sager",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 3,
+      "seeds": {
+        "team_1": null,
+        "team_2": "5"
+      },
+      "played_at": "2026-11-27",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": "Center Court",
+      "court_order": 4,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "7",
+          "team_2": "6"
+        },
+        {
+          "team_1": "6",
+          "team_2": "4"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 1588,
+            "self": "/api/players/1588",
+            "name": "Juan Manuel Lasgoity",
+            "short_name": "Lasgoity",
+            "nationality": "IT",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1588-545"
+            }
+          },
+          {
+            "id": 545,
+            "self": "/api/players/545",
+            "name": "Olivier Guy De Chamisso",
+            "short_name": "Guy De Chamisso",
+            "nationality": "FR",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1588-545"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 254,
+            "self": "/api/players/254",
+            "name": "Ferran Insa Sotillo",
+            "short_name": "Insa",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/ferran-insa-sotillo.webp",
+            "connections": {
+              "pair": "/api/pairs/254-160"
+            }
+          },
+          {
+            "id": 160,
+            "self": "/api/players/160",
+            "name": "Ignacio Sager",
+            "short_name": "Sager",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/ignacio-sager.webp",
+            "connections": {
+              "pair": "/api/pairs/254-160"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-27T23:45:16+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15330/headtohead",
+        "prev": "/api/matches/15327"
+      }
+    },
+    {
+      "id": 15331,
+      "self": "/api/matches/15331",
+      "name": "Garcia/Mena - Verwater/Cecchi",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 4,
+      "seeds": {
+        "team_1": "8",
+        "team_2": "LL"
+      },
+      "played_at": "2026-11-27",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": "Court 2",
+      "court_order": 4,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "7",
+          "team_2": "6"
+        },
+        {
+          "team_1": "4",
+          "team_2": "6"
+        },
+        {
+          "team_1": "6",
+          "team_2": "3"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 169,
+            "self": "/api/players/169",
+            "name": "Alberto Garcia Trabanco",
+            "short_name": "Garcia",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/alberto-garcia-trabanco.webp",
+            "connections": {
+              "pair": "/api/pairs/169-267"
+            }
+          },
+          {
+            "id": 267,
+            "self": "/api/players/267",
+            "name": "Victor Mena",
+            "short_name": "Mena",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/victor-mena.webp",
+            "connections": {
+              "pair": "/api/pairs/169-267"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 2505,
+            "self": "/api/players/2505",
+            "name": "Yannick Verwater",
+            "short_name": "Verwater",
+            "nationality": "NL",
+            "side": null,
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/2505-1846"
+            }
+          },
+          {
+            "id": 1846,
+            "self": "/api/players/1846",
+            "name": "Noah Cecchi",
+            "short_name": "Cecchi",
+            "nationality": "NL",
+            "side": null,
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/2505-1846"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-27T23:15:17+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15331/headtohead",
+        "prev": "/api/matches/15329"
+      }
+    },
+    {
+      "id": 15332,
+      "self": "/api/matches/15332",
+      "name": "Rivas/Oliver - Tur Checa/Tur Checa",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 5,
+      "seeds": {
+        "team_1": null,
+        "team_2": null
+      },
+      "played_at": "2026-11-27",
+      "schedule_label": "Not before 7:00 PM",
+      "scheduled_at": "2026-11-27T19:00:00+01:00",
+      "scheduled_at_local": "2026-11-27T19:00:00+01:00",
+      "court": "Court 3",
+      "court_order": 3,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "6",
+          "team_2": "3"
+        },
+        {
+          "team_1": "6",
+          "team_2": "2"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 177,
+            "self": "/api/players/177",
+            "name": "Samuel Rivas Garcia",
+            "short_name": "Rivas",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/177-543"
+            }
+          },
+          {
+            "id": 543,
+            "self": "/api/players/543",
+            "name": "Luis Oliver Artigas",
+            "short_name": "Oliver",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/177-543"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 2366,
+            "self": "/api/players/2366",
+            "name": "Alex Tur Checa",
+            "short_name": "Tur Checa",
+            "nationality": "ES",
+            "side": null,
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/2366-117"
+            }
+          },
+          {
+            "id": 117,
+            "self": "/api/players/117",
+            "name": "Victor Tur Checa",
+            "short_name": "Tur Checa",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/victor-tur-checa.webp",
+            "connections": {
+              "pair": "/api/pairs/2366-117"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-27T20:15:16+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15332/headtohead",
+        "prev": "/api/matches/15335",
+        "next": "/api/matches/15334"
+      }
+    },
+    {
+      "id": 15333,
+      "self": "/api/matches/15333",
+      "name": "Skonieczny/Szczesny - Richters/Olsson",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 6,
+      "seeds": {
+        "team_1": "LL",
+        "team_2": null
+      },
+      "played_at": "2026-11-27",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": "Court 1",
+      "court_order": 4,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "0",
+          "team_2": "6"
+        },
+        {
+          "team_1": "6",
+          "team_2": "7"
+        }
+      ],
+      "winner": "team_2",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 1384,
+            "self": "/api/players/1384",
+            "name": "Michal Skonieczny",
+            "short_name": "Skonieczny",
+            "nationality": "PL",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1384-1385"
+            }
+          },
+          {
+            "id": 1385,
+            "self": "/api/players/1385",
+            "name": "Wojciech Szczesny",
+            "short_name": "Szczesny",
+            "nationality": "PL",
+            "side": null,
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1384-1385"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 124,
+            "self": "/api/players/124",
+            "name": "Sten Richters",
+            "short_name": "Richters",
+            "nationality": "NL",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/124-189"
+            }
+          },
+          {
+            "id": 189,
+            "self": "/api/players/189",
+            "name": "Albin Olsson",
+            "short_name": "Olsson",
+            "nationality": "SE",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/124-189"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-27T21:45:14+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15333/headtohead",
+        "prev": "/api/matches/15328"
+      }
+    },
+    {
+      "id": 15334,
+      "self": "/api/matches/15334",
+      "name": "Galli/Rosingana - Ronco/Melendez",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 7,
+      "seeds": {
+        "team_1": null,
+        "team_2": "3"
+      },
+      "played_at": "2026-11-27",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": "Court 3",
+      "court_order": 4,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "6",
+          "team_2": "3"
+        },
+        {
+          "team_1": "6",
+          "team_2": "4"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 1443,
+            "self": "/api/players/1443",
+            "name": "Federico Galli",
+            "short_name": "Galli",
+            "nationality": "IT",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1443-1339"
+            }
+          },
+          {
+            "id": 1339,
+            "self": "/api/players/1339",
+            "name": "Matteo Rosingana",
+            "short_name": "Rosingana",
+            "nationality": "IT",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1443-1339"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 300,
+            "self": "/api/players/300",
+            "name": "Adrian Ronco Lopez",
+            "short_name": "Ronco",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/adrian-ronco-lopez.webp",
+            "connections": {
+              "pair": "/api/pairs/300-197"
+            }
+          },
+          {
+            "id": 197,
+            "self": "/api/players/197",
+            "name": "Álvaro Melendez Amaya",
+            "short_name": "Melendez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/alvaro-melendez-amaya.webp",
+            "connections": {
+              "pair": "/api/pairs/300-197"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-27T21:45:14+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15334/headtohead",
+        "prev": "/api/matches/15332"
+      }
+    },
+    {
+      "id": 15335,
+      "self": "/api/matches/15335",
+      "name": "Melendez/Luna - Bjorkman/Okkels",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 8,
+      "seeds": {
+        "team_1": "4",
+        "team_2": "Q"
+      },
+      "played_at": "2026-11-27",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": "Court 3",
+      "court_order": 2,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "2",
+          "team_2": "6"
+        },
+        {
+          "team_1": "6",
+          "team_2": "4"
+        },
+        {
+          "team_1": "7",
+          "team_2": "5"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 250,
+            "self": "/api/players/250",
+            "name": "Pedro Melendez Amaya",
+            "short_name": "Melendez",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/pedro-melendez-amaya.webp",
+            "connections": {
+              "pair": "/api/pairs/250-381"
+            }
+          },
+          {
+            "id": 381,
+            "self": "/api/players/381",
+            "name": "Daniel Luna Peinado",
+            "short_name": "Luna",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/250-381"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 1417,
+            "self": "/api/players/1417",
+            "name": "Max Bjorkman",
+            "short_name": "Bjorkman",
+            "nationality": "SE",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1417-3333"
+            }
+          },
+          {
+            "id": 3333,
+            "self": "/api/players/3333",
+            "name": "Emil Okkels Jensen",
+            "short_name": "Okkels",
+            "nationality": "DK",
+            "side": null,
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1417-3333"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-27T20:15:16+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15335/headtohead",
+        "prev": "/api/matches/15341",
+        "next": "/api/matches/15332"
+      }
+    },
+    {
+      "id": 15336,
+      "self": "/api/matches/15336",
+      "name": "Garcia/Arias - Lupon/Merino",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 9,
+      "seeds": {
+        "team_1": null,
+        "team_2": "LL"
+      },
+      "played_at": "2026-11-27",
+      "schedule_label": "Not before 4:00 PM",
+      "scheduled_at": "2026-11-27T16:00:00+01:00",
+      "scheduled_at_local": "2026-11-27T16:00:00+01:00",
+      "court": "Court 2",
+      "court_order": 1,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "6",
+          "team_2": "3"
+        },
+        {
+          "team_1": "6",
+          "team_2": "2"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 2856,
+            "self": "/api/players/2856",
+            "name": "Aaron Garcia Rubio",
+            "short_name": "Garcia",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/2856-191"
+            }
+          },
+          {
+            "id": 191,
+            "self": "/api/players/191",
+            "name": "Sergio Arias Aznar",
+            "short_name": "Arias",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/2856-191"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 183,
+            "self": "/api/players/183",
+            "name": "Marc Lupon Martinez",
+            "short_name": "Lupon",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/183-1272"
+            }
+          },
+          {
+            "id": 1272,
+            "self": "/api/players/1272",
+            "name": "Alejandro Merino Nieto",
+            "short_name": "Merino",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/183-1272"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-27T18:15:15+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15336/headtohead",
+        "next": "/api/matches/15337"
+      }
+    },
+    {
+      "id": 15337,
+      "self": "/api/matches/15337",
+      "name": "Hugounenq/Blanque - Navarro/Sargolini",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 10,
+      "seeds": {
+        "team_1": null,
+        "team_2": null
+      },
+      "played_at": "2026-11-27",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": "Court 2",
+      "court_order": 2,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "7",
+          "team_2": "6"
+        },
+        {
+          "team_1": "6",
+          "team_2": "3"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 1246,
+            "self": "/api/players/1246",
+            "name": "Arthur Hugounenq",
+            "short_name": "Hugounenq",
+            "nationality": "FR",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1246-280"
+            }
+          },
+          {
+            "id": 280,
+            "self": "/api/players/280",
+            "name": "Bastien Blanque",
+            "short_name": "Blanque",
+            "nationality": "FR",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1246-280"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 1233,
+            "self": "/api/players/1233",
+            "name": "Noe Navarro Porras",
+            "short_name": "Navarro",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1233-179"
+            }
+          },
+          {
+            "id": 179,
+            "self": "/api/players/179",
+            "name": "Matteo Sargolini",
+            "short_name": "Sargolini",
+            "nationality": "IT",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1233-179"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-27T19:15:14+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15337/headtohead",
+        "prev": "/api/matches/15336",
+        "next": "/api/matches/15329"
+      }
+    },
+    {
+      "id": 15338,
+      "self": "/api/matches/15338",
+      "name": "Boronad/Robert - Sanchez/Fuertes",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 11,
+      "seeds": {
+        "team_1": null,
+        "team_2": "6"
+      },
+      "played_at": "2026-11-27",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": "Court 1",
+      "court_order": 2,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "2",
+          "team_2": "6"
+        },
+        {
+          "team_1": "5",
+          "team_2": "7"
+        }
+      ],
+      "winner": "team_2",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 473,
+            "self": "/api/players/473",
+            "name": "Yoan Boronad",
+            "short_name": "Boronad",
+            "nationality": "FR",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/473-1149"
+            }
+          },
+          {
+            "id": 1149,
+            "self": "/api/players/1149",
+            "name": "Jeremy Robert",
+            "short_name": "Robert",
+            "nationality": "FR",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/473-1149"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 1271,
+            "self": "/api/players/1271",
+            "name": "Pablo Sanchez Vicente",
+            "short_name": "Sanchez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1271-908"
+            }
+          },
+          {
+            "id": 908,
+            "self": "/api/players/908",
+            "name": "Iago Fuertes Leonardo",
+            "short_name": "Fuertes",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1271-908"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-27T19:15:15+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15338/headtohead",
+        "prev": "/api/matches/15339",
+        "next": "/api/matches/15328"
+      }
+    },
+    {
+      "id": 15339,
+      "self": "/api/matches/15339",
+      "name": "Cassetta/Oviedo - Gimeno/Miro",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 12,
+      "seeds": {
+        "team_1": "7",
+        "team_2": "LL"
+      },
+      "played_at": "2026-11-27",
+      "schedule_label": "Not before 4:00 PM",
+      "scheduled_at": "2026-11-27T16:00:00+01:00",
+      "scheduled_at_local": "2026-11-27T16:00:00+01:00",
+      "court": "Court 1",
+      "court_order": 1,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "6",
+          "team_2": "3"
+        },
+        {
+          "team_1": "6",
+          "team_2": "4"
+        }
+      ],
+      "winner": "team_1",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 232,
+            "self": "/api/players/232",
+            "name": "Marco Cassetta",
+            "short_name": "Cassetta",
+            "nationality": "IT",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/marco-cassetta.webp",
+            "connections": {
+              "pair": "/api/pairs/232-1437"
+            }
+          },
+          {
+            "id": 1437,
+            "self": "/api/players/1437",
+            "name": "Fabian Oviedo Berazategui",
+            "short_name": "Oviedo",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/232-1437"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 1877,
+            "self": "/api/players/1877",
+            "name": "Gerard Gimeno Centelles",
+            "short_name": "Gimeno",
+            "nationality": "ES",
+            "side": null,
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1877-1878"
+            }
+          },
+          {
+            "id": 1878,
+            "self": "/api/players/1878",
+            "name": "Lluis Miro Garrido",
+            "short_name": "Miro",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1877-1878"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-27T18:15:15+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15339/headtohead",
+        "next": "/api/matches/15338"
+      }
+    },
+    {
+      "id": 15340,
+      "self": "/api/matches/15340",
+      "name": "Lambrechts/De Roose - Groen/Groen",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 13,
+      "seeds": {
+        "team_1": "WC",
+        "team_2": "Q"
+      },
+      "played_at": "2026-11-27",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": "Center Court",
+      "court_order": 2,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "3",
+          "team_2": "6"
+        },
+        {
+          "team_1": "5",
+          "team_2": "7"
+        }
+      ],
+      "winner": "team_2",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 1407,
+            "self": "/api/players/1407",
+            "name": "Nathan Lambrechts",
+            "short_name": "Lambrechts",
+            "nationality": "BE",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1407-2508"
+            }
+          },
+          {
+            "id": 2508,
+            "self": "/api/players/2508",
+            "name": "Maxime De Roose",
+            "short_name": "De Roose",
+            "nationality": "BE",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1407-2508"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 2511,
+            "self": "/api/players/2511",
+            "name": "Kai Groen",
+            "short_name": "Groen",
+            "nationality": "NL",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/2511-2510"
+            }
+          },
+          {
+            "id": 2510,
+            "self": "/api/players/2510",
+            "name": "Mats Groen",
+            "short_name": "Groen",
+            "nationality": "NL",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/2511-2510"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-27T20:15:17+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15340/headtohead",
+        "prev": "/api/matches/15342",
+        "next": "/api/matches/15327"
+      }
+    },
+    {
+      "id": 15341,
+      "self": "/api/matches/15341",
+      "name": "Sichez/Perez - Guerrero/Platania",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 14,
+      "seeds": {
+        "team_1": "Q",
+        "team_2": null
+      },
+      "played_at": "2026-11-27",
+      "schedule_label": "Not before 4:00 PM",
+      "scheduled_at": "2026-11-27T16:00:00+01:00",
+      "scheduled_at_local": "2026-11-27T16:00:00+01:00",
+      "court": "Court 3",
+      "court_order": 1,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "4",
+          "team_2": "6"
+        },
+        {
+          "team_1": "3",
+          "team_2": "6"
+        }
+      ],
+      "winner": "team_2",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 1349,
+            "self": "/api/players/1349",
+            "name": "Romain Sichez",
+            "short_name": "Sichez",
+            "nationality": "FR",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1349-1345"
+            }
+          },
+          {
+            "id": 1345,
+            "self": "/api/players/1345",
+            "name": "Pierre Perez Le Tiec",
+            "short_name": "Perez",
+            "nationality": "FR",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1349-1345"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 1259,
+            "self": "/api/players/1259",
+            "name": "Jairo Guerrero Escarcena",
+            "short_name": "Guerrero",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1259-178"
+            }
+          },
+          {
+            "id": 178,
+            "self": "/api/players/178",
+            "name": "Matteo Platania",
+            "short_name": "Platania",
+            "nationality": "IT",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1259-178"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-27T18:15:15+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15341/headtohead",
+        "next": "/api/matches/15335"
+      }
+    },
+    {
+      "id": 15342,
+      "self": "/api/matches/15342",
+      "name": "Släryd/Rutgersson - Axelsson/Ortega",
+      "url": null,
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 15,
+      "seeds": {
+        "team_1": null,
+        "team_2": "2"
+      },
+      "played_at": "2026-11-27",
+      "schedule_label": "Not before 4:00 PM",
+      "scheduled_at": "2026-11-27T16:00:00+01:00",
+      "scheduled_at_local": "2026-11-27T16:00:00+01:00",
+      "court": "Center Court",
+      "court_order": 1,
+      "status": "finished",
+      "score": [
+        {
+          "team_1": "3",
+          "team_2": "6"
+        },
+        {
+          "team_1": "7",
+          "team_2": "6"
+        },
+        {
+          "team_1": "3",
+          "team_2": "6"
+        }
+      ],
+      "winner": "team_2",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 1408,
+            "self": "/api/players/1408",
+            "name": "Willy Släryd",
+            "short_name": "Släryd",
+            "nationality": "SE",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1408-190"
+            }
+          },
+          {
+            "id": 190,
+            "self": "/api/players/190",
+            "name": "Douglas Rutgersson",
+            "short_name": "Rutgersson",
+            "nationality": "SE",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/1408-190"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 141,
+            "self": "/api/players/141",
+            "name": "Adam Axelsson",
+            "short_name": "Axelsson",
+            "nationality": "SE",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/141-205"
+            }
+          },
+          {
+            "id": 205,
+            "self": "/api/players/205",
+            "name": "Mario Ortega",
+            "short_name": "Ortega",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/mario-ortega.webp",
+            "connections": {
+              "pair": "/api/pairs/141-205"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-11-27T19:15:15+01:00",
+      "connections": {
+        "tournament": "/api/tournaments/860",
+        "headtohead": "/api/matches/15342/headtohead",
+        "next": "/api/matches/15340"
+      }
+    }
+  ]
+}
