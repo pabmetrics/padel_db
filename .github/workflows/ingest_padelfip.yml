@@ -1,9 +1,11 @@
 name: ingest_padelfip
 
 on:
-  schedule:
-    # Lunes 06:45 hora española, entre F1 (06:00) y F2 (06:30+ejecución) — doc 01 §5
-    - cron: "45 5 * * 1"
+  # Cron desactivado el 09/12/2026: padelfip.com sirve el reto antibots de
+  # Cloudflare ("Just a moment...", HTTP 403) a cualquier cliente sin navegador,
+  # también desde una IP doméstica. Fallaba todas las semanas desde el 09/11.
+  # Se puede lanzar a mano para comprobar si lo han quitado.
+  # Antes: lunes 06:45 hora española — cron "45 5 * * 1" (doc 01 §5)
   workflow_dispatch: {}
 
 jobs:
