@@ -41,10 +41,18 @@ def apellido(nombre_completo: str) -> str:
 
 
 def _latest_dir(root: Path) -> Path | None:
+    """Último snapshot con datos. Los vacíos se saltan: desde el 09/11/2026
+    padelfip.com bloquea con Cloudflare y la ingesta guardaba snapshots de 0
+    filas que dejaban sin resultado alternativo a todo el FIP Tour."""
     if not root.exists():
         return None
-    dirs = sorted((p for p in root.glob("dt=*") if p.is_dir()), key=lambda p: p.name)
-    return dirs[-1] if dirs else None
+    dirs = sorted((p for p in root.glob("dt=*") if p.is_dir()), key=lambda p: p.name, reverse=True)
+    for i, d in enumerate(dirs):
+        if json.loads((d / "data.json").read_text(encoding="utf-8")).get("items"):
+            if i:
+                print(f"::warning::{root.relative_to(REPO_ROOT)}: {i} snapshot(s) recientes vacíos, uso {d.name}")
+            return d
+    return None
 
 
 def build() -> Path:
