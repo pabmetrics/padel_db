@@ -108,3 +108,10 @@ def test_cifras_que_cuadran_con_el_lider_del_grafico():
     assert formatos.dato_principal("Saque y resto", v)["cifra"] == "55,8 %"
     r = {"pareja": "A / B", "ventaja_puntos": 1980, "segundo_puesto": 3, "circuito": "femenino"}
     assert "n.º 3" in formatos.dato_principal("#RankingLunes", r)["etiqueta"]
+
+
+def test_pregunta_propia_para_filas_que_no_son_lider(tmp_path):
+    v = {"pareja": "Martin Di Nenno / Francisco Navarro", "pct_remontada": 10.0, "pct_remontada_circuito": 10.4, "circuito": "masculino"}
+    salidas = formatos.dibujar("pregunta", "Remontadas", v, "padelapi.org", "#PREVIA", tmp_path,
+                               pregunta="¿Qué porcentaje remontan Di Nenno/Navarro tras perder el primer set?")
+    assert {"16x9", "4x5", "respuesta_16x9", "respuesta_4x5"} <= set(salidas)

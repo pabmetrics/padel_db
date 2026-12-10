@@ -10,6 +10,11 @@ dato de otra manera, con la misma marca:
 
 `dato_principal()` decide, por serie, cuál es la cifra y cuál la pregunta.
 Si una serie no está aquí, solo tiene su gráfico.
+
+**Las preguntas por defecto son de líder** («¿qué pareja remonta más…?»):
+solo son ciertas con los `values` que eligen los gráficos de la cola (la
+fila de cabeza). Con cualquier otra fila hay que pasar `pregunta=` propia;
+el 10/12 salió «¿quién remonta más?» con una pareja de las que menos.
 """
 
 from __future__ import annotations
@@ -141,7 +146,7 @@ def _tarjeta(tamano: tuple[float, float], tema: str, serie: str, fuente_txt: str
 
 
 def dibujar(formato: str, serie: str, values: dict[str, Any], fuente_txt: str, registro: str,
-            out_dir: Path, tema: str = "oscuro") -> dict[str, Path]:
+            out_dir: Path, tema: str = "oscuro", pregunta: str | None = None) -> dict[str, Path]:
     """PNG del formato en los dos tamaños. «pregunta» devuelve también la
     tarjeta de respuesta (`respuesta_16x9`/`respuesta_4x5`)."""
     if formato not in ("cifra", "pregunta"):
@@ -149,6 +154,8 @@ def dibujar(formato: str, serie: str, values: dict[str, Any], fuente_txt: str, r
     dato = dato_principal(serie, values)
     if dato is None:
         raise ValueError(f"la serie {serie!r} no tiene formato {formato!r}")
+    if pregunta:
+        dato = {**dato, "pregunta": pregunta}
     base = registro.lstrip("#")
     salidas: dict[str, Path] = {}
     for clave, tamano in (("16x9", TAMANO_X), ("4x5", TAMANO_IG)):
