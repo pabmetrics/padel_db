@@ -215,3 +215,19 @@ copiarlo. No publica nada: publicar sigue siendo de una persona.
 - Por qué Telegram y no los borradores de X: X no permite crear borradores
   desde fuera (ni con API), y Typefully, que sí tiene API de borradores, se
   queda en unos 10 posts al mes en el plan gratuito.
+
+## Variedad de la cola (10/12/2026)
+
+Pablo veía los candidatos repetitivos en gráficos y temas y publicaba menos. En noviembre y diciembre salieron 112 candidatos, el 56 % de solo tres series, y cada serie siempre con el mismo gráfico. Cambios:
+
+- **Filtro de interés** (`copy_factory/interes.py`): un candidato con jugadores solo entra si alguno está en el top 30 del último `gold/ranking_semana`. No se aplica a «La noticia en datos» ni a los gráficos a medida. Si no pasa, se prueba el siguiente ángulo del hueco.
+- **Formatos** (`chart_factory/formatos.py`): con los mismos `values` hay dos formatos más, además del gráfico. Uno es **cifra** (cifra grande, de quién es y qué significa). El otro es **pregunta** (tarjeta con la pregunta y otra con la respuesta; el borrador es fijo, sin LLM, para no destapar la respuesta). Para cada serie, la cifra es la misma métrica por la que su gráfico elige al líder; si no, la pregunta «¿quién tiene más…?» sería falsa.
+- **Límites** (`copy_factory/variedad.py`):
+  - como mucho 3 candidatos al día;
+  - cada serie una vez cada 7 días («El torneo en datos» y «La noticia en datos», una al día);
+  - nadie protagoniza dos candidatos el mismo día;
+  - formatos distintos en el mismo día, con un orden que rota;
+  - el circuito que va primero se alterna cada semana.
+- La noticia del día se genera antes que las series del calendario.
+- El candidato lleva `formato`. En la pregunta se añaden `png_respuesta_16x9` y `png_respuesta_4x5`; en cifra y pregunta, `png_grafico_16x9` (el gráfico de la serie, por si se prefiere). Telegram envía también la respuesta y `export_web` copia todas las claves `png_*`.
+- Una semana simulada (11-17/12 con los datos del 09/12) sale con 7 candidatos en vez de unos 20, todos de jugadores del top o sin jugadores.

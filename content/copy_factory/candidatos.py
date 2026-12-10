@@ -41,12 +41,22 @@ from content.chart_factory import (
     torneo_previa,
     trends,
 )
+from content.chart_factory import formatos
 from content.chart_factory.marca import devolver_registro
 from content.copy_factory.calendario import cargar_torneos, series_del_dia
 from content.copy_factory.cola import QUEUE_ROOT, anadir_candidato
 from content.copy_factory.copy_factory import _cliente, generar_texto
 from content.copy_factory.historial import DIAS_SIN_REPETIR, candidato_repetido
+from content.copy_factory.interes import es_interesante
 from content.copy_factory.nombres import normalizar_nombres, verificar_nombres
+from content.copy_factory.variedad import (
+    SERIE_DE,
+    cupo_lleno,
+    elegir_formato,
+    orden_sexos,
+    protagonista_de_hoy,
+    serie_reciente,
+)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -132,6 +142,15 @@ def _escribir_candidato(metadatos: dict, fecha_cola: str, filtrar_repetidos: boo
             devolver_registro(metadatos["registro"])
             raise ValueError(f"repite {anterior['registro']} ({anterior['serie']}) de hace menos de "
                              f"{DIAS_SIN_REPETIR} días; no se encola")
+        if mismo := protagonista_de_hoy(values, date.fromisoformat(fecha_cola), QUEUE_ROOT):
+            devolver_registro(metadatos["registro"])
+            raise ValueError(f"mismo protagonista que {mismo}, de hoy; no se encola")
+        interesa, motivo = es_interesante(metadatos["serie"], values)
+        if not interesa:
+            devolver_registro(metadatos["registro"])
+            raise ValueError(f"poco interés: {motivo}; no se encola")
+    automatico = filtrar_repetidos and "pedido" not in metadatos and "noticia" not in metadatos
+    formato = elegir_formato(metadatos["serie"], values, date.fromisoformat(fecha_cola), QUEUE_ROOT) if automatico else "grafico"
     avisos = list(metadatos.get("avisos", []))
     publicable = metadatos.get("publicable", True)
 
@@ -139,8 +158,23 @@ def _escribir_candidato(metadatos: dict, fecha_cola: str, filtrar_repetidos: boo
     avisos += avisos_nombres
     publicable = publicable and not bloquea
 
+    pngs = {"png_16x9": _ruta_relativa(_copiar_png(metadatos["png_16x9"], metadatos["registro"], fecha_cola)),
+            "png_4x5": _ruta_relativa(_copiar_png(metadatos["png_4x5"], metadatos["registro"], fecha_cola))}
+    if formato != "grafico":
+        # Otro formato con los mismos datos (formatos.py). El gráfico de la serie
+        # se queda en la carpeta por si Pablo lo prefiere, pero no es el candidato.
+        tarjetas = formatos.dibujar(formato, metadatos["serie"], values, metadatos["fuente_txt"],
+                                    metadatos["registro"], QUEUE_ROOT / fecha_cola)
+        pngs = {f"png_{clave}": _ruta_relativa(ruta) for clave, ruta in tarjetas.items()}
+        pngs["png_grafico_16x9"] = _ruta_relativa(QUEUE_ROOT / fecha_cola / f"{metadatos['registro'].lstrip('#')}_{metadatos['png_16x9'].name}")
+
     try:
-        textos = generar_texto(metadatos["serie"], values, metadatos["fuente_txt"]) if publicable else None
+        if not publicable:
+            textos = None
+        elif formato == "pregunta":  # sin LLM: el texto no puede destapar la respuesta
+            textos = formatos.texto_pregunta(metadatos["serie"], values, metadatos["fuente_txt"])
+        else:
+            textos = generar_texto(metadatos["serie"], values, metadatos["fuente_txt"])
     except ValueError:
         devolver_registro(metadatos["registro"])  # no va a la cola: que su número no quede como hueco
         raise
@@ -152,8 +186,8 @@ def _escribir_candidato(metadatos: dict, fecha_cola: str, filtrar_repetidos: boo
         "fecha_dato": metadatos["fecha_dato"],
         "values": values,
         "fuente_txt": metadatos["fuente_txt"],
-        "png_16x9": _ruta_relativa(_copiar_png(metadatos["png_16x9"], metadatos["registro"], fecha_cola)),
-        "png_4x5": _ruta_relativa(_copiar_png(metadatos["png_4x5"], metadatos["registro"], fecha_cola)),
+        **pngs,
+        "formato": formato,
         "borrador_x": textos["x"] if textos else None,
         "borrador_ig": textos["instagram"] if textos else None,
         "publicable": publicable,
@@ -166,7 +200,7 @@ def _escribir_candidato(metadatos: dict, fecha_cola: str, filtrar_repetidos: boo
         candidato["noticia"] = metadatos["noticia"]
 
     out_file = anadir_candidato(candidato, fecha_cola)
-    print(f"{metadatos['registro']} {metadatos['serie']} -> {out_file.relative_to(REPO_ROOT)}")
+    print(f"{metadatos['registro']} {metadatos['serie']} [{formato}] -> {out_file.relative_to(REPO_ROOT)}")
     for aviso in avisos:
         print(f"  aviso: {aviso}")
     print(f"  X: {textos['x']}" if textos else "  no publicable: sin borrador")
@@ -246,14 +280,36 @@ def main(argv: list[str] | None = None) -> int:
     _cliente()
 
     errores = 0
+    # Con calendario: cupo diario, una serie por semana y formatos variados (variedad.py).
+    limitar = filtrar and series is not None
+
+    if not args.serie:  # la noticia del día primero: es lo más actual
+        try:
+            generar_noticia_del_dia(args.fecha)
+        except Exception as e:  # noqa: BLE001 - sin noticia no se cae el resto de la cola
+            errores += 1
+            print(f"  ERROR (noticia del día): {type(e).__name__}: {e}")
+
+    def sin_hueco(nombre: str) -> str | None:
+        if not limitar:
+            return None
+        if cupo_lleno(args.fecha):
+            return "cupo del día lleno"
+        if serie_reciente(SERIE_DE.get(nombre, nombre), args.fecha):
+            return "la serie ya salió esta semana"
+        return None
+
     for hueco in GENERADORES_CON_PARAMETRO:
         if series is not None and hueco not in series:
             continue
         # Con el calendario, varios ángulos por hueco; a mano o con --todas, la serie tal cual.
         angulos = orden_angulos(hueco, args.fecha) if (filtrar and series is not None) else [hueco]
-        for i in range(2):
+        for i in (orden_sexos(args.fecha) if limitar else (0, 1)):
             for nombre in angulos:
                 generador, valores = GENERADORES_CON_PARAMETRO[nombre]
+                if motivo := sin_hueco(nombre):
+                    print(f"  saltado ({nombre}, {valores[i]}): {motivo}")
+                    continue
                 try:
                     generar_candidato(generador, valores[i], args.fecha.isoformat(), filtrar)
                     break
@@ -267,6 +323,9 @@ def main(argv: list[str] | None = None) -> int:
     for nombre, generador in GENERADORES_SIN_PARAMETRO.items():
         if series is not None and nombre not in series:
             continue
+        if motivo := sin_hueco(nombre):
+            print(f"  saltado ({nombre}): {motivo}")
+            continue
         try:
             generar_candidato_simple(generador, args.fecha.isoformat(), filtrar)
         except (ValueError, SystemExit) as e:
@@ -274,13 +333,6 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as e:  # noqa: BLE001
             errores += 1
             print(f"  ERROR ({nombre}): {type(e).__name__}: {e}")
-
-    if not args.serie:  # la noticia del día, cada día, también en fin de semana
-        try:
-            generar_noticia_del_dia(args.fecha)
-        except Exception as e:  # noqa: BLE001 - sin noticia no se cae el resto de la cola
-            errores += 1
-            print(f"  ERROR (noticia del día): {type(e).__name__}: {e}")
 
     return 1 if errores else 0
 

@@ -144,7 +144,7 @@ def export_cola() -> None:
         candidatos = json.loads((dia / "candidates.json").read_text(encoding="utf-8"))
         (COLA / dia.name).mkdir(exist_ok=True)
         for c in candidatos:
-            for clave in ("png_16x9", "png_4x5"):
+            for clave in [k for k in c if k.startswith("png_") and c[k]]:  # formatos: respuesta y gráfico original
                 origen = REPO_ROOT / c[clave]
                 shutil.copy(origen, COLA / dia.name / origen.name)
                 c[clave] = f"{BASE_URL}/cola/{dia.name}/{origen.name}"

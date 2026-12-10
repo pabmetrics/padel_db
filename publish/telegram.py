@@ -35,7 +35,8 @@ MAX_PIE_FOTO = 1024  # límite de Telegram para el pie de una foto
 
 
 def pie_de_foto(c: dict[str, Any]) -> str:
-    lineas = [f"{c['registro']} · {c['serie']}"]
+    formato = f" · {c['formato']}" if c.get("formato", "grafico") != "grafico" else ""
+    lineas = [f"{c['registro']} · {c['serie']}{formato}"]
     if not c.get("publicable", True) or not c.get("borrador_x"):
         lineas.append("⛔ No publicable: sin borrador.")
     for aviso in c.get("avisos", []):
@@ -72,6 +73,12 @@ def enviar(fecha: str, *, token: str, chat_id: str, cliente: httpx.Client, queue
             r = cliente.post(API.format(token=token, metodo="sendPhoto"),
                              data={"chat_id": chat_id, "caption": pie_de_foto(c)}, files={"photo": imagen})
         r.raise_for_status()
+        if c.get("png_respuesta_16x9"):  # formato pregunta: la respuesta en otra imagen
+            with (repo_root / c["png_respuesta_16x9"]).open("rb") as imagen:
+                r = cliente.post(API.format(token=token, metodo="sendPhoto"),
+                                 data={"chat_id": chat_id, "caption": f"{c['registro']} · respuesta"},
+                                 files={"photo": imagen})
+            r.raise_for_status()
         if c.get("borrador_x"):
             r = cliente.post(API.format(token=token, metodo="sendMessage"),
                              data={"chat_id": chat_id, "text": c["borrador_x"], "disable_web_page_preview": "true"})
