@@ -124,3 +124,16 @@ def test_la_tarjeta_no_corta_texto(tmp_path):
     formatos.dibujar("pregunta", "Remontadas", v, "f", "#PREVIA", tmp_path, pregunta=larga)  # cabe reduciendo la letra
     with pytest.raises(ValueError, match="demasiado largo"):
         formatos.dibujar("pregunta", "Remontadas", v, "f", "#PREVIA", tmp_path, pregunta=larga * 4)
+
+
+def test_paquete_apellidos_y_encuesta():
+    from content.chart_factory.paquete import apellido, etiqueta_pareja, opciones_encuesta
+    assert apellido("Delfina Brea Senesi") == "Brea"
+    assert apellido("Martin Di Nenno") == "Di Nenno"
+    assert etiqueta_pareja("Gonzalo Alfonso / Tino Libaak") == "Alfonso/Libaak"
+    ranking = [("Gonzalo Alfonso / Tino Libaak", 9), ("Edu Alonso / Aimar Goñi", 8), ("Jairo Bautista / Lucas Bergamini", 6),
+               ("Manuel Aragon Herrera / Albert Roglan Pons", 6), ("David Gala / Enzo Jensen", 5)]
+    opciones, avisos = opciones_encuesta(ranking)
+    assert opciones == sorted(opciones) and "Alfonso/Libaak" in opciones and len(opciones) == 4 and not avisos
+    empate = [("A B / C D", 9), ("E F / G H", 9), ("I J / K L", 5)]
+    assert opciones_encuesta(empate)[0] == []  # sin respuesta única no hay pregunta

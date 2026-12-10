@@ -36,7 +36,8 @@ def seleccionar(rows: list[dict], categoria: str, n: int = TOP) -> list[dict]:
                                           r["pareja"]))[:n]
 
 
-def build(categoria: str = "men") -> dict:
+def build(categoria: str = "men", *, registro: str | None = None, out_dir: Path | None = None) -> dict:
+    """`registro`/`out_dir`: para una vista previa (editor) sin gastar número ni escribir en la cola."""
     dt_dir = _latest_dir(GOLD_ROOT)
     fecha = dt_dir.name.removeprefix("fecha_dato=")
     rows = json.loads((dt_dir / "data.json").read_text(encoding="utf-8"))
@@ -61,8 +62,8 @@ def build(categoria: str = "men") -> dict:
         cifra=lambda r: str(r["victorias_ante_mejor_semilla"]),
         detalle=lambda r: f"de {r['partidos_ante_mejor_semilla']}",
     )
-    registro = siguiente_registro()
-    salidas = dibujar_y_guardar(g, top, OUT_ROOT / fecha, f"matagigantes_{categoria}", registro)
+    registro = registro or siguiente_registro()
+    salidas = dibujar_y_guardar(g, top, out_dir or OUT_ROOT / fecha, f"matagigantes_{categoria}", registro)
 
     avisos = []
     values_empate = {}
@@ -90,6 +91,7 @@ def build(categoria: str = "men") -> dict:
         "fuente_txt": f"{lider['fuente_txt']} — {fecha}",
         "png_16x9": salidas["16x9"],
         "png_4x5": salidas["4x5"],
+        "ranking": [(r["pareja"], r["victorias_ante_mejor_semilla"]) for r in top],  # opciones de encuesta del editor
     }
 
 

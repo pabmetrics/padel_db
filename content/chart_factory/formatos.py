@@ -156,7 +156,8 @@ def _tarjeta(tamano: tuple[float, float], tema: str, serie: str, fuente_txt: str
 
 
 def dibujar(formato: str, serie: str, values: dict[str, Any], fuente_txt: str, registro: str,
-            out_dir: Path, tema: str = "oscuro", pregunta: str | None = None) -> dict[str, Path]:
+            out_dir: Path, tema: str = "oscuro", pregunta: str | None = None,
+            pista: str = "La respuesta, en la siguiente imagen →") -> dict[str, Path]:
     """PNG del formato en los dos tamaños. «pregunta» devuelve también la
     tarjeta de respuesta (`respuesta_16x9`/`respuesta_4x5`)."""
     if formato not in ("cifra", "pregunta"):
@@ -179,7 +180,7 @@ def dibujar(formato: str, serie: str, values: dict[str, Any], fuente_txt: str, r
         else:
             pregunta = [("PREGUNTA", "medio", 18, "enfasis"),
                         (dato["pregunta"], "titulo", 48 if vertical else 44, "texto_principal"),
-                        ("La respuesta, en la siguiente imagen →", "texto", 22, "texto_secundario")]
+                        (pista, "texto", 22, "texto_secundario")]
             salidas[clave] = _tarjeta(tamano, tema, serie, fuente_txt, registro, pregunta,
                                       out_dir / f"{base}_pregunta_{clave}.png")
             salidas[f"respuesta_{clave}"] = _tarjeta(tamano, tema, serie, fuente_txt, registro,

@@ -35,7 +35,8 @@ def seleccionar(rows: list[dict], categoria: str, n: int = TOP) -> list[dict]:
     return sorted(validas, key=lambda r: (-r["pct_remontada"], -r["primer_set_perdido"], r["pareja"]))[:n]
 
 
-def build(categoria: str = "men") -> dict:
+def build(categoria: str = "men", *, registro: str | None = None, out_dir: Path | None = None) -> dict:
+    """`registro`/`out_dir`: para una vista previa (editor) sin gastar número ni escribir en la cola."""
     dt_dir = _latest_dir(GOLD_ROOT)
     fecha = dt_dir.name.removeprefix("fecha_dato=")
     rows = json.loads((dt_dir / "data.json").read_text(encoding="utf-8"))
@@ -61,8 +62,8 @@ def build(categoria: str = "men") -> dict:
         detalle=lambda r: f"{r['remontadas']} de {r['primer_set_perdido']}",
         referencia=Referencia(media, f"media del circuito: {formato_es(media, 1)} %"),
     )
-    registro = siguiente_registro()
-    salidas = dibujar_y_guardar(g, top, OUT_ROOT / fecha, f"remontadas_{categoria}", registro)
+    registro = registro or siguiente_registro()
+    salidas = dibujar_y_guardar(g, top, out_dir or OUT_ROOT / fecha, f"remontadas_{categoria}", registro)
 
     avisos = []
     values_empate = {}
@@ -89,6 +90,7 @@ def build(categoria: str = "men") -> dict:
         "fuente_txt": f"{lider['fuente_txt']} — {fecha}",
         "png_16x9": salidas["16x9"],
         "png_4x5": salidas["4x5"],
+        "ranking": [(r["pareja"], r["pct_remontada"]) for r in top],  # opciones de encuesta del editor
     }
 
 
