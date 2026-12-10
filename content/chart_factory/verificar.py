@@ -69,15 +69,23 @@ def marcador_desde(marcador: str | None, t: int) -> str:
     return ", ".join(sets)
 
 
-def partidos_de(serie: str, nombres: frozenset[str], partidos: list[dict[str, Any]], temporada: int) -> list[dict[str, Any]]:
-    """Partidos que cuentan para la serie, con `cuenta` (numerador) y el marcador desde la pareja."""
+def _ids(p: dict[str, Any], t: int) -> frozenset[str]:
+    return frozenset(filter(None, ((p.get(f"equipo_{t}_jugador_{i}") or {}).get("jugador_id") for i in (1, 2))))
+
+
+def partidos_de(serie: str, nombres: frozenset[str], partidos: list[dict[str, Any]], temporada: int,
+                ids: frozenset[str] = frozenset()) -> list[dict[str, Any]]:
+    """Partidos que cuentan para la serie, con `cuenta` (numerador) y el marcador desde la pareja.
+    La pareja se busca por nombre o, si se dan, por sus dos ids (padelapi a veces
+    escribe el nombre de otra forma: «Julieta Bidahorria» / «Julieta Evangelina Bidahorria»)."""
     salida = []
     for p in sorted(partidos, key=lambda p: str(p.get("fecha"))):
         if not str(p.get("fecha", "")).startswith(str(temporada)):
             continue
         if p.get("marcador_incoherente") or p.get("ganador") not in ("team_1", "team_2"):
             continue
-        t = 1 if _pareja(p, 1) == nombres else 2 if _pareja(p, 2) == nombres else None
+        es = lambda k: _pareja(p, k) == nombres or (len(ids) == 2 and _ids(p, k) == ids)
+        t = 1 if es(1) else 2 if es(2) else None
         if t is None:
             continue
         o = 3 - t
@@ -127,12 +135,16 @@ def verificar(serie: str, pareja: str, lider: bool = False,
     if not mismas:
         return {"ok": False, "errores": [f"{pareja} no está en {fichero}"], "partidos": [], "fichero": fichero}
     fila = max(mismas, key=lambda f: f[den])
-    if len(mismas) > 1:
-        errores.append(f"la pareja sale partida en {len(mismas)} filas de gold (algún jugador con dos ids)")
+    otras_cat = [f for f in mismas if f["categoria"] != fila["categoria"]]
+    if otras_cat:
+        errores.append(f"la pareja sale también en {otras_cat[0]['categoria']}: categoría mal puesta en algún partido")
+    if len(mismas) - len(otras_cat) > 1:
+        errores.append(f"la pareja sale partida en {len(mismas) - len(otras_cat)} filas de gold (algún jugador con dos ids)")
 
     if partidos is None:
         partidos = json.loads(FACT_PARTIDO.read_text(encoding="utf-8"))
-    lista = partidos_de(serie, nombres, partidos, fila["temporada"])
+    lista = partidos_de(serie, nombres, [p for p in partidos if p.get("categoria") == fila["categoria"]], fila["temporada"],
+                        ids=frozenset(filter(None, (fila.get("jugador_1_id"), fila.get("jugador_2_id")))))
     avisos: list[str] = []
     con_id = [x for x in lista if not x["sin_id"]]
     n_num, n_den = sum(x["cuenta"] for x in con_id), len(con_id)
@@ -159,7 +171,7 @@ def verificar(serie: str, pareja: str, lider: bool = False,
             if otra is fila:
                 continue
             r = verificar(serie, otra["pareja"], partidos=partidos, gold=(filas, fichero))
-            if any(e.startswith(("no cuadra", "la pareja sale partida")) for e in r["errores"]):
+            if any(e.startswith(("no cuadra", "la pareja sale")) for e in r["errores"]):
                 errores.append(f"ranking dudoso: {otra['pareja']} no cuadra ({r['cifra']} según los partidos)")
 
     niveles: dict[str, int] = {}

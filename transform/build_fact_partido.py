@@ -31,6 +31,25 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 BRONZE_MATCHES_ROOT = REPO_ROOT / "bronze" / "padelapi" / "matches"
 SILVER_ROOT = REPO_ROOT / "silver"
 ESTADOS_INCOMPLETOS = {"walkover": "walkover", "retired": "abandono"}
+CATEGORIA_POR_SEXO = {"M": "men", "F": "women"}
+
+
+def _sexo_por_jugador() -> dict[str, str]:
+    """jugador_id -> sexo, del último dim_jugador (se construye antes en el workflow)."""
+    dirs = sorted((SILVER_ROOT / "dim_jugador").glob("dt=*/data.json"))
+    if not dirs:
+        return {}
+    return {d["jugador_id"]: d["sexo"] for d in json.loads(dirs[-1].read_text(encoding="utf-8")) if d.get("sexo")}
+
+
+def categoria_corregida(categoria: str | None, jugadores: list[dict[str, Any] | None], sexo: dict[str, str]) -> str | None:
+    """padelapi etiqueta a veces como "men" partidos femeninos (10/12/2026: 33 partidos
+    de FIP Silver Westerbork y Houten). Si todos los jugadores cruzados son del mismo
+    sexo y no cuadra con la categoría, manda el sexo de los jugadores."""
+    sexos = {sexo.get((j or {}).get("jugador_id")) for j in jugadores} - {None}
+    if len(sexos) == 1:
+        return CATEGORIA_POR_SEXO.get(sexos.pop(), categoria)
+    return categoria
 
 
 def _resumen_marcador(score: Any) -> tuple[int | None, int | None, int | None, int | None, str | None]:
@@ -63,6 +82,8 @@ def _resumen_marcador(score: Any) -> tuple[int | None, int | None, int | None, i
 
 def build() -> Path:
     jugador_por_id_fuente = _load_map_padelapi()
+    sexo = _sexo_por_jugador()
+    corregidas = 0
 
     rows: list[dict[str, Any]] = []
     # Walkovers y abandonos (bronze los guarda desde el 29/09/2026) van a
@@ -102,6 +123,9 @@ def build() -> Path:
                 sets_perdedor = sets_b if ganador == "team_1" else sets_a
                 marcador_incoherente = sets_ganador <= sets_perdedor
 
+            categoria = categoria_corregida(match.get("category"), team_1 + team_2, sexo)
+            corregidas += categoria != match.get("category")
+
             destino = incompletos if estado in ESTADOS_INCOMPLETOS else rows
             fila = (
                 {
@@ -109,7 +133,7 @@ def build() -> Path:
                     "torneo_id": torneo_id,
                     "torneo_nombre": payload["tournament"]["name"],
                     "torneo_nivel_padelapi": payload["tournament"].get("level"),
-                    "categoria": match.get("category"),
+                    "categoria": categoria,
                     "fase": match.get("draw"),
                     "ronda": match.get("round_name"),
                     "fecha": match.get("played_at"),
@@ -133,6 +157,8 @@ def build() -> Path:
                 fila["estado"] = ESTADOS_INCOMPLETOS[estado]
             destino.append(fila)
 
+    if corregidas:
+        print(f"fact_partido: {corregidas} partidos con la categoría corregida por el sexo de los jugadores")
     out_dir = SILVER_ROOT / "fact_partido"
     out_dir.mkdir(parents=True, exist_ok=True)
     out_file = out_dir / "data.json"

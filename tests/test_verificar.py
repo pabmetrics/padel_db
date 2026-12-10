@@ -69,3 +69,14 @@ def test_partido_sin_id_es_aviso_y_no_fallo():
     filas = calcular_remontadas(partidos, 2026)
     r = v.verificar("Remontadas", "Ana Uno / Bea Dos", partidos=partidos, gold=(filas, "x"))
     assert r["ok"] and r["avisos"] and "3 de 4" in r["avisos"][0]
+
+
+def test_categoria_corregida_por_sexo_de_los_jugadores():
+    import sys
+    sys.path.insert(0, "transform")
+    from build_fact_partido import categoria_corregida
+    sexo = {"a": "F", "b": "F", "c": "F", "d": "M"}
+    j = lambda *ids: [{"jugador_id": i} for i in ids]
+    assert categoria_corregida("men", j("a", "b", "c", None), sexo) == "women"
+    assert categoria_corregida("men", j("a", "b", "c", "d"), sexo) == "men"   # mixto: no se toca
+    assert categoria_corregida("women", j(None, None), sexo) == "women"
