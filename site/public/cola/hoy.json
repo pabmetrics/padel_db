@@ -1,85 +1,78 @@
 [
   {
-    "registro": "#0366",
-    "serie": "#ParejasEnDatos",
-    "tabla_gold": "parejas_duracion",
-    "fecha_dato": "2026-12-07",
-    "values": {
-      "jugador_1": "Mohamed El Garhy",
-      "jugador_2": "Mohamed Aboulkassem",
-      "duracion_dias": 299,
-      "circuito": "masculino"
-    },
-    "fuente_txt": "padelapi.org · elaboración propia — 2026-12-07",
-    "png_16x9": "https://padeldb.es/cola/2026-12-09/0366_parejas_duracion_men_16x9.png",
-    "png_4x5": "https://padeldb.es/cola/2026-12-09/0366_parejas_duracion_men_4x5.png",
-    "borrador_x": "299 días juntos en el circuito masculino para Mohamed El Garhy y Mohamed Aboulkassem. ¿Llegarán a cumplir el año como pareja?\n\nFuente: padelapi.org · elaboración propia — 2026-12-07",
-    "borrador_ig": "299 días compitiendo juntos en el circuito masculino.\n\nEse es el tiempo que acumulan como pareja Mohamed El Garhy y Mohamed Aboulkassem.\n\n¿Llegarán a cumplir el año juntos en pista?\n\nFuente: padelapi.org · elaboración propia — 2026-12-07\n\n#padel #PadelDB #ParejasEnDatos",
-    "publicable": true,
-    "avisos": [
-      "'Mohamed El Garhy' solo aparece en una fuente (padelapi): grafía sin contrastar",
-      "'Mohamed Aboulkassem' solo aparece en una fuente (padelapi): grafía sin contrastar"
-    ],
-    "estado": "candidato"
-  },
-  {
-    "registro": "#0367",
+    "registro": "#0368",
     "serie": "La noticia en datos",
     "tabla_gold": "fact_partido",
-    "fecha_dato": "2026-12-06",
+    "fecha_dato": "2026-07-02",
     "values": {
-      "titulo_grafico": "Son noticia hoy: sus victorias en 8 semanas",
-      "contexto": "Son noticia hoy por su último resultado",
-      "n_jugadores": 2,
-      "jugador_1": "Arturo Coello",
-      "pct_victorias_1": 100.0,
-      "victorias_1": 19,
-      "partidos_1": 19,
-      "ranking_1": 1,
-      "jugador_2": "Agustin Tapia",
-      "pct_victorias_2": 100.0,
-      "victorias_2": 19,
-      "partidos_2": 19,
-      "ranking_2": 1
+      "titulo_grafico": "Cara a cara: 1-0 en 1 partido",
+      "contexto": "Son noticia hoy por un cambio de pareja",
+      "pareja_1": "Juan Tello / Maximiliano Arce",
+      "pareja_2": "Javier Leal / Francisco Guerrero",
+      "victorias_pareja_1": 1,
+      "victorias_pareja_2": 0,
+      "total_enfrentamientos": 1,
+      "ultimo_ganador": "Juan Tello / Maximiliano Arce",
+      "ultimo_torneo": "Bordeaux P2 2026",
+      "ultimo_fecha": "2026-07-02",
+      "datos_desde": "2026-01-21"
     },
-    "fuente_txt": "padelapi.org / Premier Padel · elaboración propia — 2026-12-06",
-    "png_16x9": "https://padeldb.es/cola/2026-12-09/0367_adhoc_jugadores_16x9.png",
-    "png_4x5": "https://padeldb.es/cola/2026-12-09/0367_adhoc_jugadores_4x5.png",
-    "borrador_x": "19 victorias en 19 partidos en 8 semanas para Arturo Coello y Agustin Tapia (100,0%). Ambos son número 1. ¿Quién les ganará el próximo partido?\n\nFuente: padelapi.org / Premier Padel · elaboración propia — 2026-12-06",
-    "borrador_ig": "19 victorias en 19 partidos en las últimas 8 semanas.\n\nEse es el registro de Arturo Coello y Agustin Tapia, con un 100,0% de efectividad y ambos en el número 1 del ranking.\n\n¿Quién les ganará el próximo partido?\n\nFuente: padelapi.org / Premier Padel · elaboración propia — 2026-12-06\n\n#padel #PadelDB",
+    "fuente_txt": "padelapi.org / Premier Padel · elaboración propia — 2026-07-02",
+    "png_16x9": "https://padeldb.es/cola/2026-12-10/0368_adhoc_h2h_16x9.png",
+    "png_4x5": "https://padeldb.es/cola/2026-12-10/0368_adhoc_h2h_4x5.png",
+    "formato": "grafico",
+    "borrador_x": "1-0 para Juan Tello / Maximiliano Arce ante Javier Leal / Francisco Guerrero en el Bordeaux P2 2026. ¿Se cruzarán con sus nuevas parejas?\n\nFuente: padelapi.org / Premier Padel · elaboración propia — 2026-07-02",
+    "borrador_ig": "Cara a cara: 1-0 para Juan Tello / Maximiliano Arce frente a Javier Leal / Francisco Guerrero.\n\nEl único enfrentamiento registrado desde el 21 de enero de 2026 tuvo lugar el 2 de julio de 2026 en el Bordeaux P2 2026, con victoria de Juan Tello / Maximiliano Arce.\n\nHoy son noticia por un cambio de pareja. ¿Se volverán a cruzar en pista con sus nuevas parejas?\n\nFuente: padelapi.org / Premier Padel · elaboración propia — 2026-07-02\n\n#padel #PadelDB",
     "publicable": true,
     "avisos": [
-      "contexto aportado en el pedido, no sale de gold: 'Son noticia hoy por su último resultado'"
+      "contexto aportado en el pedido, no sale de gold: 'Son noticia hoy por un cambio de pareja'"
     ],
     "estado": "candidato",
     "pedido": {
-      "tipo": "jugadores",
-      "jugadores": [
-        "Arturo Coello",
-        "Agustin Tapia"
+      "tipo": "h2h",
+      "pareja_1": [
+        "Juan Tello",
+        "Maximiliano Arce"
       ],
-      "metrica": "forma_al_dia",
+      "pareja_2": [
+        "Javier Leal",
+        "Francisco Guerrero"
+      ],
       "serie": "La noticia en datos",
-      "titulo": "Son noticia hoy: sus victorias en 8 semanas",
-      "contexto": "Son noticia hoy por su último resultado"
+      "contexto": "Son noticia hoy por un cambio de pareja"
     },
     "noticia": {
-      "titulo": "Tapia, Coello, Bea González y mucho más: consigue el especial de las Premier Padel Finals de Barcelona con Mundo Deportivo",
-      "enlace": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOZ3k4dUhJQzZxM0hwYWpiRnVoQVNITWg0bkNBdUZhSnMxVjlON0lHSl80OGVoTlhoU3p0U1lWcWNIQ2FuYVVJTUw3SWJRTUNNUGZzcWtWdm9WTTVDZGNHTllYaE9hUHlSQVp6bGhzYmxYZ1hlalFkV0liYmxabHk5Smo4OEFWQkNSWU1uRlpZa0g3NUlFSGR6bDl1ZE9fcFhxU1dYdHF0bXA5SmI5V3hWVEk0N2hQVElZNTg4cXBBMjEwTEE3MHBXUktHZ3VCTEJFWndSRmdPLVU1c0htVW9GUTlocVhidmxqSUtBMGw2dEpnWk1GQlBpMXh6MEotcGNuUDg2UnBFVdIBhwJBVV95cUxOZ3k4dUhJQzZxM0hwYWpiRnVoQVNITWg0bkNBdUZhSnMxVjlON0lHSl80OGVoTlhoU3p0U1lWcWNIQ2FuYVVJTUw3SWJRTUNNUGZzcWtWdm9WTTVDZGNHTllYaE9hUHlSQVp6bGhzYmxYZ1hlalFkV0liYmxabHk5Smo4OEFWQkNSWU1uRlpZa0g3NUlFSGR6bDl1ZE9fcFhxU1dYdHF0bXA5SmI5V3hWVEk0N2hQVElZNTg4cXBBMjEwTEE3MHBXUktHZ3VCTEJFWndSRmdPLVU1c0htVW9GUTlocVhidmxqSUtBMGw2dEpnWk1GQlBpMXh6MEotcGNuUDg2UnBFVQ?oc=5",
-      "medio": "Mundo Deportivo",
-      "tipo": "resultado",
-      "tipo_origen": "palabras",
-      "otros_titulares": [
-        "Agustín Tapia se sincera en SPORT: \"Que Nike se fije en mí me llena de orgullo\"",
-        "Arturo Coello y Agustín Tapia buscan cerrar un año histórico en las Premier Padel Finals de Barcelona",
-        "Agustín Tapia: \"Que Nike se fije en mí me llena de orgullo\"",
-        "Agustín Tapia: \"Ganar en Barcelona significa ganar en casa\"",
-        "16 contendientes a un gran título: todos contra Coello y Tapia en el Finals"
-      ],
+      "titulo": "Maxi Arce anuncia oficialmente su nueva alianza con Javi Leal para 2027.",
+      "enlace": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOQzdveFRzbi13YTdiWWdYZVAzNDFJQ1hNVUE3UldHZUc2a3RtQTBCNm9KX0wxb245bHQ2Q0g3RzQ4VkJZQzJiWTlaUjVWZzZHcXJidnl5VjdlTWNrZGszeDctLXZFaG5rMDR2c2RZMnlqajFDNzZBM09kOFJtNGM2NkVJb3NEMWo5eEg4dE9adzAtX3JxTnZfdVA5ZGlDUTVOdFB6Zy1pVE1XeHZfcGc?oc=5",
+      "medio": "Padel Magazine",
+      "tipo": "parejas",
+      "tipo_origen": "gemini",
+      "otros_titulares": [],
       "jugador_ids": [
-        "J2dcff75f4f",
-        "J3f488c4efa"
+        "J57d012fc0b",
+        "J5dfae7a361",
+        "Jb00374b105",
+        "Je4f541002b"
       ]
     }
+  },
+  {
+    "registro": "#0369",
+    "serie": "#MapaDelPádel",
+    "tabla_gold": "pistas_provincia",
+    "fecha_dato": "2026-12-02",
+    "values": {
+      "provincia": "Granada",
+      "elementos_por_10000_hab": 4.5
+    },
+    "fuente_txt": "OpenStreetMap (colaborativo) + INE, Cifras de población · elaboración propia — 2026-12-02",
+    "png_16x9": "https://padeldb.es/cola/2026-12-10/0369_pistas_provincia_16x9.png",
+    "png_4x5": "https://padeldb.es/cola/2026-12-10/0369_pistas_provincia_4x5.png",
+    "formato": "grafico",
+    "borrador_x": "📍 4,5 elementos por cada diez mil habitantes en Granada. ¿Qué cifra esperabas para la provincia?\n\nFuente: OpenStreetMap (colaborativo) + INE, Cifras de población · elaboración propia — 2026-12-02",
+    "borrador_ig": "Granada registra 4,5 elementos por cada diez mil habitantes.\n\n¿Qué cifra esperabas para la provincia?\n\nFuente: OpenStreetMap (colaborativo) + INE, Cifras de población · elaboración propia — 2026-12-02\n\n#padel #PadelDB #Granada",
+    "publicable": true,
+    "avisos": [],
+    "estado": "candidato"
   }
 ]
