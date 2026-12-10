@@ -727,7 +727,8 @@ RONDAS_ES = {
 
 
 def _girar(marcador: str) -> str:
-    return ", ".join("-".join(reversed(s.split("-"))) for s in re.findall(r"\d+-\d+", marcador))
+    # el tie-break puede ir a cualquier lado: «6(5)-7» o «7-6(5)»
+    return ", ".join("-".join(reversed(s.split("-"))) for s in re.findall(r"\d+(?:\(\d+\))?-\d+(?:\(\d+\))?", marcador))
 
 
 def partidos_entre(p1: frozenset[str], p2: frozenset[str], f2: list[dict], f1: list[dict],

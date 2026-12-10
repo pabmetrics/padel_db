@@ -29,8 +29,9 @@ FUENTE_TXT = "padelapi.org · elaboración propia"
 
 
 def ganador_primer_set(marcador_txt: str | None) -> int | None:
-    """1 o 2 según quién ganó el primer set ("6-4, 3-6, 7-5" -> 1)."""
-    m = re.match(r"\s*(\d+)-(\d+)", marcador_txt or "")
+    """1 o 2 según quién ganó el primer set ("6-4, 3-6, 7-5" -> 1). El tie-break
+    puede ir a cualquier lado: "6(5)-7, …" -> 2 (antes del 10/12 esos se perdían)."""
+    m = re.match(r"\s*(\d+)(?:\(\d+\))?-(\d+)", marcador_txt or "")
     if not m or m[1] == m[2]:
         return None
     return 1 if int(m[1]) > int(m[2]) else 2

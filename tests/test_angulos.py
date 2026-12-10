@@ -30,6 +30,8 @@ def _partido(a: tuple[str, str], b: tuple[str, str], ganador: str, marcador: str
 def test_ganador_primer_set():
     assert ganador_primer_set("6-4, 3-6, 7-5") == 1
     assert ganador_primer_set("6-7, 6-3, 6-2") == 2
+    assert ganador_primer_set("6(5)-7, 6-3, 7-5") == 2
+    assert ganador_primer_set("7-6(5), 3-6") == 1
     assert ganador_primer_set("hidden_free_plan") is None
     assert ganador_primer_set(None) is None
 

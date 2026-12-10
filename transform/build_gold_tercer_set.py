@@ -23,7 +23,8 @@ FUENTE_TXT = "padelapi.org · elaboración propia"
 
 
 def sets_jugados(marcador_txt: str | None) -> int:
-    return len(re.findall(r"\d+-\d+", marcador_txt or ""))
+    # el tie-break puede ir a cualquier lado: «6(5)-7» o «7-6(5)»
+    return len(re.findall(r"\d+(?:\(\d+\))?-\d+", marcador_txt or ""))
 
 
 def calcular(partidos: list[dict[str, Any]], temporada: int) -> list[dict[str, Any]]:
