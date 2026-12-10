@@ -400,15 +400,22 @@ def pildora_db(fig: plt.Figure, x: float, y: float, tema: Tema) -> None:
     fig.text(x, y, "DB", transform=fig.transFigure, ha="center", va="center", fontproperties=Fuentes.cifra(), fontsize=11, color=PISTA, zorder=7)
 
 
+# Cuentas reales: en X @padeldb no estaba libre (22/09/2026); en Instagram es @padel.db (Pablo, 10/12/2026).
+HANDLE_X = "@padeldb_"
+HANDLE_INSTAGRAM = "@padel.db"
+
+
 def pie_de_grafico(fig: plt.Figure, fuente_txt: str, tema: Tema, registro: str | None = None) -> None:
     """Pie fijo (doc 02 §1.2, punto 6): número de registro (discreto, junto
     a la fuente en vez de arriba a la derecha como marca el doc — se
     mantiene el dato pero fuera del área del título, menos protagonismo),
-    fuente a la izquierda, hueco para el icono e @padeldb_ a la derecha
-    (handle real en X desde el 22/09/2026: @padeldb no estaba libre). El
+    fuente a la izquierda, hueco para el icono y el handle a la derecha
+    (@padeldb_ en 16:9 para X; @padel.db en 4:5 para Instagram). El
     icono en sí no se dibuja aquí (ver `guardar_figura`): se compone con
     Pillow sobre el PNG ya guardado, en la posición `ICONO_X`/`ICONO_Y`."""
     colores = colores_tema(tema)
+    ancho, alto = fig.get_size_inches()
+    handle = HANDLE_INSTAGRAM if alto > ancho else HANDLE_X  # 4:5 es el formato de Instagram
     texto_fuente = f"{registro} · Fuente: {fuente_txt}" if registro else f"Fuente: {fuente_txt}"
     fig.text(
         0.06,
@@ -423,7 +430,7 @@ def pie_de_grafico(fig: plt.Figure, fuente_txt: str, tema: Tema, registro: str |
     fig.text(
         0.895,
         0.035,
-        "@padeldb_",
+        handle,
         transform=fig.transFigure,
         fontproperties=Fuentes.texto_medio(),
         fontsize=9.5,
