@@ -115,3 +115,12 @@ def test_pregunta_propia_para_filas_que_no_son_lider(tmp_path):
     salidas = formatos.dibujar("pregunta", "Remontadas", v, "padelapi.org", "#PREVIA", tmp_path,
                                pregunta="¿Qué porcentaje remontan Di Nenno/Navarro tras perder el primer set?")
     assert {"16x9", "4x5", "respuesta_16x9", "respuesta_4x5"} <= set(salidas)
+
+
+def test_la_tarjeta_no_corta_texto(tmp_path):
+    v = {"pareja": "A / B", "pct_remontada": 10.0, "pct_remontada_circuito": 10.4, "circuito": "masculino"}
+    larga = ("Di Nenno/Navarro han perdido el primer set 10 veces este año. "
+             "¿Qué porcentaje de esos partidos han remontado?")
+    formatos.dibujar("pregunta", "Remontadas", v, "f", "#PREVIA", tmp_path, pregunta=larga)  # cabe reduciendo la letra
+    with pytest.raises(ValueError, match="demasiado largo"):
+        formatos.dibujar("pregunta", "Remontadas", v, "f", "#PREVIA", tmp_path, pregunta=larga * 4)

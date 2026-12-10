@@ -126,7 +126,17 @@ def _tarjeta(tamano: tuple[float, float], tema: str, serie: str, fuente_txt: str
     fuentes = {"titulo": Fuentes.titulo(), "medio": Fuentes.titulo_medio(), "texto": Fuentes.texto()}
     lineas: list[tuple[str, str, float, str, float]] = []  # texto, fuente, pt, color, alto (fracción)
     for texto, fuente, pt, color in bloques:
-        for i, linea in enumerate(_envolver_texto(fig, texto, fuentes[fuente], pt, 0.86)[:4]):
+        # Nunca se corta texto: se reduce la letra hasta que quepa en 4 líneas (10/12: se
+        # cortaba la pregunta y quedaba sin el final); si ni así cabe, error.
+        minimo = pt * 0.6
+        envuelto = _envolver_texto(fig, texto, fuentes[fuente], pt, 0.86)
+        while len(envuelto) > 4 and pt * 0.9 >= minimo:
+            pt *= 0.9
+            envuelto = _envolver_texto(fig, texto, fuentes[fuente], pt, 0.86)
+        if len(envuelto) > 4:
+            plt.close(fig)
+            raise ValueError(f"texto demasiado largo para la tarjeta: {texto[:60]!r}…")
+        for linea in envuelto:
             interlineado = 1.15 if pt >= 60 else 1.3
             lineas.append((linea, fuente, pt, color, pt * interlineado / 72 / alto_in))
         lineas.append(("", fuente, pt, color, 0.35 / alto_in))  # aire entre bloques
