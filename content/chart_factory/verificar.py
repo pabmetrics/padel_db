@@ -186,7 +186,7 @@ def texto(serie: str, pareja: str, r: dict[str, Any]) -> str:
     marca = {"Remontadas": "remonta", "Tercer set": "gana", "Matagigantes": "gana"}[serie]
     lineas = [f"📋 {serie} · {pareja}: {r.get('cifra', '?')} ({r['fichero']})"]
     for x in r["partidos"]:
-        semilla = f" (semilla {x['semilla_rival']})" if serie == "Matagigantes" and x["semilla_rival"] else ""
+        semilla = f" (n.º {x['semilla_rival']} del ranking del torneo)" if serie == "Matagigantes" and x["semilla_rival"] else ""
         lineas.append(f"{'🔸' if x['sin_id'] else ''}{'✅' if x['cuenta'] else '❌'} {x['fecha'][8:10]}/{x['fecha'][5:7]} {x['torneo']}, "
                       f"{x['ronda']} vs {x['rivales']}{semilla}: {x['marcador']}")
     if r.get("niveles"):
