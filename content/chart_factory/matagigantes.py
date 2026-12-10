@@ -49,13 +49,14 @@ def build(categoria: str = "men", *, registro: str | None = None, out_dir: Path 
     cat_txt = "masculino" if categoria == "men" else "femenino"
     empatadas = empatadas_en_cabeza(top, lambda r: r["victorias_ante_mejor_semilla"])
     n = lider["victorias_ante_mejor_semilla"]
-    titulo = (f"{lider['pareja']}, quien más gana a mejores cabezas de serie" if empatadas == 1 else
-              f"{n} victorias ante mejores cabezas de serie: máximo compartido por {empatadas} parejas")
+    # Pablo (10/12): nada de «sembrada»; «con mejor ranking» (la semilla sale del ranking)
+    titulo = (f"{lider['pareja']}, quien más gana a parejas con mejor ranking" if empatadas == 1 else
+              f"{n} victorias ante parejas con mejor ranking: máximo compartido por {empatadas} parejas")
     g = GraficoBarras(
         serie=SERIE,
         titulo=titulo,
         destacadas=empatadas,
-        subtitulo=(f"Victorias ante una pareja mejor sembrada en el torneo, circuito {cat_txt} {lider['temporada']} · "
+        subtitulo=(f"Victorias ante una pareja con mejor ranking en el torneo, circuito {cat_txt} {lider['temporada']} · "
                    f"a la derecha, de cuántos partidos así"),
         fuente_txt=f"{lider['fuente_txt']} — {fecha}",
         valor=lambda r: r["victorias_ante_mejor_semilla"],

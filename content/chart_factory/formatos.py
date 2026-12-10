@@ -72,8 +72,8 @@ def dato_principal(serie: str, v: dict[str, Any]) -> dict[str, str] | None:
                     "quien": v["pareja"], "pregunta": f"¿Qué pareja{en_c} remonta más tras perder el primer set?"}
         if serie == "Matagigantes":
             return {"cifra": formato_es(v["victorias"]),
-                    "etiqueta": f"victorias ante parejas mejor sembradas en {v['temporada']}",
-                    "quien": v["pareja"], "pregunta": f"¿Qué pareja{en_c} tumba más cabezas de serie?"}
+                    "etiqueta": f"victorias ante parejas con mejor ranking en {v['temporada']}",
+                    "quien": v["pareja"], "pregunta": f"¿Qué pareja{en_c} gana más a parejas con mejor ranking?"}
         if serie == "#StatsDePista":
             return {"cifra": _pct(v["pct_puntos_resto"]), "etiqueta": f"de puntos ganados al resto en {v['temporada']}",
                     "quien": v["pareja"], "pregunta": f"¿Qué pareja{en_c} hace más daño al resto?"}
