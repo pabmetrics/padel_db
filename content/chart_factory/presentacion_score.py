@@ -55,6 +55,17 @@ def _pct(v: float) -> str:
     return f"{v:.0f}%".replace(".", ",")
 
 
+APRETADO = 150  # puntos entre la 1.ª y la 7.ª por debajo de los cuales se avisa de que el top está muy junto
+
+
+def subtitulo_top(top: list[dict]) -> str:
+    """Si las 7 primeras están muy juntas, se dice (evita leer el orden como algo firme)."""
+    base = "Top 10 por nivel y su puesto en el ranking oficial"
+    if len(top) >= 7 and top[0]["score"] - top[6]["score"] < APRETADO:
+        return f"{base}. De la 1.ª a la 7.ª, solo {top[0]['score'] - top[6]['score']} puntos de diferencia"
+    return base
+
+
 def frase_validacion(val: dict) -> tuple[str, str]:
     """(cifra, texto) de la diapositiva de acierto: solo lo que la validación respalda."""
     t, u = val["temporada"], val["ultimas_8_semanas"]
@@ -99,7 +110,7 @@ def _top10(score: list[dict], ranking: list[dict], sexo: str, fecha: str, tamano
     circuito = "masculino" if sexo == "M" else "femenino"
     lider = top[0]
     top_g = titulo_y_subtitulo(fig, f"{apellido(lider['jugador_nombre'])}, n.º 1 del PadelDB Score {circuito}",
-                               "Top 10 por nivel y su puesto en el ranking oficial", TEMA)
+                               subtitulo_top(top), TEMA)
     pie_de_grafico(fig, f"{FUENTE} — {fecha}", TEMA, registro)
     fig.subplots_adjust(left=margen, right=1 - MARGEN_DERECHO, top=top_g, bottom=0.1 if tamano == TAMANO_X else 0.09)
     sufijo = "16x9" if tamano == TAMANO_X else "4x5"
