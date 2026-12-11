@@ -97,3 +97,19 @@ dim_pareja… El Score lo recorre antes de la temporada.
   `build_fact_partido_stats.py --historico` → `silver/fact_partido_stats_historico`.
   Es lo que da resultado y puntos de temporadas pasadas (2025: 24 torneos,
   2.221 partidos, ~1 h a 1 petición/s). Solo circuito Premier Padel: sin FIP.
+
+## Probado y descartado: condiciones de pista (11/12/2026)
+
+Idea de Pablo: que la predicción tenga en cuenta si un jugador rinde mejor en
+exterior o en cubierta y en altitud. Sedes de Premier Padel 2025-2026
+clasificadas a mano (cubierta / exterior, con techo abierto como exterior;
+altitud ≥ 500 m: Pretoria, Santiago, Valladolid, Madrid, Riad). Resultado:
+
+- Ajustado en la 1.ª mitad de 2026 y probado en la 2.ª: Brier 0,1661 → 0,1662 (nada).
+- Las diferencias por jugador no se repiten de un año a otro: correlación
+  2025 vs 2026 de r = 0,01 (cubierta/exterior, 78 jugadores) y 0,01 (altitud).
+- Tampoco hay más sorpresas en exterior o en altura: el favorito gana lo esperado.
+
+Con estos datos, «este jugador es de pista rápida» no se distingue del ruido.
+Prototipo y tabla de sedes: `datos-locales/score/prototipo_condiciones.py`, `sedes.py`
+(fuera del repo). Revisar si se añade 2024 o temperatura/hora del partido.
