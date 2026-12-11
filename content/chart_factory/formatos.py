@@ -62,6 +62,10 @@ def dato_principal(serie: str, v: dict[str, Any]) -> dict[str, str] | None:
             return {"cifra": _pct(v["pct_victorias"]),
                     "etiqueta": f"de victorias ({v['victorias']} de {v['partidos']}) en las últimas 8 semanas",
                     "quien": v["pareja"], "pregunta": f"¿Quién llega en mejor forma{en_c}?"}
+        if serie == "Infravalorados":
+            return {"cifra": f"n.º {v['puesto_padeldb_score']}",
+                    "etiqueta": f"por nivel en el PadelDB Score; n.º {v['puesto_ranking_oficial']} en el ranking oficial",
+                    "quien": v["jugador"], "pregunta": f"¿Quién{en_c} juega muy por encima de su ranking?"}
         if serie == "Momentum":
             return {"cifra": f"+{formato_es(round(v['momentum']))}" if v["momentum"] > 0 else formato_es(round(v["momentum"])),
                     "etiqueta": f"puntos de PadelDB Score en sus últimos {v['partidos']} partidos juntos ({v['victorias']} victorias)",

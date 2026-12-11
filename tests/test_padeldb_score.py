@@ -113,3 +113,16 @@ def test_el_f2f_pesa_menos_si_es_antiguo():
     cerca = s._f2f(cruces, ["a", "b"], ["c", "d"], date(2026, 3, 10))[0]
     lejos = s._f2f(cruces, ["a", "b"], ["c", "d"], date(2026, 12, 10))[0]
     assert cerca > lejos > 0
+
+
+def test_infravalorados_solo_los_que_el_score_pone_muy_por_encima():
+    from content.chart_factory import infravalorados as inf
+    score = [
+        {"jugador_id": "a", "jugador_nombre": "Ana Uno", "sexo": "F", "puesto_score": 3},
+        {"jugador_id": "b", "jugador_nombre": "Bea Dos", "sexo": "F", "puesto_score": 10},
+        {"jugador_id": "c", "jugador_nombre": "Cris Tres", "sexo": "F", "puesto_score": 12},
+        {"jugador_id": "d", "jugador_nombre": "Dani Fuera", "sexo": "F", "puesto_score": 40},
+    ]
+    ranking = [{"jugador_id": j, "sexo": "F", "posicion": p} for j, p in (("a", 4), ("b", 25), ("c", 20), ("d", 90))]
+    top = inf.seleccionar(score, ranking, "F")
+    assert [(r["jugador_id"], r["diferencia"]) for r in top] == [("b", 15), ("c", 8)]

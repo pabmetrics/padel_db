@@ -43,6 +43,7 @@ SERIE_DE: dict[str, str] = {
     "perfil": "Perfil del top 100",
     "forma_reciente": "Forma reciente",
     "momentum": "Momentum",
+    "infravalorados": "Infravalorados",
     "parejas": "#ParejasEnDatos",
     "h2h": "Cara a cara",
     "sorpresas": "El torneo en datos",
