@@ -37,11 +37,14 @@ jobs:
       - name: Silver — fact_partido_historico
         run: python transform/build_fact_partido.py --historico
 
+      - name: Gold — padeldb_score (ya con el histórico)
+        run: python transform/build_gold_padeldb_score.py
+
       - name: Commit del histórico
         run: |
           git config user.name "padeldb-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add bronze/padelapi/matches_historico silver/fact_partido_historico
+          git add bronze/padelapi/matches_historico silver/fact_partido_historico gold/padeldb_score gold/padeldb_score_parejas gold/padeldb_prediccion gold/padeldb_score_validacion
           git diff --cached --quiet || git commit -m "ingest_padelapi_historico: ${{ github.event.inputs.desde }}..${{ github.event.inputs.hasta }}"
           for intento in 1 2 3 4 5; do
             git push && break
