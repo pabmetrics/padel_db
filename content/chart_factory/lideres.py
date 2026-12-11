@@ -15,6 +15,12 @@ texto es un titular falso: la otra mitad tiene exactamente la misma cifra.
 - cualquier otro empate (no son pareja, o más de dos) -> el primero, como
   hasta ahora, con un aviso para la revisión humana: no se inventa una
   relación entre jugadores que los datos no dan.
+
+`agrupar_parejas()` (11/12/2026, Pablo: «los gráficos por persona a veces no
+tienen sentido cuando le dan el mismo valor a los dos miembros de la
+pareja») junta en una sola barra «Brea / Triay» a los dos miembros de una
+pareja activa que tienen las mismas cifras. Solo van por separado si las
+cifras difieren (p. ej., uno cambió de pareja a mitad de temporada).
 """
 
 from __future__ import annotations
@@ -26,6 +32,24 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DIM_PAREJA = REPO_ROOT / "silver" / "dim_pareja" / "data.json"
+
+
+PARTICULAS = {"de", "di", "del", "la", "van", "von", "da", "dos", "du"}
+
+
+def apellido(nombre: str) -> str:
+    """Primer apellido: «Delfina Brea Senesi» → «Brea», «Martin Di Nenno» → «Di Nenno»."""
+    partes = nombre.split()
+    if len(partes) < 2:
+        return nombre
+    if partes[1].lower() in PARTICULAS and len(partes) > 2:
+        return f"{partes[1]} {partes[2]}"
+    return partes[1]
+
+
+def etiqueta(fila: dict) -> str:
+    """Texto de la barra: «Brea / Triay» si la fila es una pareja agrupada; si no, el nombre."""
+    return fila.get("etiqueta") or fila["jugador_nombre"]
 
 
 @dataclass
@@ -62,13 +86,68 @@ def parejas_activas(ruta: Path = DIM_PAREJA) -> set[frozenset[str]]:
     return {frozenset((r["jugador_1_id"], r["jugador_2_id"])) for r in filas if r.get("activa")}
 
 
+def parejas_principales(ruta: Path = DIM_PAREJA) -> set[frozenset[str]]:
+    """Pareja principal de la temporada de cada jugador (con quien suma más partidos),
+    esté o no «activa»: al acabar la temporada casi ninguna lo está, y el ranking o
+    las ganancias siguen siendo de esa pareja."""
+    if not ruta.exists():
+        return set()
+    partidos: dict[frozenset[str], int] = {}
+    for r in json.loads(ruta.read_text(encoding="utf-8")):
+        par = frozenset((r["jugador_1_id"], r["jugador_2_id"]))
+        partidos[par] = partidos.get(par, 0) + int(r.get("n_partidos") or 0)
+    mejor: dict[str, tuple[int, frozenset[str]]] = {}
+    for par, n in partidos.items():
+        for j in par:
+            if n > mejor.get(j, (-1, None))[0]:
+                mejor[j] = (n, par)
+    return {par for _, par in mejor.values()}
+
+
+def agrupar_parejas(filas: list[dict], *claves: str, parejas: set[frozenset[str]] | None = None) -> list[dict]:
+    """Junta en una fila a los dos miembros de una pareja activa si coinciden
+    en todas las `claves` (la cifra del gráfico y las que acompañan). Respeta
+    el orden de `filas`: la fila agrupada ocupa el sitio del primero. La fila
+    nueva lleva `etiqueta` («Brea / Triay») y `pareja_de` (las dos originales),
+    y `jugador_nombre` = «A / B» con los nombres completos."""
+    if parejas is None:
+        parejas = parejas_principales()
+    por_id = {r["jugador_id"]: r for r in filas}
+    usados: set[str] = set()
+    salida: list[dict] = []
+    for r in filas:
+        if r["jugador_id"] in usados:
+            continue
+        companero = next(
+            (por_id[o] for par in parejas if r["jugador_id"] in par
+             for o in par if o != r["jugador_id"] and o in por_id and o not in usados),
+            None,
+        )
+        if companero is not None and all(r[c] == companero[c] for c in claves):
+            dos = [r, companero]
+            salida.append({
+                **r,
+                "jugador_nombre": " / ".join(x["jugador_nombre"] for x in dos),
+                "etiqueta": " / ".join(apellido(x["jugador_nombre"]) for x in dos),
+                "pareja_de": dos,
+            })
+            usados |= {r["jugador_id"], companero["jugador_id"]}
+        else:
+            salida.append(r)
+            usados.add(r["jugador_id"])
+    return salida
+
+
 def lider(top: list[dict], clave: str, *tambien_iguales: str, parejas: set[frozenset[str]] | None = None) -> Lider:
     """`top` en el orden del gráfico; `clave` es la cifra del titular y
     `tambien_iguales` las demás columnas que van a `values`: si difieren
-    entre los dos, una sola fila no describe a ambos y no se juntan."""
+    entre los dos, una sola fila no describe a ambos y no se juntan.
+    Acepta filas ya agrupadas por `agrupar_parejas`."""
     maximo = max(r[clave] for r in top)
     empatados = [r for r in top if r[clave] == maximo]
     if len(empatados) == 1:
+        if "pareja_de" in empatados[0]:
+            return Lider(empatados[0]["pareja_de"], es_pareja=True)
         return Lider(empatados, es_pareja=False)
 
     if parejas is None:

@@ -32,7 +32,7 @@ from content.chart_factory.marca import (
     siguiente_registro,
     titulo_y_subtitulo,
 )
-from content.chart_factory.lideres import lider, values_con_lider
+from content.chart_factory.lideres import agrupar_parejas, etiqueta, lider, values_con_lider
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 GOLD_ROOT = REPO_ROOT / "gold" / "ranking_movimientos_semana"
@@ -57,7 +57,7 @@ def _dibujar(top: list[dict], sexo: str, fecha: str, tamano: tuple[float, float]
     colores = colores_tema(tema)
     fig, ax = nueva_figura(tamano, tema)
 
-    nombres = [r["jugador_nombre"] for r in top]
+    nombres = [etiqueta(r) for r in top]
     valores = [r["posicion_diff_semana"] for r in top]
     colores_barra = [CRISTAL if v > 0 else CORAL for v in valores]
 
@@ -116,7 +116,7 @@ def build(sexo: str = "M") -> dict:
 
     candidatos = [r for r in rows if r["publicable"] and r["sexo"] == sexo]
     candidatos.sort(key=lambda r: -abs(r["posicion_diff_semana"]))
-    top = candidatos[:N_JUGADORES]
+    top = agrupar_parejas(candidatos, "posicion_diff_semana", "posicion")[:N_JUGADORES]
     top.sort(key=lambda r: r["posicion_diff_semana"])  # mayor caída arriba, mayor subida abajo
 
     if not top:

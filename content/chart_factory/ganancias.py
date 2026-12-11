@@ -24,7 +24,7 @@ from content.chart_factory.marca import (
     siguiente_registro,
     titulo_y_subtitulo,
 )
-from content.chart_factory.lideres import Lider, lider, values_con_lider
+from content.chart_factory.lideres import Lider, agrupar_parejas, etiqueta, lider, values_con_lider
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 GOLD_ROOT = REPO_ROOT / "gold" / "ganancias_temporada"
@@ -47,7 +47,7 @@ def _dibujar(top: list[dict], cabeza: Lider, sexo: str, fecha: str, tamano: tupl
     fig, ax = nueva_figura(tamano, tema)
 
     top_ordenado = sorted(top, key=lambda r: r["ganancias_conocidas_eur"])
-    nombres = [r["jugador_nombre"] for r in top_ordenado]
+    nombres = [etiqueta(r) for r in top_ordenado]
     valores = [r["ganancias_conocidas_eur"] for r in top_ordenado]
 
     y_pos = range(len(top_ordenado))
@@ -100,7 +100,7 @@ def build(sexo: str = "M") -> dict:
 
     candidatos = [r for r in rows if r["publicable"] and r["sexo"] == sexo]
     candidatos.sort(key=lambda r: -r["ganancias_conocidas_eur"])
-    top = candidatos[:N_JUGADORES]
+    top = agrupar_parejas(candidatos, "ganancias_conocidas_eur", "n_torneos_con_premio_conocido")[:N_JUGADORES]
 
     if not top:
         raise SystemExit(f"Sin ganancias publicables para sexo={sexo} en {fecha}")

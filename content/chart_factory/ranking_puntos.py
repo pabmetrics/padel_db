@@ -18,7 +18,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 
-from content.chart_factory.lideres import lider, values_con_lider
+from content.chart_factory.lideres import agrupar_parejas, etiqueta, lider, values_con_lider
 from content.chart_factory.marca import (
     GRIS_PARED,
     MARGEN_DERECHO,
@@ -58,14 +58,15 @@ def _latest_dir(root: Path) -> Path:
 
 def seleccionar(rows: list[dict], sexo: str, n: int = N_JUGADORES) -> list[dict]:
     subidas = [r for r in rows if r["sexo"] == sexo and r["publicable"] and r["puntos_diff_semana"] > 0]
-    return sorted(subidas, key=lambda r: (-r["puntos_diff_semana"], r["posicion"], r["jugador_nombre"]))[:n]
+    subidas = sorted(subidas, key=lambda r: (-r["puntos_diff_semana"], r["posicion"], r["jugador_nombre"]))
+    return agrupar_parejas(subidas, "puntos_diff_semana", "posicion", "puntos", "resultado_semana")[:n]
 
 
 def _dibujar(top: list[dict], sexo: str, fecha: str, tamano: tuple[float, float], tema: Tema, registro: str) -> plt.Figure:
     colores = colores_tema(tema)
     fig, ax = nueva_figura(tamano, tema)
 
-    nombres = [r["jugador_nombre"] for r in top]
+    nombres = [etiqueta(r) for r in top]
     valores = [r["puntos_diff_semana"] for r in top]
     maximo = valores[0]
     gris = GRIS_PARED if tema == "claro" else "#4A6A94"

@@ -14,7 +14,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 
-from content.chart_factory.lideres import lider, values_con_lider
+from content.chart_factory.lideres import agrupar_parejas, etiqueta, lider, values_con_lider
 from content.chart_factory.marca import (
     CRISTAL,
     GRIS_PARED,
@@ -53,14 +53,15 @@ def _latest_dir(root: Path) -> Path:
 def seleccionar(rows: list[dict], sexo: str) -> list[dict]:
     """Los jugadores con posición <= 10 (pueden ser 11 si hay empate en el 10)."""
     top = [r for r in rows if r["sexo"] == sexo and r["publicable"] and r["posicion"] <= TOP]
-    return sorted(top, key=lambda r: (r["posicion"], -r["puntos"], r["jugador_nombre"]))
+    top = sorted(top, key=lambda r: (r["posicion"], -r["puntos"], r["jugador_nombre"]))
+    return agrupar_parejas(top, "puntos", "posicion", "puntos_diff_semana")  # una barra por pareja con los mismos puntos
 
 
 def _dibujar(top: list[dict], titulo: str, sexo: str, fecha: str, tamano: tuple[float, float], tema: Tema, registro: str) -> plt.Figure:
     colores = colores_tema(tema)
     fig, ax = nueva_figura(tamano, tema)
 
-    etiquetas = [f"{r['posicion']:>2}  {r['jugador_nombre']}" for r in top]
+    etiquetas = [f"{r['posicion']:>2}  {etiqueta(r)}" for r in top]
     valores = [r["puntos"] for r in top]
     primero = top[0]["posicion"]
     colores_barra = [colores["enfasis"] if r["posicion"] == primero else (GRIS_PARED if tema == "claro" else "#4A6A94") for r in top]

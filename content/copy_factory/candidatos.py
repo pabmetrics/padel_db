@@ -94,7 +94,10 @@ ANGULOS: dict[str, tuple[str, ...]] = {
     "stats_resto": ("stats_resto", "saque_resto"),
     "parejas": ("parejas", "remontadas"),
     "h2h": ("h2h", "matagigantes"),
-    "forma_reciente": ("forma_reciente", "tercer_set", "remontadas", "matagigantes"),
+    # Forma reciente (% de victorias en 8 semanas) fuera desde el 11/12/2026: premia a quien juega
+    # más torneos y no mide cómo se gana (Pablo). El hueco del viernes lo cubren estos ángulos
+    # hasta que esté el Momentum (`content/score/`).
+    "forma_reciente": ("tercer_set", "remontadas", "matagigantes"),
 }
 
 

@@ -30,21 +30,11 @@ from pathlib import Path
 from typing import Any
 
 from content.chart_factory import formatos, matagigantes, remontadas, tercer_set
+from content.chart_factory.lideres import PARTICULAS, apellido  # noqa: F401 (antes vivían aquí)
 
 MODULOS = {"Matagigantes": matagigantes, "Remontadas": remontadas, "Tercer set": tercer_set}
-PARTICULAS = {"de", "di", "del", "la", "van", "von", "da", "dos", "du"}
 MAX_OPCION = 25  # límite de X para cada opción de encuesta
 TEMA = "claro"  # el mismo que los gráficos 4:5 de la serie, para que el carrusel no mezcle fondos
-
-
-def apellido(nombre: str) -> str:
-    """Primer apellido: «Delfina Brea Senesi» → «Brea», «Martin Di Nenno» → «Di Nenno»."""
-    partes = nombre.split()
-    if len(partes) < 2:
-        return nombre
-    if partes[1].lower() in PARTICULAS and len(partes) > 2:
-        return f"{partes[1]} {partes[2]}"
-    return partes[1]
 
 
 def etiqueta_pareja(pareja: str) -> str:
