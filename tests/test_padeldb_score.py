@@ -47,7 +47,7 @@ def test_partidos_sin_cuatro_jugadores_o_sin_ganador_no_cuentan():
     raro = partido(1, ("a", "b"), ("c", "d"))
     raro["ganador"] = None
     estado, _ = s.calcular([raro], {})
-    assert estado == {"__parejas__": {}}
+    assert estado == {"__parejas__": {}, "__registro__": []}
 
 
 def test_validacion_predice_antes_de_ver_el_resultado():
@@ -82,3 +82,34 @@ def test_momentum_elige_la_pareja_actual_de_cada_jugador_del_top30():
     ranking = [{"jugador_id": j, "sexo": "F", "posicion": i} for i, j in enumerate("abcd", 1)]
     top = momentum.seleccionar(parejas, ranking, "F")
     assert [momentum.etiqueta(r) for r in top] == ["Tres / Cuatro", "Uno / Dos"]
+
+
+def test_f2f_corrige_al_score_cuando_un_cruce_se_le_da_mejor_a_una_pareja():
+    # a/b y c/d empatan contra terceros, pero a/b gana siempre a c/d: el F2F le da más opciones
+    ps, n = [], 0
+    for _ in range(4):
+        for rival in (("e", "f"), ("g", "h")):
+            n += 1; ps.append(partido(n, ("a", "b"), rival, gana1=n % 2 == 0, juegos=(12, 10)))
+            n += 1; ps.append(partido(n, ("c", "d"), rival, gana1=n % 2 == 0, juegos=(12, 10)))
+        n += 1; ps.append(partido(n, ("a", "b"), ("c", "d"), gana1=True, juegos=(12, 10)))
+    estado, _ = s.calcular(ps, {})
+    _, cruces = s.recorrer_f2f(estado["__registro__"])
+    p = s.predecir(estado, cruces, ["a", "b"], ["c", "d"], date(2026, 5, 1))
+    assert p["ajuste_f2f"] > 0 and p["prob_equipo_1"] > p["prob_score"]
+    assert p["cruces_previos_jugadores"] == 4 * 4
+
+
+def test_f2f_no_mira_el_partido_que_predice():
+    ps = [partido(1, ("a", "b"), ("c", "d")), partido(2, ("a", "b"), ("c", "d"))]
+    estado, _ = s.calcular(ps, {})
+    previos, _ = s.recorrer_f2f(estado["__registro__"])
+    assert previos[0] == (0.0, 0)  # el primer cruce no tiene historia
+    assert previos[1][1] == 4 and previos[1][0] > 0
+
+
+def test_el_f2f_pesa_menos_si_es_antiguo():
+    estado, _ = s.calcular([partido(1, ("a", "b"), ("c", "d"))], {})
+    _, cruces = s.recorrer_f2f(estado["__registro__"])
+    cerca = s._f2f(cruces, ["a", "b"], ["c", "d"], date(2026, 3, 10))[0]
+    lejos = s._f2f(cruces, ["a", "b"], ["c", "d"], date(2026, 12, 10))[0]
+    assert cerca > lejos > 0

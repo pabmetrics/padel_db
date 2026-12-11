@@ -25,6 +25,17 @@ contexto: % de victorias, de juegos y de puntos en esos partidos. Se da por
 jugador y, en `gold/padeldb_score_parejas`, por pareja (sus últimos partidos
 juntos: en pádel la unidad es la pareja).
 
+**Predicción (Score + F2F)** — la probabilidad de victoria del Score,
+corregida con el cara a cara: en los cruces anteriores entre sus jugadores
+(jugador contra jugador, así vale aunque cambien de pareja), ¿quién ganó más
+o menos de lo que decía el Score? Ese residuo se pondera por recencia (vida
+media `F2F_VIDA_DIAS`) y se suma en escala logit con peso `F2F_BETA`. Se
+ajustó con la primera mitad de 2026 y se probó en la segunda sin verla
+(11/12/2026: Brier 0,1906 frente a 0,1963 del Score solo; en cruces
+repetidos, 73,2% de acierto frente a 71,6%). Va a `gold/padeldb_prediccion`:
+primera ronda del próximo cuadro (si lo hay) y «si se cruzaran hoy» entre
+las mejores parejas de cada circuito.
+
 **Validación** — antes de cada partido se predice el ganador con el Score
 del momento (sin mirar el futuro) y se compara con la semilla oficial en los
 mismos partidos. Va a `gold/padeldb_score_validacion`. No se publica el
@@ -74,6 +85,12 @@ MIN_PARTIDOS_PUBLICABLE = 15
 MIN_PARTIDOS_PAREJA = 6  # Momentum de pareja: al menos 6 partidos juntos
 DIAS_ACTIVO = 90
 FUENTE_TXT = "padelapi.org + Premier Padel · PadelDB Score, elaboración propia"
+GOLD_PREDICCION = REPO_ROOT / "gold" / "padeldb_prediccion"
+FACT_CUADRO = REPO_ROOT / "silver" / "fact_cuadro_previo" / "data.json"
+F2F_VIDA_DIAS = 60  # vida media del peso de un cruce anterior
+F2F_PRIOR = 0.5  # encoge el F2F cuando hay pocos cruces
+F2F_BETA = 1.0  # peso del F2F en escala logit
+N_PAREJAS_MATRIZ = 8  # «si se cruzaran hoy»: las 8 mejores parejas de cada circuito
 
 
 def _latest_dir(root: Path) -> Path:
@@ -127,6 +144,7 @@ def calcular(partidos: list[dict], puntos: dict, desde_validacion: str | None = 
     hist_pareja: dict[frozenset[str], list[dict]] = defaultdict(list)
     nombres: dict[str, str] = {}
     predicciones: list[dict] = []
+    registro: list[dict] = []  # todos los partidos con la previsión previa (para el F2F)
 
     for m in sorted(partidos, key=lambda m: (m["fecha"], m.get("partido_id", ""))):
         a, b = _equipo(m, 1), _equipo(m, 2)
@@ -151,6 +169,9 @@ def calcular(partidos: list[dict], puntos: dict, desde_validacion: str | None = 
                 "semilla_acierta": (s1 < s2) == gana_a if (s1 and s2) else None,
             })
 
+        registro.append({"fecha": m["fecha"], "a": frozenset(ids_a), "b": frozenset(ids_b), "ea": ea,
+                         "gana_a": gana_a, "semillas": (m.get("semilla_equipo_1"), m.get("semilla_equipo_2")),
+                         "validable": min(len(hist[x]) for x in ids_a + ids_b) >= MIN_PARTIDOS_PREDICCION})
         pts = puntos.get((m["fecha"], frozenset(ids_a)))
         if pts and pts[1]:
             cuota, pendiente, cuota_puntos = pts[0] / pts[1], PENDIENTE_PUNTOS, pts
@@ -179,7 +200,121 @@ def calcular(partidos: list[dict], puntos: dict, desde_validacion: str | None = 
                 })
     estado = {x: {"score": rating[x], "historial": hist[x], "nombre": nombres[x]} for x in hist}
     estado["__parejas__"] = dict(hist_pareja)  # type: ignore[assignment]
+    estado["__registro__"] = registro  # type: ignore[assignment]
     return estado, predicciones
+
+
+def _logit(p: float) -> float:
+    p = min(max(p, 1e-6), 1 - 1e-6)
+    return math.log(p / (1 - p))
+
+
+def _clave_cruce(x: str, y: str) -> tuple[tuple[str, str], int]:
+    """Clave jugador contra jugador y signo (+1 si x es el primero de la clave)."""
+    return ((x, y), 1) if x < y else ((y, x), -1)
+
+
+def _f2f(cruces: dict, ids_a, ids_b, dia: date) -> tuple[float, int]:
+    """Residuo medio de los cruces previos de los jugadores de A contra los de B, ponderado por recencia."""
+    num = den = 0.0
+    n = 0
+    for x in ids_a:
+        for y in ids_b:
+            clave, signo = _clave_cruce(x, y)
+            for f, res in cruces.get(clave, ()):
+                w = 0.5 ** ((dia - f).days / F2F_VIDA_DIAS)
+                num += w * res * signo
+                den += w
+                n += 1
+    return num / (den + F2F_PRIOR), n
+
+
+def con_f2f(prob_score: float, ajuste: float) -> float:
+    return 1 / (1 + math.exp(-(_logit(prob_score) + F2F_BETA * ajuste)))
+
+
+def recorrer_f2f(registro: list[dict]) -> tuple[list[tuple[float, int]], dict]:
+    """F2F previo de cada partido (sin mirar el suyo) y el historial final de cruces."""
+    cruces: dict[tuple[str, str], list[tuple[date, float]]] = defaultdict(list)
+    previos = []
+    for r in registro:
+        dia = date.fromisoformat(r["fecha"])
+        previos.append(_f2f(cruces, r["a"], r["b"], dia))
+        residuo = (1.0 if r["gana_a"] else 0.0) - r["ea"]
+        for x in r["a"]:
+            for y in r["b"]:
+                clave, signo = _clave_cruce(x, y)
+                cruces[clave].append((dia, residuo * signo))
+    return previos, cruces
+
+
+def validacion_prediccion(registro: list[dict], desde: str) -> dict[str, Any]:
+    previos, _ = recorrer_f2f(registro)
+    filas = [(r, f) for r, f in zip(registro, previos) if r["validable"] and r["fecha"] >= desde]
+    if not filas:
+        return {"partidos": 0}
+
+    def medir(sub):
+        n = len(sub)
+        y = [r["gana_a"] for r, _ in sub]
+        p0 = [r["ea"] for r, _ in sub]
+        p1 = [con_f2f(r["ea"], f[0]) for r, f in sub]
+        return {
+            "partidos": n,
+            "acierto_prediccion_pct": round(100 * sum((p > 0.5) == g for p, g in zip(p1, y)) / n, 1),
+            "acierto_score_pct": round(100 * sum((p > 0.5) == g for p, g in zip(p0, y)) / n, 1),
+            "brier_prediccion": round(sum((p - g) ** 2 for p, g in zip(p1, y)) / n, 4),
+            "brier_score": round(sum((p - g) ** 2 for p, g in zip(p0, y)) / n, 4),
+        }
+    return {"todos": medir(filas), "cruces_repetidos": medir([(r, f) for r, f in filas if f[1] > 0]),
+            "parametros": {"vida_dias": F2F_VIDA_DIAS, "prior": F2F_PRIOR, "beta": F2F_BETA}}
+
+
+def predecir(estado: dict, cruces: dict, ids_a, ids_b, dia: date) -> dict[str, Any]:
+    ra = sum(estado[x]["score"] if x in estado else INICIAL for x in ids_a) / 2
+    rb = sum(estado[x]["score"] if x in estado else INICIAL for x in ids_b) / 2
+    p0 = esperado(ra, rb)
+    ajuste, n = _f2f(cruces, ids_a, ids_b, dia)
+    return {"prob_equipo_1": round(con_f2f(p0, ajuste), 3), "prob_score": round(p0, 3),
+            "ajuste_f2f": round(ajuste, 3), "cruces_previos_jugadores": n}
+
+
+def filas_prediccion(estado: dict, parejas: list[dict], hoy: date) -> list[dict]:
+    _, cruces = recorrer_f2f(estado["__registro__"])
+    nombre = lambda x: estado[x]["nombre"] if x in estado else x  # noqa: E731
+    rows = []
+    # 1) Primera ronda de los cuadros próximos (si los hay)
+    cuadro = json.loads(FACT_CUADRO.read_text(encoding="utf-8")) if FACT_CUADRO.exists() else []
+    proximos = [c for c in cuadro if c.get("fase") == "main" and (c.get("fecha_inicio_torneo") or "") >= hoy.isoformat()]
+    for c in proximos:
+        ids = [(c.get(f"equipo_{i}_jugador_{j}") or {}).get("jugador_id") for i in (1, 2) for j in (1, 2)]
+        if not all(ids):
+            continue
+        a, b = ids[:2], ids[2:]
+        rows.append({"tipo": "cuadro", "torneo": c["torneo_nombre"], "ronda": c.get("ronda_nombre"),
+                     "categoria": c["categoria"], "pareja_1": " / ".join(map(nombre, a)),
+                     "pareja_2": " / ".join(map(nombre, b)), **predecir(estado, cruces, a, b, hoy)})
+    # 2) «Si se cruzaran hoy»: las mejores parejas actuales de cada circuito
+    for sexo, categoria in (("M", "men"), ("F", "women")):
+        actuales: dict[str, dict] = {}
+        for r in parejas:
+            if r["sexo"] != sexo or not r["publicable"]:
+                continue
+            for j in (r["jugador_1_id"], r["jugador_2_id"]):
+                if j not in actuales or r["ultimo_partido"] > actuales[j]["ultimo_partido"]:
+                    actuales[j] = r
+        vigentes = {id(r): r for j, r in actuales.items() if actuales.get(r["jugador_1_id"]) is r
+                    and actuales.get(r["jugador_2_id"]) is r}.values()
+        mejores = sorted(vigentes, key=lambda r: -r["score_pareja"])[:N_PAREJAS_MATRIZ]
+        for i, p1 in enumerate(mejores):
+            for p2 in mejores[i + 1:]:
+                a, b = [p1["jugador_1_id"], p1["jugador_2_id"]], [p2["jugador_1_id"], p2["jugador_2_id"]]
+                rows.append({"tipo": "si_se_cruzaran_hoy", "categoria": categoria,
+                             "pareja_1": p1["pareja"], "pareja_2": p2["pareja"],
+                             **predecir(estado, cruces, a, b, hoy)})
+    for r in rows:
+        r.update({"fecha_dato": hoy.isoformat(), "fuente_txt": FUENTE_TXT})
+    return rows
 
 
 def validacion(predicciones: list[dict], hoy: date) -> dict[str, Any]:
@@ -250,7 +385,7 @@ def filas_jugadores(estado: dict, sexo_por_jugador: dict[str, str], hoy: date) -
     rows = []
     limite_activo = (hoy - timedelta(days=DIAS_ACTIVO)).isoformat()
     for x, e in estado.items():
-        if x == "__parejas__":
+        if x.startswith("__"):
             continue
         h = e["historial"]
         rows.append({
@@ -295,7 +430,13 @@ def build(hoy: date | None = None) -> Path:
     par_dir.mkdir(parents=True, exist_ok=True)
     (par_dir / "data.json").write_text(json.dumps(parejas, indent=2, ensure_ascii=False), encoding="utf-8")
 
+    pred = filas_prediccion(estado, parejas, hoy)
+    pred_dir = GOLD_PREDICCION / f"fecha_dato={hoy.isoformat()}"
+    pred_dir.mkdir(parents=True, exist_ok=True)
+    (pred_dir / "data.json").write_text(json.dumps(pred, indent=2, ensure_ascii=False), encoding="utf-8")
+
     val = validacion(predicciones, hoy)
+    val["prediccion_con_f2f"] = validacion_prediccion(estado["__registro__"], desde_temporada)
     val_dir = GOLD_VALIDACION / f"fecha_dato={hoy.isoformat()}"
     val_dir.mkdir(parents=True, exist_ok=True)
     (val_dir / "data.json").write_text(json.dumps(val, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -307,6 +448,10 @@ def build(hoy: date | None = None) -> Path:
     t = val["temporada"]
     print(f"  validación: acierta {t.get('acierto_score_pct')}% ({t['partidos']} partidos); con semilla: "
           f"Score {t.get('acierto_score_con_semilla_pct')}% vs semilla {t.get('acierto_semilla_pct')}%")
+    vp = val["prediccion_con_f2f"]
+    if vp.get("todos"):
+        print(f"  predicción con F2F: {vp['todos']['acierto_prediccion_pct']}% (Score solo {vp['todos']['acierto_score_pct']}%); "
+              f"cruces repetidos {vp['cruces_repetidos'].get('acierto_prediccion_pct')}% vs {vp['cruces_repetidos'].get('acierto_score_pct')}%")
     print(f"-> {out_file.relative_to(REPO_ROOT)}")
     return out_file
 

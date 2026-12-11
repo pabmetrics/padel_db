@@ -27,6 +27,25 @@ Lectura importante: una pareja que gana todo lo que se espera que gane
 (Tapia/Coello) tiene un Momentum pequeño aunque gane 10 de 10. El Momentum
 no es «quién gana más», sino «quién rinde por encima de su nivel».
 
+## Predicción: Score + F2F (`gold/padeldb_prediccion`)
+
+Tercera pata (Pablo, 11/12/2026). El Score ya recoge cada resultado, pero no
+el «efecto cruce»: parejas a las que un rival concreto se les da mejor o peor
+de lo que dicen sus niveles (estilos). La predicción toma la probabilidad del
+Score y la corrige con el residuo de los cruces anteriores (resultado menos lo
+que esperaba el Score), jugador contra jugador para que valga aunque cambien
+de pareja, con más peso a lo reciente (vida media de 60 días) y encogido
+cuando hay pocos cruces.
+
+Parámetros ajustados con la primera mitad de 2026 y probados en la segunda sin
+verla: Brier 0,1906 frente a 0,1963 del Score solo; en los cruces repetidos,
+73,2% de acierto frente a 71,6% (Brier 0,1818 frente a 0,1923). En la
+validación de toda la temporada: 71,6% frente a 70,9%.
+
+La tabla trae la primera ronda del próximo cuadro (si lo hay) y «si se
+cruzaran hoy» entre las 8 mejores parejas actuales de cada circuito, con la
+probabilidad final, la del Score solo y el ajuste del F2F.
+
 ## Validación (`gold/padeldb_score_validacion`)
 
 Antes de cada partido se predice el ganador con el Score de ese momento (sin
