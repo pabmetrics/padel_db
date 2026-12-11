@@ -62,11 +62,11 @@ def frase_validacion(val: dict) -> tuple[str, str]:
     acierto = pred.get("acierto_prediccion_pct") or t["acierto_score_pct"]
     n = pred.get("partidos") or t["partidos"]
     if t.get("acierto_score_con_semilla_pct") and t["acierto_score_con_semilla_pct"] > t["acierto_semilla_pct"]:
-        extra = (f"En los partidos con cabezas de serie, el Score acierta el {_pct(t['acierto_score_con_semilla_pct'])}; "
-                 f"la semilla oficial, el {_pct(t['acierto_semilla_pct'])}.")
+        extra = (f"Apostar siempre por la pareja con mejor ranking acierta el {_pct(t['acierto_semilla_pct'])}; "
+                 f"el Score, el {_pct(t['acierto_score_con_semilla_pct'])}.")
     elif u.get("acierto_score_con_semilla_pct") and u["acierto_score_con_semilla_pct"] > u["acierto_semilla_pct"]:
-        extra = (f"En las últimas 8 semanas, con cabezas de serie: {_pct(u['acierto_score_con_semilla_pct'])} "
-                 f"frente al {_pct(u['acierto_semilla_pct'])} de la semilla oficial.")
+        extra = (f"En las últimas 8 semanas, apostar siempre por la pareja con mejor ranking acertó el "
+                 f"{_pct(u['acierto_semilla_pct'])}; el Score, el {_pct(u['acierto_score_con_semilla_pct'])}.")
     else:
         extra = "Lo medimos cada semana y publicamos aciertos y fallos."
     return _pct(acierto), f"de acierto al predecir el ganador en {formato_es(n)} partidos de 2026, sin mirar el resultado. {extra}"
