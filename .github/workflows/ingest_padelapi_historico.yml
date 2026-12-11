@@ -1,0 +1,52 @@
+name: ingest_padelapi_historico
+
+# Backfill puntual de temporadas pasadas para el PadelDB Score (11/12/2026).
+# Solo a mano. Plan gratuito de padelapi: 10 peticiones/minuto, así que una
+# temporada entera tarda ~45 min. Se puede relanzar: no repite torneos ya bajados.
+on:
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: "Primer día (AAAA-MM-DD)"
+        default: "2025-01-01"
+      hasta:
+        description: "Último día (AAAA-MM-DD)"
+        default: "2025-12-31"
+
+jobs:
+  ingest_padelapi_historico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Partidos de temporadas pasadas (F2)
+        env:
+          PADEL_API_TOKEN: ${{ secrets.PADEL_API_TOKEN }}
+        run: python -m ingest.padelapi.matches --historico "${{ github.event.inputs.desde }}" "${{ github.event.inputs.hasta }}"
+
+      - name: Silver — fact_partido_historico
+        run: python transform/build_fact_partido.py --historico
+
+      - name: Commit del histórico
+        run: |
+          git config user.name "padeldb-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add bronze/padelapi/matches_historico silver/fact_partido_historico
+          git diff --cached --quiet || git commit -m "ingest_padelapi_historico: ${{ github.event.inputs.desde }}..${{ github.event.inputs.hasta }}"
+          for intento in 1 2 3 4 5; do
+            git push && break
+            echo "push rechazado, reintento con rebase ($intento/5)..."
+            git fetch origin main
+            git rebase origin/main
+            sleep $(( (RANDOM % 10) + 1 ))
+          done

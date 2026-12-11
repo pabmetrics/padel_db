@@ -34,12 +34,21 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 DIM_PAREJA = REPO_ROOT / "silver" / "dim_pareja" / "data.json"
 
 
-PARTICULAS = {"de", "di", "del", "la", "van", "von", "da", "dos", "du"}
+PARTICULAS = {"de", "di", "del", "dal", "della", "la", "van", "von", "da", "dos", "du"}
+
+
+# Nombres de pila compuestos: «Juan Ignacio De Pascual» → «De Pascual», no «Ignacio».
+SEGUNDOS_NOMBRES = {"ignacio", "martin", "manuel", "jose", "antonio", "carlos", "pablo", "maria", "cruz",
+                    "luis", "andres", "pedro", "jesus", "francisco", "javier", "ramon", "angel"}
+COMPUESTOS = {"juan", "jose", "maria", "luis", "jesus", "pedro", "francisco", "miguel"}
 
 
 def apellido(nombre: str) -> str:
-    """Primer apellido: «Delfina Brea Senesi» → «Brea», «Martin Di Nenno» → «Di Nenno»."""
+    """Primer apellido: «Delfina Brea Senesi» → «Brea», «Martin Di Nenno» → «Di Nenno»,
+    «Juan Ignacio De Pascual» → «De Pascual»."""
     partes = nombre.split()
+    if len(partes) >= 3 and partes[0].lower() in COMPUESTOS and partes[1].lower() in SEGUNDOS_NOMBRES:
+        partes = [f"{partes[0]} {partes[1]}"] + partes[2:]
     if len(partes) < 2:
         return nombre
     if partes[1].lower() in PARTICULAS and len(partes) > 2:

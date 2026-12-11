@@ -42,6 +42,7 @@ SERIE_DE: dict[str, str] = {
     "ganancias": "Cierre de torneo",
     "perfil": "Perfil del top 100",
     "forma_reciente": "Forma reciente",
+    "momentum": "Momentum",
     "parejas": "#ParejasEnDatos",
     "h2h": "Cara a cara",
     "sorpresas": "El torneo en datos",

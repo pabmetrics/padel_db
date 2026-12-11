@@ -83,6 +83,9 @@ jobs:
       - name: Gold — forma_reciente
         run: python transform/build_gold_forma_reciente.py
 
+      - name: Gold — padeldb_score (Score, Momentum y validación)
+        run: python transform/build_gold_padeldb_score.py
+
       - name: Gold — parejas_duracion
         run: python transform/build_gold_parejas_duracion.py
 

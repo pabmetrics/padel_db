@@ -25,6 +25,9 @@ from .client import PadelApiClient
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 BRONZE_ROOT = REPO_ROOT / "bronze" / "padelapi" / "matches"
+# Temporadas anteriores (11/12/2026, PadelDB Score): aparte, para no mezclarlas
+# con la temporada en curso (ver transform/build_fact_partido.py --historico).
+BRONZE_HISTORICO = REPO_ROOT / "bronze" / "padelapi" / "matches_historico"
 ESTADOS_GUARDADOS = ("finished", "walkover", "retired")  # "bye" no es un partido
 
 
@@ -52,6 +55,19 @@ def fetch_recent_tournaments(client: PadelApiClient, days_back: int) -> list[dic
     return seleccionados
 
 
+def fetch_tournaments_between(client: PadelApiClient, desde: date, hasta: date) -> list[dict[str, Any]]:
+    """Torneos con end_date en [desde, hasta] (backfill de temporadas pasadas)."""
+    seleccionados: list[dict[str, Any]] = []
+    for item in client.paginate("/tournaments"):
+        end_date = date.fromisoformat(item["end_date"]) if item.get("end_date") else None
+        if end_date is None or end_date > hasta:
+            continue
+        if end_date < desde:
+            break  # orden descendente: el resto es más antiguo
+        seleccionados.append(item)
+    return seleccionados
+
+
 def fetch_matches(client: PadelApiClient, tournament_id: int) -> list[dict[str, Any]]:
     return [
         item
@@ -64,7 +80,7 @@ def fetch_matches(client: PadelApiClient, tournament_id: int) -> list[dict[str, 
     ]
 
 
-def write_snapshot(tournament: dict[str, Any], matches: list[dict[str, Any]]) -> Path:
+def write_snapshot(tournament: dict[str, Any], matches: list[dict[str, Any]], root: Path = BRONZE_ROOT) -> Path:
     today = datetime.now(timezone.utc).date()
     ingest_ts = datetime.now(timezone.utc).isoformat()
     payload_bytes = json.dumps(matches, sort_keys=True).encode("utf-8")
@@ -87,7 +103,7 @@ def write_snapshot(tournament: dict[str, Any], matches: list[dict[str, Any]]) ->
         "items": matches,
     }
 
-    out_dir = BRONZE_ROOT / f"tournament_id={tournament['id']}" / f"dt={today.isoformat()}"
+    out_dir = root / f"tournament_id={tournament['id']}" / f"dt={today.isoformat()}"
     out_dir.mkdir(parents=True, exist_ok=True)
     out_file = out_dir / "data.json"
     out_file.write_text(json.dumps(snapshot, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -102,14 +118,25 @@ def main() -> None:
         default=90,
         help="Ventana de días hacia atrás para considerar un torneo 'reciente' (default 90).",
     )
+    parser.add_argument("--historico", nargs=2, metavar=("DESDE", "HASTA"),
+                        help="Backfill de temporadas pasadas (AAAA-MM-DD AAAA-MM-DD) a bronze/padelapi/matches_historico.")
     args = parser.parse_args()
 
     with PadelApiClient() as client:
-        tournaments = fetch_recent_tournaments(client, args.days_back)
-        print(f"{len(tournaments)} torneos terminados en los últimos {args.days_back} días")
+        if args.historico:
+            desde, hasta = (date.fromisoformat(d) for d in args.historico)
+            tournaments = fetch_tournaments_between(client, desde, hasta)
+            root = BRONZE_HISTORICO
+            print(f"{len(tournaments)} torneos terminados entre {desde} y {hasta} (histórico)")
+        else:
+            tournaments = fetch_recent_tournaments(client, args.days_back)
+            root = BRONZE_ROOT
+            print(f"{len(tournaments)} torneos terminados en los últimos {args.days_back} días")
         for tournament in tournaments:
+            if root == BRONZE_HISTORICO and (root / f"tournament_id={tournament['id']}").exists():
+                continue  # ya bajado: el backfill se puede relanzar sin repetir peticiones
             matches = fetch_matches(client, tournament["id"])
-            out_file = write_snapshot(tournament, matches)
+            out_file = write_snapshot(tournament, matches, root)
             print(f"  {tournament['name']}: {len(matches)} partidos -> {out_file.relative_to(REPO_ROOT)}")
 
 

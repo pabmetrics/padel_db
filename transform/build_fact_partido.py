@@ -80,7 +80,11 @@ def _resumen_marcador(score: Any) -> tuple[int | None, int | None, int | None, i
     return sets_a, sets_b, juegos_a, juegos_b, ", ".join(partes)
 
 
-def build() -> Path:
+def build(historico: bool = False) -> Path:
+    """`historico=True` (11/12/2026): temporadas anteriores, de
+    `bronze/padelapi/matches_historico` a `silver/fact_partido_historico`.
+    Va aparte para no mezclar temporadas en las tablas de la temporada
+    (h2h, sorpresas, dim_pareja…); de momento solo lo usa el PadelDB Score."""
     jugador_por_id_fuente = _load_map_padelapi()
     sexo = _sexo_por_jugador()
     corregidas = 0
@@ -92,7 +96,8 @@ def build() -> Path:
     # quienes necesitan saber quién pasó de ronda (fact_resultado_torneo,
     # gold.ganadores_semana).
     incompletos: list[dict[str, Any]] = []
-    tournament_dirs = sorted(BRONZE_MATCHES_ROOT.glob("tournament_id=*"))
+    raiz = BRONZE_MATCHES_ROOT.parent / "matches_historico" if historico else BRONZE_MATCHES_ROOT
+    tournament_dirs = sorted(raiz.glob("tournament_id=*"))
     for tournament_dir in tournament_dirs:
         dt_dirs = sorted((p for p in tournament_dir.glob("dt=*") if p.is_dir()), key=lambda p: p.name)
         if not dt_dirs:
@@ -159,10 +164,13 @@ def build() -> Path:
 
     if corregidas:
         print(f"fact_partido: {corregidas} partidos con la categoría corregida por el sexo de los jugadores")
-    out_dir = SILVER_ROOT / "fact_partido"
+    out_dir = SILVER_ROOT / ("fact_partido_historico" if historico else "fact_partido")
     out_dir.mkdir(parents=True, exist_ok=True)
     out_file = out_dir / "data.json"
     out_file.write_text(json.dumps(rows, indent=2, ensure_ascii=False), encoding="utf-8")
+    if historico:
+        print(f"fact_partido_historico: {len(rows)} partidos de {len(tournament_dirs)} torneos -> {out_file.relative_to(REPO_ROOT)}")
+        return out_file
     out_incompletos = SILVER_ROOT / "fact_partido_incompleto" / "data.json"
     out_incompletos.parent.mkdir(parents=True, exist_ok=True)
     out_incompletos.write_text(json.dumps(incompletos, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -186,4 +194,6 @@ def build() -> Path:
 
 
 if __name__ == "__main__":
-    build()
+    import sys
+
+    build(historico="--historico" in sys.argv)

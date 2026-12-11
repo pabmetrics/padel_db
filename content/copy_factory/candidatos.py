@@ -21,6 +21,7 @@ from typing import Callable
 from content.chart_factory import (
     carrera_finals,
     forma_reciente,
+    momentum,
     ganadores,
     ganancias,
     h2h,
@@ -70,7 +71,8 @@ GENERADORES_CON_PARAMETRO: dict[str, tuple[Callable[[str], dict], tuple[str, str
     "ranking_moves": (ranking_moves.build, ("M", "F")),  # fuera del calendario desde el 29/09/2026; a mano con --serie
     "ganancias": (ganancias.build, ("M", "F")),
     "perfil": (perfil.build, ("M", "F")),
-    "forma_reciente": (forma_reciente.build, ("M", "F")),
+    "forma_reciente": (forma_reciente.build, ("M", "F")),  # fuera del calendario desde el 11/12/2026
+    "momentum": (momentum.build, ("M", "F")),
     "parejas": (parejas.build, ("men", "women")),
     "h2h": (h2h.build, ("men", "women")),
     "sorpresas": (sorpresas.build, ("men", "women")),
@@ -96,8 +98,8 @@ ANGULOS: dict[str, tuple[str, ...]] = {
     "h2h": ("h2h", "matagigantes"),
     # Forma reciente (% de victorias en 8 semanas) fuera desde el 11/12/2026: premia a quien juega
     # más torneos y no mide cómo se gana (Pablo). El hueco del viernes lo cubren estos ángulos
-    # hasta que esté el Momentum (`content/score/`).
-    "forma_reciente": ("tercer_set", "remontadas", "matagigantes"),
+    # y el Momentum (PadelDB Score de la pareja en sus últimos 10 partidos juntos).
+    "forma_reciente": ("momentum", "tercer_set", "remontadas", "matagigantes"),
 }
 
 
