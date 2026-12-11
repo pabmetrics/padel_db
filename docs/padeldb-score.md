@@ -112,4 +112,11 @@ altitud ≥ 500 m: Pretoria, Santiago, Valladolid, Madrid, Riad). Resultado:
 
 Con estos datos, «este jugador es de pista rápida» no se distingue del ruido.
 Prototipo y tabla de sedes: `datos-locales/score/prototipo_condiciones.py`, `sedes.py`
-(fuera del repo). Revisar si se añade 2024 o temperatura/hora del partido.
+(fuera del repo).
+
+Temperatura (también 11/12/2026): hora de inicio de Premier Padel + histórico
+horario de Open-Meteo en las 18 ediciones al aire libre (1.143 partidos, de 3 a
+41 ºC). Ni más sorpresas con calor, ni jugadores «de calor» que lo repitan de un
+año a otro (r = -0,12, 47 jugadores), ni mejora de la predicción (Brier igual).
+Limitación: la hora es la de la sesión, no la real de cada partido.
+Prototipo: `datos-locales/score/prototipo_temperatura.py`.
