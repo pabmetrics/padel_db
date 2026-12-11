@@ -126,3 +126,14 @@ def test_infravalorados_solo_los_que_el_score_pone_muy_por_encima():
     ranking = [{"jugador_id": j, "sexo": "F", "posicion": p} for j, p in (("a", 4), ("b", 25), ("c", 20), ("d", 90))]
     top = inf.seleccionar(score, ranking, "F")
     assert [(r["jugador_id"], r["diferencia"]) for r in top] == [("b", 15), ("c", 8)]
+
+
+def test_prediccion_marca_parejas_nuevas_y_calibra():
+    ps = [partido(n, ("a", "b"), ("c", "d")) for n in range(1, 8)] + [partido(8, ("a", "e"), ("c", "d"))]
+    estado, _ = s.calcular(ps, {})
+    _, cruces = s.recorrer_f2f(estado["__registro__"])
+    nueva = s.predecir(estado, cruces, ["a", "e"], ["c", "d"], date(2026, 5, 1))
+    vieja = s.predecir(estado, cruces, ["a", "b"], ["c", "d"], date(2026, 5, 1))
+    assert nueva["pareja_nueva"] and nueva["partidos_juntos_1"] == 1
+    assert not vieja["pareja_nueva"] and vieja["partidos_juntos_1"] == 7
+    assert s.con_f2f(0.6, 0.0) > 0.6  # la calibración aleja de 0,5 (el Elo era prudente de más)

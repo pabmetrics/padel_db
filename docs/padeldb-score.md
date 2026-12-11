@@ -46,6 +46,20 @@ La tabla trae la primera ronda del próximo cuadro (si lo hay) y «si se
 cruzaran hoy» entre las 8 mejores parejas actuales de cada circuito, con la
 probabilidad final, la del Score solo y el ajuste del F2F.
 
+### Calibración y parejas nuevas
+
+- El Elo salía prudente de más (decía 60% y pasaba bastante más). Se multiplica
+  la confianza por 1,6 en escala logit: en la 2.ª mitad de 2026 el Brier bajó
+  de 0,1906 a 0,1796 con el mismo acierto.
+- Parejas nuevas (Pablo): en sus 5 primeros partidos juntas rinden 3-4 puntos
+  de probabilidad por debajo de lo esperado, y las asentadas algo por encima.
+  Pero penalizarlo no mejoró la predicción fuera de muestra, así que de momento
+  solo se marca (`pareja_nueva`, menos de 6 partidos juntos). Revisar con el
+  histórico, que tiene muchas más formaciones de pareja.
+- El Score es individual: la pareja vale la media de sus dos jugadores y una
+  pareja nueva arranca con esa media. Dentro de una pareja estable los dos
+  suben y bajan lo mismo; las diferencias entre ellos salen de sus otras parejas.
+
 ## Validación (`gold/padeldb_score_validacion`)
 
 Antes de cada partido se predice el ganador con el Score de ese momento (sin

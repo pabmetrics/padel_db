@@ -32,7 +32,8 @@ o menos de lo que decía el Score? Ese residuo se pondera por recencia (vida
 media `F2F_VIDA_DIAS`) y se suma en escala logit con peso `F2F_BETA`. Se
 ajustó con la primera mitad de 2026 y se probó en la segunda sin verla
 (11/12/2026: Brier 0,1906 frente a 0,1963 del Score solo; en cruces
-repetidos, 73,2% de acierto frente a 71,6%). Va a `gold/padeldb_prediccion`:
+repetidos, 73,2% de acierto frente a 71,6%). Después se calibra la confianza
+(`FACTOR_CONFIANZA`) y cada predicción marca si juega una pareja nueva. Va a `gold/padeldb_prediccion`:
 primera ronda del próximo cuadro (si lo hay) y «si se cruzaran hoy» entre
 las mejores parejas de cada circuito.
 
@@ -90,7 +91,15 @@ FACT_CUADRO = REPO_ROOT / "silver" / "fact_cuadro_previo" / "data.json"
 F2F_VIDA_DIAS = 60  # vida media del peso de un cruce anterior
 F2F_PRIOR = 0.5  # encoge el F2F cuando hay pocos cruces
 F2F_BETA = 1.0  # peso del F2F en escala logit
-N_PAREJAS_MATRIZ = 8  # «si se cruzaran hoy»: las 8 mejores parejas de cada circuito
+N_PAREJAS_MATRIZ = 8
+# Calibración (11/12/2026): el Elo salía prudente de más (decía 60% y pasaba el 66%).
+# Multiplicar la confianza en escala logit, ajustado en la 1.ª mitad de 2026, bajó el
+# Brier de la 2.ª mitad de 0,1906 a 0,1796 con el mismo acierto.
+FACTOR_CONFIANZA = 1.6
+# Parejas nuevas (Pablo, 11/12/2026): rinden algo por debajo de lo esperado en sus
+# primeros partidos (−3/−4 puntos de probabilidad en 2026), pero penalizarlo no mejoró
+# la predicción fuera de muestra. De momento solo se marca; revisar con el histórico.
+PAREJA_NUEVA = 6  # menos partidos juntos que esto = «pareja nueva»  # «si se cruzaran hoy»: las 8 mejores parejas de cada circuito
 
 
 def _latest_dir(root: Path) -> Path:
@@ -230,7 +239,7 @@ def _f2f(cruces: dict, ids_a, ids_b, dia: date) -> tuple[float, int]:
 
 
 def con_f2f(prob_score: float, ajuste: float) -> float:
-    return 1 / (1 + math.exp(-(_logit(prob_score) + F2F_BETA * ajuste)))
+    return 1 / (1 + math.exp(-FACTOR_CONFIANZA * (_logit(prob_score) + F2F_BETA * ajuste)))
 
 
 def recorrer_f2f(registro: list[dict]) -> tuple[list[tuple[float, int]], dict]:
@@ -267,16 +276,21 @@ def validacion_prediccion(registro: list[dict], desde: str) -> dict[str, Any]:
             "brier_score": round(sum((p - g) ** 2 for p, g in zip(p0, y)) / n, 4),
         }
     return {"todos": medir(filas), "cruces_repetidos": medir([(r, f) for r, f in filas if f[1] > 0]),
-            "parametros": {"vida_dias": F2F_VIDA_DIAS, "prior": F2F_PRIOR, "beta": F2F_BETA}}
+            "parametros": {"vida_dias": F2F_VIDA_DIAS, "prior": F2F_PRIOR, "beta": F2F_BETA,
+                           "factor_confianza": FACTOR_CONFIANZA}}
 
 
 def predecir(estado: dict, cruces: dict, ids_a, ids_b, dia: date) -> dict[str, Any]:
+    juntos = {frozenset(k): len(v) for k, v in estado.get("__parejas__", {}).items()}
+    na, nb = juntos.get(frozenset(ids_a), 0), juntos.get(frozenset(ids_b), 0)
     ra = sum(estado[x]["score"] if x in estado else INICIAL for x in ids_a) / 2
     rb = sum(estado[x]["score"] if x in estado else INICIAL for x in ids_b) / 2
     p0 = esperado(ra, rb)
     ajuste, n = _f2f(cruces, ids_a, ids_b, dia)
     return {"prob_equipo_1": round(con_f2f(p0, ajuste), 3), "prob_score": round(p0, 3),
-            "ajuste_f2f": round(ajuste, 3), "cruces_previos_jugadores": n}
+            "ajuste_f2f": round(ajuste, 3), "cruces_previos_jugadores": n,
+            "partidos_juntos_1": na, "partidos_juntos_2": nb,
+            "pareja_nueva": min(na, nb) < PAREJA_NUEVA}
 
 
 def filas_prediccion(estado: dict, parejas: list[dict], hoy: date) -> list[dict]:
