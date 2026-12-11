@@ -44,11 +44,16 @@ jobs:
       - name: Gold — torneo_sorpresas
         run: python transform/build_gold_torneo_sorpresas.py
 
+      # PadelDB Score a diario: durante un torneo, los partidos que padelapi aún no
+      # trae entran desde Premier Padel (faltan_en_padelapi). El lunes lo rehace build_silver_gold.
+      - name: Gold — padeldb_score
+        run: python transform/build_gold_padeldb_score.py
+
       - name: Commit
         run: |
           git config user.name "padeldb-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add bronze/premierpadel/match_stats silver/fact_partido_stats silver/_reconciliacion gold/stats_parejas gold/torneo_sorpresas
+          git add bronze/premierpadel/match_stats silver/fact_partido_stats silver/_reconciliacion gold/stats_parejas gold/torneo_sorpresas gold/padeldb_score gold/padeldb_score_parejas gold/padeldb_prediccion gold/padeldb_score_validacion
           git diff --cached --quiet || git commit -m "ingest_match_stats: $(date -u +%F)"
           for intento in 1 2 3 4 5; do
             git push && break

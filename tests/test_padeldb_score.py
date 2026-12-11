@@ -137,3 +137,32 @@ def test_prediccion_marca_parejas_nuevas_y_calibra():
     assert nueva["pareja_nueva"] and nueva["partidos_juntos_1"] == 1
     assert not vieja["pareja_nueva"] and vieja["partidos_juntos_1"] == 7
     assert s.con_f2f(0.6, 0.0) > 0.6  # la calibración aleja de 0,5 (el Elo era prudente de más)
+
+
+def _fila_stats(pid, fecha, equipo, j1, j2, gana, sets, slug="premier-padel-finals-3"):
+    return {"partido_id": pid, "fecha": fecha, "equipo": equipo, "bloque": "partido", "torneo_slug": slug,
+            "jugador_1_id": j1, "jugador_2_id": j2, "gana": gana, "juegos_por_set": sets}
+
+
+def test_retirada_a_medias_no_es_resultado():
+    assert s._completo([6, 6], [2, 4])
+    assert s._completo([6, 3, 7], [4, 6, 5])
+    assert not s._completo([3], [2])          # retirada en el primer set
+    assert not s._completo([6, 2], [3, 1])    # retirada en el segundo
+
+
+def test_torneo_en_curso_entra_si_padelapi_no_lo_trae():
+    padelapi = [partido(1, ("a", "b"), ("c", "d"))]  # 2026-03-02
+    stats = [
+        # mismo partido que padelapi, con la fecha un día desfasada: no se duplica
+        _fila_stats("PP-1", "2026-03-03", 1, "a", "b", True, [6, 6]), _fila_stats("PP-1", "2026-03-03", 2, "c", "d", False, [2, 3]),
+        # torneo en curso: entra, con el peso de unas Finals
+        _fila_stats("PP-2", "2026-03-10", 1, "a", "c", True, [6, 6]), _fila_stats("PP-2", "2026-03-10", 2, "b", "d", False, [1, 2]),
+        # retirada: fuera
+        _fila_stats("PP-3", "2026-03-10", 1, "e", "f", False, [2]), _fila_stats("PP-3", "2026-03-10", 2, "g", "h", True, [3]),
+        # anterior al último día de padelapi (p. ej. una qualy): fuera
+        _fila_stats("PP-4", "2026-03-01", 1, "e", "f", True, [6, 6]), _fila_stats("PP-4", "2026-03-01", 2, "g", "h", False, [0, 0]),
+    ]
+    nuevos = s.faltan_en_padelapi(stats, padelapi)
+    assert [m["partido_id"] for m in nuevos] == ["PP-2"]
+    assert nuevos[0]["torneo_nivel_padelapi"] == "finals"

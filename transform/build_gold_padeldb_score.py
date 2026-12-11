@@ -138,6 +138,32 @@ def _nivel_por_slug(slug: str) -> str:
     return "p2"
 
 
+def _completo(s1: list[int] | None, s2: list[int] | None) -> bool:
+    """El ganador cerró dos sets (a 6 o más). Una retirada a medias no es un resultado."""
+    s1, s2 = s1 or [], s2 or []
+    sets = lambda a, b: sum(1 for x, y in zip(a, b) if x is not None and y is not None and x >= 6 and x > y)  # noqa: E731
+    return max(sets(s1, s2), sets(s2, s1)) >= 2
+
+
+def faltan_en_padelapi(stats: list[dict], partidos: list[dict]) -> list[dict]:
+    """Partidos de Premier Padel posteriores al último día de padelapi: el torneo en curso.
+
+    Mismos cuatro jugadores con un día de margen (las fechas de las dos fuentes
+    pueden ir desfasadas por la zona horaria)."""
+    def clave(m: dict) -> frozenset:
+        return frozenset(x for i in (1, 2) for x, _ in _equipo(m, i))
+    vistos = {(m["fecha"], clave(m)) for m in partidos}
+    ultimo = max((m["fecha"] for m in partidos), default="")
+    out = []
+    for m in partidos_desde_stats(stats):
+        if m["fecha"] <= ultimo:  # lo anterior (qualys, torneos que padelapi no trae) queda fuera: sin validar
+            continue
+        d, k = date.fromisoformat(m["fecha"]), clave(m)
+        if not any(((d + timedelta(days=dd)).isoformat(), k) in vistos for dd in (-1, 0, 1)):
+            out.append(m)
+    return out
+
+
 def partidos_desde_stats(filas: list[dict]) -> list[dict]:
     """Partidos en el formato de fact_partido a partir de fact_partido_stats (una fila por equipo)."""
     por_partido: dict[str, dict[int, dict]] = defaultdict(dict)
@@ -149,7 +175,7 @@ def partidos_desde_stats(filas: list[dict]) -> list[dict]:
         if set(eq) != {1, 2} or not all(eq[n].get("jugador_1_id") and eq[n].get("jugador_2_id") for n in (1, 2)):
             continue
         j1, j2 = sum(eq[1].get("juegos_por_set") or []), sum(eq[2].get("juegos_por_set") or [])
-        if eq[1]["gana"] == eq[2]["gana"] or j1 + j2 == 0:
+        if eq[1]["gana"] == eq[2]["gana"] or j1 + j2 == 0 or not _completo(eq[1].get("juegos_por_set"), eq[2].get("juegos_por_set")):
             continue
         jug = lambda r, k: {"jugador_id": r[f"jugador_{k}_id"], "nombre_padelapi": r.get(f"jugador_{k}_nombre_fuente")}  # noqa: E731
         out.append({
@@ -464,7 +490,10 @@ def build(hoy: date | None = None) -> Path:
     hoy = hoy or date.today()
     partidos = json.loads(FACT_PARTIDO.read_text(encoding="utf-8"))
     desde_temporada = min(m["fecha"] for m in partidos)
-    puntos = _puntos_por_equipo(json.loads(FACT_STATS.read_text(encoding="utf-8"))) if FACT_STATS.exists() else {}
+    stats = json.loads(FACT_STATS.read_text(encoding="utf-8")) if FACT_STATS.exists() else []
+    puntos = _puntos_por_equipo(stats)
+    en_curso = faltan_en_padelapi(stats, partidos)  # torneo en curso: Premier Padel va un día por detrás, padelapi varios
+    partidos = partidos + en_curso
     if FACT_HISTORICO.exists():  # padelapi: solo sirve si trae ganador (plan de pago)
         partidos = json.loads(FACT_HISTORICO.read_text(encoding="utf-8")) + partidos
     if FACT_STATS_HISTORICO.exists():
@@ -498,6 +527,8 @@ def build(hoy: date | None = None) -> Path:
     (val_dir / "data.json").write_text(json.dumps(val, indent=2, ensure_ascii=False), encoding="utf-8")
 
     print(f"padeldb_score: {len(rows)} jugadores ({sum(r['publicable'] for r in rows)} publicables)")
+    if en_curso:
+        print(f"  + {len(en_curso)} partidos de Premier Padel que padelapi aún no trae (hasta {max(m['fecha'] for m in en_curso)})")
     for sexo in ("M", "F"):
         top = [r for r in rows if r["sexo"] == sexo and r.get("puesto_score", 99) <= 3]
         print(f"  {sexo}: " + ", ".join(f"{r['jugador_nombre']} {r['score']}" for r in top))

@@ -61,6 +61,16 @@ probabilidad final, la del Score solo y el ajuste del F2F.
   pareja nueva arranca con esa media. Dentro de una pareja estable los dos
   suben y bajan lo mismo; las diferencias entre ellos salen de sus otras parejas.
 
+### Torneo en curso
+
+padelapi tarda varios días en traer los partidos; Premier Padel los da al día
+siguiente (`ingest_match_stats`, 6:30 cada día). El build añade los partidos de
+Premier Padel **posteriores al último día de padelapi** (mismos cuatro jugadores
+±1 día para no duplicar) y descarta las retiradas a medias (el ganador tiene que
+cerrar dos sets). El Score se recalcula a diario en `ingest_match_stats` y el
+lunes en `build_silver_gold`. Los partidos anteriores que padelapi no trae
+(sobre todo qualys) quedan fuera hasta validarlos.
+
 ## Validación (`gold/padeldb_score_validacion`)
 
 Antes de cada partido se predice el ganador con el Score de ese momento (sin
