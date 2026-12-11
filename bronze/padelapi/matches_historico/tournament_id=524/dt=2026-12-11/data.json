@@ -1,0 +1,4852 @@
+{
+  "source": "padelapi",
+  "endpoint": "/tournaments/524/matches",
+  "ingest_ts": "2026-12-11T13:39:47.668109+00:00",
+  "sha256": "95e1910f289c74a69116e2c8b830c6a13455eb5296fb2751ba2fca913969fdfc",
+  "tournament": {
+    "id": 524,
+    "name": "Brussels P2",
+    "country": "BE",
+    "level": "p2",
+    "start_date": "2025-04-20",
+    "end_date": "2025-04-27"
+  },
+  "n_items": 54,
+  "items": [
+    {
+      "id": 280,
+      "self": "/api/matches/280",
+      "name": "Coello/Tapia - Chingotto/Galan",
+      "url": "https://fantasypadeltour.com/match/1597/coello-tapia-galan-chingotto",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 1,
+      "round_name": "Finals",
+      "index": 0,
+      "seeds": {
+        "team_1": "1",
+        "team_2": "2"
+      },
+      "played_at": "2025-04-27",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 65,
+            "self": "/api/players/65",
+            "name": "Arturo Coello",
+            "short_name": "Coello",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/arturo-coello.webp",
+            "connections": {
+              "pair": "/api/pairs/65-66"
+            }
+          },
+          {
+            "id": 66,
+            "self": "/api/players/66",
+            "name": "Agustin Tapia",
+            "short_name": "Tapia",
+            "nationality": "AR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/agustin-tapia.webp",
+            "connections": {
+              "pair": "/api/pairs/65-66"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 114,
+            "self": "/api/players/114",
+            "name": "Federico Chingotto",
+            "short_name": "Chingotto",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/federico-chingotto.webp",
+            "connections": {
+              "pair": "/api/pairs/114-115"
+            }
+          },
+          {
+            "id": 115,
+            "self": "/api/players/115",
+            "name": "Alejandro Galan",
+            "short_name": "Galan",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/alejandro-galan.webp",
+            "connections": {
+              "pair": "/api/pairs/114-115"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:20:41+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/280/headtohead",
+        "stats": "/api/matches/280/stats",
+        "live": "/api/matches/280/live",
+        "video": "/api/videos/708"
+      }
+    },
+    {
+      "id": 3621,
+      "self": "/api/matches/3621",
+      "name": "Josemaria/Sanchez - Brea/Triay",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 1,
+      "round_name": "Finals",
+      "index": 0,
+      "seeds": {
+        "team_1": "1",
+        "team_2": "2"
+      },
+      "played_at": "2025-04-27",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 389,
+            "self": "/api/players/389",
+            "name": "Paula Josemaria Martin",
+            "short_name": "Josemaria",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/paula-josemaria-martin.webp",
+            "connections": {
+              "pair": "/api/pairs/389-388"
+            }
+          },
+          {
+            "id": 388,
+            "self": "/api/players/388",
+            "name": "Ariana Sanchez Fallada",
+            "short_name": "Sanchez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/ariana-sanchez-fallada.webp",
+            "connections": {
+              "pair": "/api/pairs/389-388"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 434,
+            "self": "/api/players/434",
+            "name": "Delfina Brea Senesi",
+            "short_name": "Brea",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/delfina-brea-senesi.webp",
+            "connections": {
+              "pair": "/api/pairs/434-433"
+            }
+          },
+          {
+            "id": 433,
+            "self": "/api/players/433",
+            "name": "Gemma Triay Pons",
+            "short_name": "Triay",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/gemma-triay-pons.webp",
+            "connections": {
+              "pair": "/api/pairs/434-433"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:24:25+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/3621/headtohead",
+        "stats": "/api/matches/3621/stats",
+        "live": "/api/matches/3621/live",
+        "video": "/api/videos/708"
+      }
+    },
+    {
+      "id": 278,
+      "self": "/api/matches/278",
+      "name": "Coello/Tapia - Bergamini/Navarro",
+      "url": "https://fantasypadeltour.com/match/1595/coello-tapia-navarro-bergamini",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 2,
+      "round_name": "Semifinals",
+      "index": 0,
+      "seeds": {
+        "team_1": "1",
+        "team_2": "7"
+      },
+      "played_at": "2025-04-26",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 65,
+            "self": "/api/players/65",
+            "name": "Arturo Coello",
+            "short_name": "Coello",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/arturo-coello.webp",
+            "connections": {
+              "pair": "/api/pairs/65-66"
+            }
+          },
+          {
+            "id": 66,
+            "self": "/api/players/66",
+            "name": "Agustin Tapia",
+            "short_name": "Tapia",
+            "nationality": "AR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/agustin-tapia.webp",
+            "connections": {
+              "pair": "/api/pairs/65-66"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 76,
+            "self": "/api/players/76",
+            "name": "Lucas Bergamini",
+            "short_name": "Bergamini",
+            "nationality": "BR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/lucas-bergamini.webp",
+            "connections": {
+              "pair": "/api/pairs/76-77"
+            }
+          },
+          {
+            "id": 77,
+            "self": "/api/players/77",
+            "name": "Francisco Navarro",
+            "short_name": "Navarro",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/francisco-navarro.webp",
+            "connections": {
+              "pair": "/api/pairs/76-77"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:20:40+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/278/headtohead",
+        "stats": "/api/matches/278/stats",
+        "live": "/api/matches/278/live",
+        "video": "/api/videos/707"
+      }
+    },
+    {
+      "id": 279,
+      "self": "/api/matches/279",
+      "name": "Di Nenno/Tello - Chingotto/Galan",
+      "url": "https://fantasypadeltour.com/match/1596/di-nenno-tello-galan-chingotto",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 2,
+      "round_name": "Semifinals",
+      "index": 1,
+      "seeds": {
+        "team_1": "6",
+        "team_2": "2"
+      },
+      "played_at": "2025-04-26",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 103,
+            "self": "/api/players/103",
+            "name": "Martin Di Nenno",
+            "short_name": "Di Nenno",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/martin-di-nenno.webp",
+            "connections": {
+              "pair": "/api/pairs/103-94"
+            }
+          },
+          {
+            "id": 94,
+            "self": "/api/players/94",
+            "name": "Juan Tello",
+            "short_name": "Tello",
+            "nationality": "AR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/juan-tello.webp",
+            "connections": {
+              "pair": "/api/pairs/103-94"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 114,
+            "self": "/api/players/114",
+            "name": "Federico Chingotto",
+            "short_name": "Chingotto",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/federico-chingotto.webp",
+            "connections": {
+              "pair": "/api/pairs/114-115"
+            }
+          },
+          {
+            "id": 115,
+            "self": "/api/players/115",
+            "name": "Alejandro Galan",
+            "short_name": "Galan",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/alejandro-galan.webp",
+            "connections": {
+              "pair": "/api/pairs/114-115"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:20:40+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/279/headtohead",
+        "stats": "/api/matches/279/stats",
+        "live": "/api/matches/279/live",
+        "video": "/api/videos/707"
+      }
+    },
+    {
+      "id": 3619,
+      "self": "/api/matches/3619",
+      "name": "Josemaria/Sanchez - Salazar/Virseda",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 2,
+      "round_name": "Semifinals",
+      "index": 0,
+      "seeds": {
+        "team_1": "1",
+        "team_2": "7"
+      },
+      "played_at": "2025-04-26",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 389,
+            "self": "/api/players/389",
+            "name": "Paula Josemaria Martin",
+            "short_name": "Josemaria",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/paula-josemaria-martin.webp",
+            "connections": {
+              "pair": "/api/pairs/389-388"
+            }
+          },
+          {
+            "id": 388,
+            "self": "/api/players/388",
+            "name": "Ariana Sanchez Fallada",
+            "short_name": "Sanchez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/ariana-sanchez-fallada.webp",
+            "connections": {
+              "pair": "/api/pairs/389-388"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 424,
+            "self": "/api/players/424",
+            "name": "Alejandra Salazar Bengoechea",
+            "short_name": "Salazar",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/alejandra-salazar-bengoechea.webp",
+            "connections": {
+              "pair": "/api/pairs/424-497"
+            }
+          },
+          {
+            "id": 497,
+            "self": "/api/players/497",
+            "name": "Veronica Virseda",
+            "short_name": "Virseda",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/veronica-virseda.webp",
+            "connections": {
+              "pair": "/api/pairs/424-497"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:24:25+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/3619/headtohead",
+        "stats": "/api/matches/3619/stats",
+        "live": "/api/matches/3619/live",
+        "video": "/api/videos/707"
+      }
+    },
+    {
+      "id": 3620,
+      "self": "/api/matches/3620",
+      "name": "Fernandez/Gonzalez - Brea/Triay",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 2,
+      "round_name": "Semifinals",
+      "index": 1,
+      "seeds": {
+        "team_1": "3",
+        "team_2": "2"
+      },
+      "played_at": "2025-04-26",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 412,
+            "self": "/api/players/412",
+            "name": "Claudia Fernandez Sanchez",
+            "short_name": "Fernandez",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/claudia-fernandez-sanchez.webp",
+            "connections": {
+              "pair": "/api/pairs/412-413"
+            }
+          },
+          {
+            "id": 413,
+            "self": "/api/players/413",
+            "name": "Beatriz Gonzalez Fernandez",
+            "short_name": "Gonzalez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/beatriz-gonzalez-fernandez.webp",
+            "connections": {
+              "pair": "/api/pairs/412-413"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 434,
+            "self": "/api/players/434",
+            "name": "Delfina Brea Senesi",
+            "short_name": "Brea",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/delfina-brea-senesi.webp",
+            "connections": {
+              "pair": "/api/pairs/434-433"
+            }
+          },
+          {
+            "id": 433,
+            "self": "/api/players/433",
+            "name": "Gemma Triay Pons",
+            "short_name": "Triay",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/gemma-triay-pons.webp",
+            "connections": {
+              "pair": "/api/pairs/434-433"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:24:25+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/3620/headtohead",
+        "stats": "/api/matches/3620/stats",
+        "live": "/api/matches/3620/live",
+        "video": "/api/videos/707"
+      }
+    },
+    {
+      "id": 274,
+      "self": "/api/matches/274",
+      "name": "Coello/Tapia - Cardona/Augsburger",
+      "url": "https://fantasypadeltour.com/match/1591/coello-tapia-augsburger-cardona",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 4,
+      "round_name": "Quarter",
+      "index": 0,
+      "seeds": {
+        "team_1": "1",
+        "team_2": null
+      },
+      "played_at": "2025-04-25",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 65,
+            "self": "/api/players/65",
+            "name": "Arturo Coello",
+            "short_name": "Coello",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/arturo-coello.webp",
+            "connections": {
+              "pair": "/api/pairs/65-66"
+            }
+          },
+          {
+            "id": 66,
+            "self": "/api/players/66",
+            "name": "Agustin Tapia",
+            "short_name": "Tapia",
+            "nationality": "AR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/agustin-tapia.webp",
+            "connections": {
+              "pair": "/api/pairs/65-66"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 83,
+            "self": "/api/players/83",
+            "name": "Pablo Cardona",
+            "short_name": "Cardona",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/pablo-cardona.webp",
+            "connections": {
+              "pair": "/api/pairs/83-84"
+            }
+          },
+          {
+            "id": 84,
+            "self": "/api/players/84",
+            "name": "Leo Augsburger",
+            "short_name": "Augsburger",
+            "nationality": "AR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/leo-augsburger.webp",
+            "connections": {
+              "pair": "/api/pairs/83-84"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:20:38+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/274/headtohead",
+        "stats": "/api/matches/274/stats",
+        "live": "/api/matches/274/live",
+        "video": "/api/videos/705"
+      }
+    },
+    {
+      "id": 275,
+      "self": "/api/matches/275",
+      "name": "Bergamini/Navarro - Yanguas/Nieto",
+      "url": "https://fantasypadeltour.com/match/1592/bergamini-navarro-nieto-yanguas",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 4,
+      "round_name": "Quarter",
+      "index": 1,
+      "seeds": {
+        "team_1": "7",
+        "team_2": "3"
+      },
+      "played_at": "2025-04-25",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 76,
+            "self": "/api/players/76",
+            "name": "Lucas Bergamini",
+            "short_name": "Bergamini",
+            "nationality": "BR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/lucas-bergamini.webp",
+            "connections": {
+              "pair": "/api/pairs/76-77"
+            }
+          },
+          {
+            "id": 77,
+            "self": "/api/players/77",
+            "name": "Francisco Navarro",
+            "short_name": "Navarro",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/francisco-navarro.webp",
+            "connections": {
+              "pair": "/api/pairs/76-77"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 89,
+            "self": "/api/players/89",
+            "name": "Miguel Yanguas",
+            "short_name": "Yanguas",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/miguel-yanguas.webp",
+            "connections": {
+              "pair": "/api/pairs/89-90"
+            }
+          },
+          {
+            "id": 90,
+            "self": "/api/players/90",
+            "name": "Jorge Nieto",
+            "short_name": "Nieto",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/jorge-nieto.webp",
+            "connections": {
+              "pair": "/api/pairs/89-90"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:20:39+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/275/headtohead",
+        "stats": "/api/matches/275/stats",
+        "live": "/api/matches/275/live",
+        "video": "/api/videos/705"
+      }
+    },
+    {
+      "id": 276,
+      "self": "/api/matches/276",
+      "name": "Ruiz/Lebron - Di Nenno/Tello",
+      "url": "https://fantasypadeltour.com/match/1593/lebron-ruiz-tello-di-nenno",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 4,
+      "round_name": "Quarter",
+      "index": 2,
+      "seeds": {
+        "team_1": "4",
+        "team_2": "6"
+      },
+      "played_at": "2025-04-25",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 111,
+            "self": "/api/players/111",
+            "name": "Alex Ruiz",
+            "short_name": "Ruiz",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/alex-ruiz.webp",
+            "connections": {
+              "pair": "/api/pairs/111-88"
+            }
+          },
+          {
+            "id": 88,
+            "self": "/api/players/88",
+            "name": "Juan Lebron",
+            "short_name": "Lebron",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/juan-lebron.webp",
+            "connections": {
+              "pair": "/api/pairs/111-88"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 103,
+            "self": "/api/players/103",
+            "name": "Martin Di Nenno",
+            "short_name": "Di Nenno",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/martin-di-nenno.webp",
+            "connections": {
+              "pair": "/api/pairs/103-94"
+            }
+          },
+          {
+            "id": 94,
+            "self": "/api/players/94",
+            "name": "Juan Tello",
+            "short_name": "Tello",
+            "nationality": "AR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/juan-tello.webp",
+            "connections": {
+              "pair": "/api/pairs/103-94"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:20:39+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/276/headtohead",
+        "stats": "/api/matches/276/stats",
+        "live": "/api/matches/276/live",
+        "video": "/api/videos/705"
+      }
+    },
+    {
+      "id": 277,
+      "self": "/api/matches/277",
+      "name": "Gonzalez/Sanz - Chingotto/Galan",
+      "url": "https://fantasypadeltour.com/match/1594/sanz-gonzalez-galan-chingotto",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 4,
+      "round_name": "Quarter",
+      "index": 3,
+      "seeds": {
+        "team_1": "5",
+        "team_2": "2"
+      },
+      "played_at": "2025-04-25",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 78,
+            "self": "/api/players/78",
+            "name": "Momo Gonzalez",
+            "short_name": "Gonzalez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/momo-gonzalez.webp",
+            "connections": {
+              "pair": "/api/pairs/78-79"
+            }
+          },
+          {
+            "id": 79,
+            "self": "/api/players/79",
+            "name": "Jon Sanz",
+            "short_name": "Sanz",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/jon-sanz.webp",
+            "connections": {
+              "pair": "/api/pairs/78-79"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 114,
+            "self": "/api/players/114",
+            "name": "Federico Chingotto",
+            "short_name": "Chingotto",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/federico-chingotto.webp",
+            "connections": {
+              "pair": "/api/pairs/114-115"
+            }
+          },
+          {
+            "id": 115,
+            "self": "/api/players/115",
+            "name": "Alejandro Galan",
+            "short_name": "Galan",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/alejandro-galan.webp",
+            "connections": {
+              "pair": "/api/pairs/114-115"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:20:40+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/277/headtohead",
+        "stats": "/api/matches/277/stats",
+        "live": "/api/matches/277/live",
+        "video": "/api/videos/705"
+      }
+    },
+    {
+      "id": 3615,
+      "self": "/api/matches/3615",
+      "name": "Josemaria/Sanchez - Icardo/Jensen",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 4,
+      "round_name": "Quarter",
+      "index": 0,
+      "seeds": {
+        "team_1": "1",
+        "team_2": null
+      },
+      "played_at": "2025-04-25",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 389,
+            "self": "/api/players/389",
+            "name": "Paula Josemaria Martin",
+            "short_name": "Josemaria",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/paula-josemaria-martin.webp",
+            "connections": {
+              "pair": "/api/pairs/389-388"
+            }
+          },
+          {
+            "id": 388,
+            "self": "/api/players/388",
+            "name": "Ariana Sanchez Fallada",
+            "short_name": "Sanchez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/ariana-sanchez-fallada.webp",
+            "connections": {
+              "pair": "/api/pairs/389-388"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 423,
+            "self": "/api/players/423",
+            "name": "Tamara Icardo Alcorisa",
+            "short_name": "Icardo",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/tamara-icardo-alcorisa.webp",
+            "connections": {
+              "pair": "/api/pairs/423-399"
+            }
+          },
+          {
+            "id": 399,
+            "self": "/api/players/399",
+            "name": "Claudia Jensen",
+            "short_name": "Jensen",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/claudia-jensen.webp",
+            "connections": {
+              "pair": "/api/pairs/423-399"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:24:23+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/3615/headtohead",
+        "stats": "/api/matches/3615/stats",
+        "live": "/api/matches/3615/live",
+        "video": "/api/videos/705"
+      }
+    },
+    {
+      "id": 3616,
+      "self": "/api/matches/3616",
+      "name": "Salazar/Virseda - Borrero/Calvo",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 4,
+      "round_name": "Quarter",
+      "index": 1,
+      "seeds": {
+        "team_1": "7",
+        "team_2": "Q"
+      },
+      "played_at": "2025-04-25",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 424,
+            "self": "/api/players/424",
+            "name": "Alejandra Salazar Bengoechea",
+            "short_name": "Salazar",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/alejandra-salazar-bengoechea.webp",
+            "connections": {
+              "pair": "/api/pairs/424-497"
+            }
+          },
+          {
+            "id": 497,
+            "self": "/api/players/497",
+            "name": "Veronica Virseda",
+            "short_name": "Virseda",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/veronica-virseda.webp",
+            "connections": {
+              "pair": "/api/pairs/424-497"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 454,
+            "self": "/api/players/454",
+            "name": "Marta Borrero",
+            "short_name": "Borrero",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/marta-borrero.webp",
+            "connections": {
+              "pair": "/api/pairs/454-469"
+            }
+          },
+          {
+            "id": 469,
+            "self": "/api/players/469",
+            "name": "Martina Calvo Santamaria",
+            "short_name": "Calvo",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/martina-calvo-santamaria.webp",
+            "connections": {
+              "pair": "/api/pairs/454-469"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:24:24+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/3616/headtohead",
+        "stats": "/api/matches/3616/stats",
+        "live": "/api/matches/3616/live",
+        "video": "/api/videos/705"
+      }
+    },
+    {
+      "id": 3617,
+      "self": "/api/matches/3617",
+      "name": "Fernandez/Gonzalez - Eugenio/Rodriguez",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 4,
+      "round_name": "Quarter",
+      "index": 2,
+      "seeds": {
+        "team_1": "3",
+        "team_2": "Q"
+      },
+      "played_at": "2025-04-25",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 412,
+            "self": "/api/players/412",
+            "name": "Claudia Fernandez Sanchez",
+            "short_name": "Fernandez",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/claudia-fernandez-sanchez.webp",
+            "connections": {
+              "pair": "/api/pairs/412-413"
+            }
+          },
+          {
+            "id": 413,
+            "self": "/api/players/413",
+            "name": "Beatriz Gonzalez Fernandez",
+            "short_name": "Gonzalez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/beatriz-gonzalez-fernandez.webp",
+            "connections": {
+              "pair": "/api/pairs/412-413"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 409,
+            "self": "/api/players/409",
+            "name": "Raquel Eugenio Barrera",
+            "short_name": "Eugenio",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/raquel-eugenio-barrera.webp",
+            "connections": {
+              "pair": "/api/pairs/409-426"
+            }
+          },
+          {
+            "id": 426,
+            "self": "/api/players/426",
+            "name": "Maria Eulalia Rodriguez Abajo",
+            "short_name": "Rodriguez",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/maria-eulalia-rodriguez-abajo.webp",
+            "connections": {
+              "pair": "/api/pairs/409-426"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:24:24+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/3617/headtohead",
+        "stats": "/api/matches/3617/stats",
+        "live": "/api/matches/3617/live",
+        "video": "/api/videos/705"
+      }
+    },
+    {
+      "id": 3618,
+      "self": "/api/matches/3618",
+      "name": "Sainz/Llaguno - Brea/Triay",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 4,
+      "round_name": "Quarter",
+      "index": 3,
+      "seeds": {
+        "team_1": "5",
+        "team_2": "2"
+      },
+      "played_at": "2025-04-25",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 400,
+            "self": "/api/players/400",
+            "name": "Lucia Sainz Pelegri",
+            "short_name": "Sainz",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/lucia-sainz-pelegri.webp",
+            "connections": {
+              "pair": "/api/pairs/400-401"
+            }
+          },
+          {
+            "id": 401,
+            "self": "/api/players/401",
+            "name": "Patricia Llaguno Zielinski",
+            "short_name": "Llaguno",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/patricia-llaguno-zielinski.webp",
+            "connections": {
+              "pair": "/api/pairs/400-401"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 434,
+            "self": "/api/players/434",
+            "name": "Delfina Brea Senesi",
+            "short_name": "Brea",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/delfina-brea-senesi.webp",
+            "connections": {
+              "pair": "/api/pairs/434-433"
+            }
+          },
+          {
+            "id": 433,
+            "self": "/api/players/433",
+            "name": "Gemma Triay Pons",
+            "short_name": "Triay",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/gemma-triay-pons.webp",
+            "connections": {
+              "pair": "/api/pairs/434-433"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:24:24+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/3618/headtohead",
+        "stats": "/api/matches/3618/stats",
+        "live": "/api/matches/3618/live",
+        "video": "/api/videos/705"
+      }
+    },
+    {
+      "id": 266,
+      "self": "/api/matches/266",
+      "name": "Coello/Tapia - Alonso/Arroyo",
+      "url": "https://fantasypadeltour.com/match/1583/coello-tapia-arroyo-alonso",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 0,
+      "seeds": {
+        "team_1": "1",
+        "team_2": null
+      },
+      "played_at": "2025-04-24",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 65,
+            "self": "/api/players/65",
+            "name": "Arturo Coello",
+            "short_name": "Coello",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/arturo-coello.webp",
+            "connections": {
+              "pair": "/api/pairs/65-66"
+            }
+          },
+          {
+            "id": 66,
+            "self": "/api/players/66",
+            "name": "Agustin Tapia",
+            "short_name": "Tapia",
+            "nationality": "AR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/agustin-tapia.webp",
+            "connections": {
+              "pair": "/api/pairs/65-66"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 101,
+            "self": "/api/players/101",
+            "name": "Edu Alonso",
+            "short_name": "Alonso",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/edu-alonso.webp",
+            "connections": {
+              "pair": "/api/pairs/101-102"
+            }
+          },
+          {
+            "id": 102,
+            "self": "/api/players/102",
+            "name": "Alejandro Arroyo",
+            "short_name": "Arroyo",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/alejandro-arroyo.webp",
+            "connections": {
+              "pair": "/api/pairs/101-102"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:20:35+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/266/headtohead",
+        "stats": "/api/matches/266/stats",
+        "live": "/api/matches/266/live",
+        "video": "/api/videos/719"
+      }
+    },
+    {
+      "id": 267,
+      "self": "/api/matches/267",
+      "name": "Cardona/Augsburger - Torre/Cepero",
+      "url": "https://fantasypadeltour.com/match/1584/cardona-augsburger-torre-cepero",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 1,
+      "seeds": {
+        "team_1": null,
+        "team_2": null
+      },
+      "played_at": "2025-04-24",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 83,
+            "self": "/api/players/83",
+            "name": "Pablo Cardona",
+            "short_name": "Cardona",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/pablo-cardona.webp",
+            "connections": {
+              "pair": "/api/pairs/83-84"
+            }
+          },
+          {
+            "id": 84,
+            "self": "/api/players/84",
+            "name": "Leo Augsburger",
+            "short_name": "Augsburger",
+            "nationality": "AR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/leo-augsburger.webp",
+            "connections": {
+              "pair": "/api/pairs/83-84"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 64,
+            "self": "/api/players/64",
+            "name": "Agustin Torre",
+            "short_name": "Torre",
+            "nationality": "AR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/eduardo-agustin-torre.webp",
+            "connections": {
+              "pair": "/api/pairs/64-113"
+            }
+          },
+          {
+            "id": 113,
+            "self": "/api/players/113",
+            "name": "Alvaro Cepero",
+            "short_name": "Cepero",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/alvaro-cepero.webp",
+            "connections": {
+              "pair": "/api/pairs/64-113"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:20:36+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/267/headtohead",
+        "stats": "/api/matches/267/stats",
+        "live": "/api/matches/267/live",
+        "video": "/api/videos/719"
+      }
+    },
+    {
+      "id": 268,
+      "self": "/api/matches/268",
+      "name": "Bergamini/Navarro - Aguirre/Alfonso",
+      "url": "https://fantasypadeltour.com/match/1585/bergamini-navarro-alfonso-aguirre",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 2,
+      "seeds": {
+        "team_1": "7",
+        "team_2": null
+      },
+      "played_at": "2025-04-24",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 76,
+            "self": "/api/players/76",
+            "name": "Lucas Bergamini",
+            "short_name": "Bergamini",
+            "nationality": "BR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/lucas-bergamini.webp",
+            "connections": {
+              "pair": "/api/pairs/76-77"
+            }
+          },
+          {
+            "id": 77,
+            "self": "/api/players/77",
+            "name": "Francisco Navarro",
+            "short_name": "Navarro",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/francisco-navarro.webp",
+            "connections": {
+              "pair": "/api/pairs/76-77"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 17,
+            "self": "/api/players/17",
+            "name": "Tolito Aguirre",
+            "short_name": "Aguirre",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/tolito-aguirre.webp",
+            "connections": {
+              "pair": "/api/pairs/17-18"
+            }
+          },
+          {
+            "id": 18,
+            "self": "/api/players/18",
+            "name": "Gonzalo Alfonso",
+            "short_name": "Alfonso",
+            "nationality": "AR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/gonzalo-alfonso.webp",
+            "connections": {
+              "pair": "/api/pairs/17-18"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:20:36+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/268/headtohead",
+        "stats": "/api/matches/268/stats",
+        "live": "/api/matches/268/live",
+        "video": "/api/videos/719"
+      }
+    },
+    {
+      "id": 269,
+      "self": "/api/matches/269",
+      "name": "Gala/Patiniotis - Yanguas/Nieto",
+      "url": "https://fantasypadeltour.com/match/1586/patiniotis-gala-nieto-yanguas",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 3,
+      "seeds": {
+        "team_1": "Q",
+        "team_2": "3"
+      },
+      "played_at": "2025-04-24",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 151,
+            "self": "/api/players/151",
+            "name": "David Gala",
+            "short_name": "Gala",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/david-gala.webp",
+            "connections": {
+              "pair": "/api/pairs/151-150"
+            }
+          },
+          {
+            "id": 150,
+            "self": "/api/players/150",
+            "name": "Aris Patiniotis",
+            "short_name": "Patiniotis",
+            "nationality": "IT",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/aris-patiniotis.webp",
+            "connections": {
+              "pair": "/api/pairs/151-150"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 89,
+            "self": "/api/players/89",
+            "name": "Miguel Yanguas",
+            "short_name": "Yanguas",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/miguel-yanguas.webp",
+            "connections": {
+              "pair": "/api/pairs/89-90"
+            }
+          },
+          {
+            "id": 90,
+            "self": "/api/players/90",
+            "name": "Jorge Nieto",
+            "short_name": "Nieto",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/jorge-nieto.webp",
+            "connections": {
+              "pair": "/api/pairs/89-90"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:20:36+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/269/headtohead",
+        "stats": "/api/matches/269/stats",
+        "live": "/api/matches/269/live",
+        "video": "/api/videos/719"
+      }
+    },
+    {
+      "id": 270,
+      "self": "/api/matches/270",
+      "name": "Ruiz/Lebron - Diestro/Collado",
+      "url": "https://fantasypadeltour.com/match/1587/lebron-ruiz-collado-diestro",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 4,
+      "seeds": {
+        "team_1": "4",
+        "team_2": null
+      },
+      "played_at": "2025-04-24",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 111,
+            "self": "/api/players/111",
+            "name": "Alex Ruiz",
+            "short_name": "Ruiz",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/alex-ruiz.webp",
+            "connections": {
+              "pair": "/api/pairs/111-88"
+            }
+          },
+          {
+            "id": 88,
+            "self": "/api/players/88",
+            "name": "Juan Lebron",
+            "short_name": "Lebron",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/juan-lebron.webp",
+            "connections": {
+              "pair": "/api/pairs/111-88"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 110,
+            "self": "/api/players/110",
+            "name": "Jose Antonio Diestro",
+            "short_name": "Diestro",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/jose-antonio-diestro.webp",
+            "connections": {
+              "pair": "/api/pairs/110-210"
+            }
+          },
+          {
+            "id": 210,
+            "self": "/api/players/210",
+            "name": "Guillermo Collado",
+            "short_name": "Collado",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/guillermo-collado.webp",
+            "connections": {
+              "pair": "/api/pairs/110-210"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:20:37+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/270/headtohead",
+        "stats": "/api/matches/270/stats",
+        "live": "/api/matches/270/live",
+        "video": "/api/videos/719"
+      }
+    },
+    {
+      "id": 271,
+      "self": "/api/matches/271",
+      "name": "Barahona/Garcia - Di Nenno/Tello",
+      "url": "https://fantasypadeltour.com/match/1588/barahona-garcia-tello-di-nenno",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 5,
+      "seeds": {
+        "team_1": null,
+        "team_2": "6"
+      },
+      "played_at": "2025-04-24",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 70,
+            "self": "/api/players/70",
+            "name": "Javier Barahona",
+            "short_name": "Barahona",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/javier-barahona.webp",
+            "connections": {
+              "pair": "/api/pairs/70-71"
+            }
+          },
+          {
+            "id": 71,
+            "self": "/api/players/71",
+            "name": "Javier Garcia",
+            "short_name": "Garcia",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/javier-garcia.webp",
+            "connections": {
+              "pair": "/api/pairs/70-71"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 103,
+            "self": "/api/players/103",
+            "name": "Martin Di Nenno",
+            "short_name": "Di Nenno",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/martin-di-nenno.webp",
+            "connections": {
+              "pair": "/api/pairs/103-94"
+            }
+          },
+          {
+            "id": 94,
+            "self": "/api/players/94",
+            "name": "Juan Tello",
+            "short_name": "Tello",
+            "nationality": "AR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/juan-tello.webp",
+            "connections": {
+              "pair": "/api/pairs/103-94"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:20:37+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/271/headtohead",
+        "stats": "/api/matches/271/stats",
+        "live": "/api/matches/271/live",
+        "video": "/api/videos/719"
+      }
+    },
+    {
+      "id": 272,
+      "self": "/api/matches/272",
+      "name": "Gonzalez/Sanz - Mouriño/Fernandez",
+      "url": "https://fantasypadeltour.com/match/1589/sanz-gonzalez-fernandez-mourino",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 6,
+      "seeds": {
+        "team_1": "5",
+        "team_2": null
+      },
+      "played_at": "2025-04-24",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 78,
+            "self": "/api/players/78",
+            "name": "Momo Gonzalez",
+            "short_name": "Gonzalez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/momo-gonzalez.webp",
+            "connections": {
+              "pair": "/api/pairs/78-79"
+            }
+          },
+          {
+            "id": 79,
+            "self": "/api/players/79",
+            "name": "Jon Sanz",
+            "short_name": "Sanz",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/jon-sanz.webp",
+            "connections": {
+              "pair": "/api/pairs/78-79"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 107,
+            "self": "/api/players/107",
+            "name": "Federico Mouriño",
+            "short_name": "Mouriño",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/federico-mourino.webp",
+            "connections": {
+              "pair": "/api/pairs/107-108"
+            }
+          },
+          {
+            "id": 108,
+            "self": "/api/players/108",
+            "name": "Antonio Fernandez",
+            "short_name": "Fernandez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/antonio-fernandez.webp",
+            "connections": {
+              "pair": "/api/pairs/107-108"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:20:38+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/272/headtohead",
+        "stats": "/api/matches/272/stats",
+        "live": "/api/matches/272/live",
+        "video": "/api/videos/719"
+      }
+    },
+    {
+      "id": 273,
+      "self": "/api/matches/273",
+      "name": "Guerrero/Bautista - Chingotto/Galan",
+      "url": "https://fantasypadeltour.com/match/1590/guerrero-bautista-galan-chingotto",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 7,
+      "seeds": {
+        "team_1": null,
+        "team_2": "2"
+      },
+      "played_at": "2025-04-24",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 82,
+            "self": "/api/players/82",
+            "name": "Francisco Guerrero",
+            "short_name": "Guerrero",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/francisco-guerrero.webp",
+            "connections": {
+              "pair": "/api/pairs/82-81"
+            }
+          },
+          {
+            "id": 81,
+            "self": "/api/players/81",
+            "name": "Jairo Bautista",
+            "short_name": "Bautista",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/jairo-bautista.webp",
+            "connections": {
+              "pair": "/api/pairs/82-81"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 114,
+            "self": "/api/players/114",
+            "name": "Federico Chingotto",
+            "short_name": "Chingotto",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/federico-chingotto.webp",
+            "connections": {
+              "pair": "/api/pairs/114-115"
+            }
+          },
+          {
+            "id": 115,
+            "self": "/api/players/115",
+            "name": "Alejandro Galan",
+            "short_name": "Galan",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/alejandro-galan.webp",
+            "connections": {
+              "pair": "/api/pairs/114-115"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:20:38+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/273/headtohead",
+        "stats": "/api/matches/273/stats",
+        "live": "/api/matches/273/live",
+        "video": "/api/videos/719"
+      }
+    },
+    {
+      "id": 3607,
+      "self": "/api/matches/3607",
+      "name": "Josemaria/Sanchez - Orsi/Rodriguez",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 0,
+      "seeds": {
+        "team_1": "1",
+        "team_2": null
+      },
+      "played_at": "2025-04-24",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 389,
+            "self": "/api/players/389",
+            "name": "Paula Josemaria Martin",
+            "short_name": "Josemaria",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/paula-josemaria-martin.webp",
+            "connections": {
+              "pair": "/api/pairs/389-388"
+            }
+          },
+          {
+            "id": 388,
+            "self": "/api/players/388",
+            "name": "Ariana Sanchez Fallada",
+            "short_name": "Sanchez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/ariana-sanchez-fallada.webp",
+            "connections": {
+              "pair": "/api/pairs/389-388"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 404,
+            "self": "/api/players/404",
+            "name": "Carolina Orsi",
+            "short_name": "Orsi",
+            "nationality": "IT",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/carolina-orsi.webp",
+            "connections": {
+              "pair": "/api/pairs/404-457"
+            }
+          },
+          {
+            "id": 457,
+            "self": "/api/players/457",
+            "name": "Nuria Rodriguez",
+            "short_name": "Rodriguez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/nuria-rodriguez.webp",
+            "connections": {
+              "pair": "/api/pairs/404-457"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:24:20+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/3607/headtohead",
+        "stats": "/api/matches/3607/stats",
+        "live": "/api/matches/3607/live",
+        "video": "/api/videos/719"
+      }
+    },
+    {
+      "id": 3608,
+      "self": "/api/matches/3608",
+      "name": "Icardo/Jensen - Alonso/Ustero",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 1,
+      "seeds": {
+        "team_1": null,
+        "team_2": "6"
+      },
+      "played_at": "2025-04-24",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 423,
+            "self": "/api/players/423",
+            "name": "Tamara Icardo Alcorisa",
+            "short_name": "Icardo",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/tamara-icardo-alcorisa.webp",
+            "connections": {
+              "pair": "/api/pairs/423-399"
+            }
+          },
+          {
+            "id": 399,
+            "self": "/api/players/399",
+            "name": "Claudia Jensen",
+            "short_name": "Jensen",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/claudia-jensen.webp",
+            "connections": {
+              "pair": "/api/pairs/423-399"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 398,
+            "self": "/api/players/398",
+            "name": "Alejandra Alonso De Villa",
+            "short_name": "Alonso",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/alejandra-alonso-de-villa.webp",
+            "connections": {
+              "pair": "/api/pairs/398-410"
+            }
+          },
+          {
+            "id": 410,
+            "self": "/api/players/410",
+            "name": "Andrea Ustero Prieto",
+            "short_name": "Ustero",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/andrea-ustero-prieto.webp",
+            "connections": {
+              "pair": "/api/pairs/398-410"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:24:21+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/3608/headtohead",
+        "stats": "/api/matches/3608/stats",
+        "live": "/api/matches/3608/live",
+        "video": "/api/videos/719"
+      }
+    },
+    {
+      "id": 3609,
+      "self": "/api/matches/3609",
+      "name": "Salazar/Virseda - Lobo/Saiz",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 2,
+      "seeds": {
+        "team_1": "7",
+        "team_2": "Q"
+      },
+      "played_at": "2025-04-24",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 424,
+            "self": "/api/players/424",
+            "name": "Alejandra Salazar Bengoechea",
+            "short_name": "Salazar",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/alejandra-salazar-bengoechea.webp",
+            "connections": {
+              "pair": "/api/pairs/424-497"
+            }
+          },
+          {
+            "id": 497,
+            "self": "/api/players/497",
+            "name": "Veronica Virseda",
+            "short_name": "Virseda",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/veronica-virseda.webp",
+            "connections": {
+              "pair": "/api/pairs/424-497"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 456,
+            "self": "/api/players/456",
+            "name": "Marina Lobo",
+            "short_name": "Lobo",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/marina-lobo.webp",
+            "connections": {
+              "pair": "/api/pairs/456-455"
+            }
+          },
+          {
+            "id": 455,
+            "self": "/api/players/455",
+            "name": "Sofia Saiz Vallejo",
+            "short_name": "Saiz",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/sofia-saiz-vallejo.webp",
+            "connections": {
+              "pair": "/api/pairs/456-455"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:24:21+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/3609/headtohead",
+        "stats": "/api/matches/3609/stats",
+        "live": "/api/matches/3609/live",
+        "video": "/api/videos/719"
+      }
+    },
+    {
+      "id": 3610,
+      "self": "/api/matches/3610",
+      "name": "Borrero/Calvo - Ortega/Araujo",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 3,
+      "seeds": {
+        "team_1": "Q",
+        "team_2": "4"
+      },
+      "played_at": "2025-04-24",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 454,
+            "self": "/api/players/454",
+            "name": "Marta Borrero",
+            "short_name": "Borrero",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/marta-borrero.webp",
+            "connections": {
+              "pair": "/api/pairs/454-469"
+            }
+          },
+          {
+            "id": 469,
+            "self": "/api/players/469",
+            "name": "Martina Calvo Santamaria",
+            "short_name": "Calvo",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/martina-calvo-santamaria.webp",
+            "connections": {
+              "pair": "/api/pairs/454-469"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 422,
+            "self": "/api/players/422",
+            "name": "Marta Ortega Gallego",
+            "short_name": "Ortega",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/marta-ortega-gallego.webp",
+            "connections": {
+              "pair": "/api/pairs/422-411"
+            }
+          },
+          {
+            "id": 411,
+            "self": "/api/players/411",
+            "name": "Sofia Araujo",
+            "short_name": "Araujo",
+            "nationality": "PT",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/sofia-araujo.webp",
+            "connections": {
+              "pair": "/api/pairs/422-411"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:24:21+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/3610/headtohead",
+        "stats": "/api/matches/3610/stats",
+        "live": "/api/matches/3610/live",
+        "video": "/api/videos/719"
+      }
+    },
+    {
+      "id": 3611,
+      "self": "/api/matches/3611",
+      "name": "Fernandez/Gonzalez - Aguilar/Polo",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 4,
+      "seeds": {
+        "team_1": "3",
+        "team_2": "Q"
+      },
+      "played_at": "2025-04-24",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 412,
+            "self": "/api/players/412",
+            "name": "Claudia Fernandez Sanchez",
+            "short_name": "Fernandez",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/claudia-fernandez-sanchez.webp",
+            "connections": {
+              "pair": "/api/pairs/412-413"
+            }
+          },
+          {
+            "id": 413,
+            "self": "/api/players/413",
+            "name": "Beatriz Gonzalez Fernandez",
+            "short_name": "Gonzalez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/beatriz-gonzalez-fernandez.webp",
+            "connections": {
+              "pair": "/api/pairs/412-413"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 462,
+            "self": "/api/players/462",
+            "name": "Noemi Aguilar Carrillo",
+            "short_name": "Aguilar",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/noemi-aguilar-carrillo.webp",
+            "connections": {
+              "pair": "/api/pairs/462-463"
+            }
+          },
+          {
+            "id": 463,
+            "self": "/api/players/463",
+            "name": "Julia Polo Bautista",
+            "short_name": "Polo",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/julia-polo-bautista.webp",
+            "connections": {
+              "pair": "/api/pairs/462-463"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:24:22+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/3611/headtohead",
+        "stats": "/api/matches/3611/stats",
+        "live": "/api/matches/3611/live",
+        "video": "/api/videos/719"
+      }
+    },
+    {
+      "id": 3612,
+      "self": "/api/matches/3612",
+      "name": "Eugenio/Rodriguez - Osoro/Castello",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 5,
+      "seeds": {
+        "team_1": "Q",
+        "team_2": "8"
+      },
+      "played_at": "2025-04-24",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 409,
+            "self": "/api/players/409",
+            "name": "Raquel Eugenio Barrera",
+            "short_name": "Eugenio",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/raquel-eugenio-barrera.webp",
+            "connections": {
+              "pair": "/api/pairs/409-426"
+            }
+          },
+          {
+            "id": 426,
+            "self": "/api/players/426",
+            "name": "Maria Eulalia Rodriguez Abajo",
+            "short_name": "Rodriguez",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/maria-eulalia-rodriguez-abajo.webp",
+            "connections": {
+              "pair": "/api/pairs/409-426"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 406,
+            "self": "/api/players/406",
+            "name": "Aranzazu Osoro Ulrich",
+            "short_name": "Osoro",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/aranzazu-osoro-ulrich.webp",
+            "connections": {
+              "pair": "/api/pairs/406-416"
+            }
+          },
+          {
+            "id": 416,
+            "self": "/api/players/416",
+            "name": "Jessica Castello Lopez",
+            "short_name": "Castello",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/jessica-castello-lopez.webp",
+            "connections": {
+              "pair": "/api/pairs/406-416"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:24:22+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/3612/headtohead",
+        "stats": "/api/matches/3612/stats",
+        "live": "/api/matches/3612/live",
+        "video": "/api/videos/719"
+      }
+    },
+    {
+      "id": 3613,
+      "self": "/api/matches/3613",
+      "name": "Sainz/Llaguno - Velasco/Canovas",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 6,
+      "seeds": {
+        "team_1": "5",
+        "team_2": null
+      },
+      "played_at": "2025-04-24",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 400,
+            "self": "/api/players/400",
+            "name": "Lucia Sainz Pelegri",
+            "short_name": "Sainz",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/lucia-sainz-pelegri.webp",
+            "connections": {
+              "pair": "/api/pairs/400-401"
+            }
+          },
+          {
+            "id": 401,
+            "self": "/api/players/401",
+            "name": "Patricia Llaguno Zielinski",
+            "short_name": "Llaguno",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/patricia-llaguno-zielinski.webp",
+            "connections": {
+              "pair": "/api/pairs/400-401"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 415,
+            "self": "/api/players/415",
+            "name": "Jimena Velasco Postiguillo",
+            "short_name": "Velasco",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/jimena-velasco-postiguillo.webp",
+            "connections": {
+              "pair": "/api/pairs/415-414"
+            }
+          },
+          {
+            "id": 414,
+            "self": "/api/players/414",
+            "name": "Noa Canovas Paredes",
+            "short_name": "Canovas",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/noa-canovas-paredes.webp",
+            "connections": {
+              "pair": "/api/pairs/415-414"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:24:22+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/3613/headtohead",
+        "stats": "/api/matches/3613/stats",
+        "live": "/api/matches/3613/live",
+        "video": "/api/videos/719"
+      }
+    },
+    {
+      "id": 3614,
+      "self": "/api/matches/3614",
+      "name": "Martinez/Rufo - Brea/Triay",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 8,
+      "round_name": "Round of 16",
+      "index": 7,
+      "seeds": {
+        "team_1": null,
+        "team_2": "2"
+      },
+      "played_at": "2025-04-24",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 418,
+            "self": "/api/players/418",
+            "name": "Lucia Martinez Gomez",
+            "short_name": "Martinez",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/lucia-martinez-gomez.webp",
+            "connections": {
+              "pair": "/api/pairs/418-417"
+            }
+          },
+          {
+            "id": 417,
+            "self": "/api/players/417",
+            "name": "Lorena Rufo Ortiz",
+            "short_name": "Rufo",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/lorena-rufo-ortiz.webp",
+            "connections": {
+              "pair": "/api/pairs/418-417"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 434,
+            "self": "/api/players/434",
+            "name": "Delfina Brea Senesi",
+            "short_name": "Brea",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/delfina-brea-senesi.webp",
+            "connections": {
+              "pair": "/api/pairs/434-433"
+            }
+          },
+          {
+            "id": 433,
+            "self": "/api/players/433",
+            "name": "Gemma Triay Pons",
+            "short_name": "Triay",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/gemma-triay-pons.webp",
+            "connections": {
+              "pair": "/api/pairs/434-433"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:24:23+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/3614/headtohead",
+        "stats": "/api/matches/3614/stats",
+        "live": "/api/matches/3614/live",
+        "video": "/api/videos/719"
+      }
+    },
+    {
+      "id": 250,
+      "self": "/api/matches/250",
+      "name": "Coello/Tapia - Deloyer/Huysveld",
+      "url": "https://fantasypadeltour.com/match/1567/coello-tapia-deloyer-huysveld",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 0,
+      "seeds": {
+        "team_1": "1",
+        "team_2": "WC"
+      },
+      "played_at": "2025-04-23",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 65,
+            "self": "/api/players/65",
+            "name": "Arturo Coello",
+            "short_name": "Coello",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/arturo-coello.webp",
+            "connections": {
+              "pair": "/api/pairs/65-66"
+            }
+          },
+          {
+            "id": 66,
+            "self": "/api/players/66",
+            "name": "Agustin Tapia",
+            "short_name": "Tapia",
+            "nationality": "AR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/agustin-tapia.webp",
+            "connections": {
+              "pair": "/api/pairs/65-66"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 208,
+            "self": "/api/players/208",
+            "name": "Maxime Deloyer",
+            "short_name": "Deloyer",
+            "nationality": "BE",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/208-209"
+            }
+          },
+          {
+            "id": 209,
+            "self": "/api/players/209",
+            "name": "Isaac Huysveld",
+            "short_name": "Huysveld",
+            "nationality": "BE",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/208-209"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:20:33+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/250/headtohead",
+        "stats": "/api/matches/250/stats",
+        "live": "/api/matches/250/live",
+        "video": "/api/videos/713"
+      }
+    },
+    {
+      "id": 251,
+      "self": "/api/matches/251",
+      "name": "Chozas/Dominguez - Alonso/Arroyo",
+      "url": "https://fantasypadeltour.com/match/1568/dominguez-chozas-arroyo-alonso",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 1,
+      "seeds": {
+        "team_1": null,
+        "team_2": null
+      },
+      "played_at": "2025-04-23",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 112,
+            "self": "/api/players/112",
+            "name": "Alex Chozas",
+            "short_name": "Chozas",
+            "nationality": "AR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/alex-chozas.webp",
+            "connections": {
+              "pair": "/api/pairs/112-1"
+            }
+          },
+          {
+            "id": 1,
+            "self": "/api/players/1",
+            "name": "Facundo Dominguez",
+            "short_name": "Dominguez",
+            "nationality": "IT",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/facundo-dominguez.webp",
+            "connections": {
+              "pair": "/api/pairs/112-1"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 101,
+            "self": "/api/players/101",
+            "name": "Edu Alonso",
+            "short_name": "Alonso",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/edu-alonso.webp",
+            "connections": {
+              "pair": "/api/pairs/101-102"
+            }
+          },
+          {
+            "id": 102,
+            "self": "/api/players/102",
+            "name": "Alejandro Arroyo",
+            "short_name": "Arroyo",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/alejandro-arroyo.webp",
+            "connections": {
+              "pair": "/api/pairs/101-102"
+            }
+          }
+        ]
+      },
+      "updated_at": "2025-10-16T17:03:12+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/251/headtohead",
+        "stats": "/api/matches/251/stats",
+        "live": "/api/matches/251/live",
+        "video": "/api/videos/713"
+      }
+    },
+    {
+      "id": 252,
+      "self": "/api/matches/252",
+      "name": "Cardona/Augsburger - Sans/Quilez",
+      "url": "https://fantasypadeltour.com/match/1569/cardona-augsburger-quilez-sans",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 2,
+      "seeds": {
+        "team_1": null,
+        "team_2": "Q"
+      },
+      "played_at": "2025-04-23",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 83,
+            "self": "/api/players/83",
+            "name": "Pablo Cardona",
+            "short_name": "Cardona",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/pablo-cardona.webp",
+            "connections": {
+              "pair": "/api/pairs/83-84"
+            }
+          },
+          {
+            "id": 84,
+            "self": "/api/players/84",
+            "name": "Leo Augsburger",
+            "short_name": "Augsburger",
+            "nationality": "AR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/leo-augsburger.webp",
+            "connections": {
+              "pair": "/api/pairs/83-84"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 158,
+            "self": "/api/players/158",
+            "name": "Anton Sans",
+            "short_name": "Sans",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/anton-sans.webp",
+            "connections": {
+              "pair": "/api/pairs/158-159"
+            }
+          },
+          {
+            "id": 159,
+            "self": "/api/players/159",
+            "name": "Marc Quilez",
+            "short_name": "Quilez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/marc-quilez.webp",
+            "connections": {
+              "pair": "/api/pairs/158-159"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:20:33+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/252/headtohead",
+        "stats": "/api/matches/252/stats",
+        "live": "/api/matches/252/live",
+        "video": "/api/videos/713"
+      }
+    },
+    {
+      "id": 253,
+      "self": "/api/matches/253",
+      "name": "Torre/Cepero - Libaak/Garrido",
+      "url": "https://fantasypadeltour.com/match/1570/cepero-torre-garrido-libaak",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 3,
+      "seeds": {
+        "team_1": null,
+        "team_2": "8"
+      },
+      "played_at": "2025-04-23",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 64,
+            "self": "/api/players/64",
+            "name": "Agustin Torre",
+            "short_name": "Torre",
+            "nationality": "AR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/eduardo-agustin-torre.webp",
+            "connections": {
+              "pair": "/api/pairs/64-113"
+            }
+          },
+          {
+            "id": 113,
+            "self": "/api/players/113",
+            "name": "Alvaro Cepero",
+            "short_name": "Cepero",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/alvaro-cepero.webp",
+            "connections": {
+              "pair": "/api/pairs/64-113"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 93,
+            "self": "/api/players/93",
+            "name": "Tino Libaak",
+            "short_name": "Libaak",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/tino-libaak.webp",
+            "connections": {
+              "pair": "/api/pairs/93-104"
+            }
+          },
+          {
+            "id": 104,
+            "self": "/api/players/104",
+            "name": "Javier Garrido",
+            "short_name": "Garrido",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/javier-garrido.webp",
+            "connections": {
+              "pair": "/api/pairs/93-104"
+            }
+          }
+        ]
+      },
+      "updated_at": "2025-10-16T17:03:13+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/253/headtohead",
+        "stats": "/api/matches/253/stats",
+        "live": "/api/matches/253/live",
+        "video": "/api/videos/713"
+      }
+    },
+    {
+      "id": 254,
+      "self": "/api/matches/254",
+      "name": "Bergamini/Navarro - Belluati/Sager",
+      "url": "https://fantasypadeltour.com/match/1571/bergamini-navarro-sager-belluati",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 4,
+      "seeds": {
+        "team_1": "7",
+        "team_2": null
+      },
+      "played_at": "2025-04-23",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 76,
+            "self": "/api/players/76",
+            "name": "Lucas Bergamini",
+            "short_name": "Bergamini",
+            "nationality": "BR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/lucas-bergamini.webp",
+            "connections": {
+              "pair": "/api/pairs/76-77"
+            }
+          },
+          {
+            "id": 77,
+            "self": "/api/players/77",
+            "name": "Francisco Navarro",
+            "short_name": "Navarro",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/francisco-navarro.webp",
+            "connections": {
+              "pair": "/api/pairs/76-77"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 161,
+            "self": "/api/players/161",
+            "name": "Juan Cruz Belluati",
+            "short_name": "Belluati",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/juan-cruz-belluati.webp",
+            "connections": {
+              "pair": "/api/pairs/161-160"
+            }
+          },
+          {
+            "id": 160,
+            "self": "/api/players/160",
+            "name": "Ignacio Sager",
+            "short_name": "Sager",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/ignacio-sager.webp",
+            "connections": {
+              "pair": "/api/pairs/161-160"
+            }
+          }
+        ]
+      },
+      "updated_at": "2025-10-16T17:03:13+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/254/headtohead",
+        "stats": "/api/matches/254/stats",
+        "live": "/api/matches/254/live",
+        "video": "/api/videos/713"
+      }
+    },
+    {
+      "id": 255,
+      "self": "/api/matches/255",
+      "name": "Aguirre/Alfonso - Geens/Leygue",
+      "url": "https://fantasypadeltour.com/match/1572/aguirre-alfonso-geens-leygue",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 5,
+      "seeds": {
+        "team_1": null,
+        "team_2": "WC"
+      },
+      "played_at": "2025-04-23",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 17,
+            "self": "/api/players/17",
+            "name": "Tolito Aguirre",
+            "short_name": "Aguirre",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/tolito-aguirre.webp",
+            "connections": {
+              "pair": "/api/pairs/17-18"
+            }
+          },
+          {
+            "id": 18,
+            "self": "/api/players/18",
+            "name": "Gonzalo Alfonso",
+            "short_name": "Alfonso",
+            "nationality": "AR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/gonzalo-alfonso.webp",
+            "connections": {
+              "pair": "/api/pairs/17-18"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 122,
+            "self": "/api/players/122",
+            "name": "Clement Geens",
+            "short_name": "Geens",
+            "nationality": "BE",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/clement-geens.webp",
+            "connections": {
+              "pair": "/api/pairs/122-207"
+            }
+          },
+          {
+            "id": 207,
+            "self": "/api/players/207",
+            "name": "Thomas Leygue",
+            "short_name": "Leygue",
+            "nationality": "FR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/thomas-leygue.webp",
+            "connections": {
+              "pair": "/api/pairs/122-207"
+            }
+          }
+        ]
+      },
+      "updated_at": "2025-10-16T17:03:13+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/255/headtohead",
+        "stats": "/api/matches/255/stats",
+        "live": "/api/matches/255/live",
+        "video": "/api/videos/713"
+      }
+    },
+    {
+      "id": 256,
+      "self": "/api/matches/256",
+      "name": "Lijo/Rubio - Gala/Patiniotis",
+      "url": "https://fantasypadeltour.com/match/1573/rubio-lijo-gala-patiniotis",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 6,
+      "seeds": {
+        "team_1": null,
+        "team_2": "Q"
+      },
+      "played_at": "2025-04-23",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 98,
+            "self": "/api/players/98",
+            "name": "Pablo Lijo",
+            "short_name": "Lijo",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/pablo-lijo.webp",
+            "connections": {
+              "pair": "/api/pairs/98-97"
+            }
+          },
+          {
+            "id": 97,
+            "self": "/api/players/97",
+            "name": "Gonzalo Rubio",
+            "short_name": "Rubio",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/gonzalo-rubio.webp",
+            "connections": {
+              "pair": "/api/pairs/98-97"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 151,
+            "self": "/api/players/151",
+            "name": "David Gala",
+            "short_name": "Gala",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/david-gala.webp",
+            "connections": {
+              "pair": "/api/pairs/151-150"
+            }
+          },
+          {
+            "id": 150,
+            "self": "/api/players/150",
+            "name": "Aris Patiniotis",
+            "short_name": "Patiniotis",
+            "nationality": "IT",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/aris-patiniotis.webp",
+            "connections": {
+              "pair": "/api/pairs/151-150"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:20:33+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/256/headtohead",
+        "stats": "/api/matches/256/stats",
+        "live": "/api/matches/256/live",
+        "video": "/api/videos/713"
+      }
+    },
+    {
+      "id": 257,
+      "self": "/api/matches/257",
+      "name": "Sanchez/Campagnolo - Yanguas/Nieto",
+      "url": "https://fantasypadeltour.com/match/1574/campagnolo-sanchez-nieto-yanguas",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 7,
+      "seeds": {
+        "team_1": null,
+        "team_2": "3"
+      },
+      "played_at": "2025-04-23",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 73,
+            "self": "/api/players/73",
+            "name": "Maxi Sanchez",
+            "short_name": "Sanchez",
+            "nationality": "AR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/maxi-sanchez.webp",
+            "connections": {
+              "pair": "/api/pairs/73-72"
+            }
+          },
+          {
+            "id": 72,
+            "self": "/api/players/72",
+            "name": "Lucas Campagnolo",
+            "short_name": "Campagnolo",
+            "nationality": "BR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/lucas-campagnolo.webp",
+            "connections": {
+              "pair": "/api/pairs/73-72"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 89,
+            "self": "/api/players/89",
+            "name": "Miguel Yanguas",
+            "short_name": "Yanguas",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/miguel-yanguas.webp",
+            "connections": {
+              "pair": "/api/pairs/89-90"
+            }
+          },
+          {
+            "id": 90,
+            "self": "/api/players/90",
+            "name": "Jorge Nieto",
+            "short_name": "Nieto",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/jorge-nieto.webp",
+            "connections": {
+              "pair": "/api/pairs/89-90"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:20:34+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/257/headtohead",
+        "stats": "/api/matches/257/stats",
+        "live": "/api/matches/257/live",
+        "video": "/api/videos/713"
+      }
+    },
+    {
+      "id": 258,
+      "self": "/api/matches/258",
+      "name": "Ruiz/Lebron - Ayats/Garcia",
+      "url": "https://fantasypadeltour.com/match/1575/lebron-ruiz-ayats-garcia",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 8,
+      "seeds": {
+        "team_1": "4",
+        "team_2": "Q"
+      },
+      "played_at": "2025-04-23",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 111,
+            "self": "/api/players/111",
+            "name": "Alex Ruiz",
+            "short_name": "Ruiz",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/alex-ruiz.webp",
+            "connections": {
+              "pair": "/api/pairs/111-88"
+            }
+          },
+          {
+            "id": 88,
+            "self": "/api/players/88",
+            "name": "Juan Lebron",
+            "short_name": "Lebron",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/juan-lebron.webp",
+            "connections": {
+              "pair": "/api/pairs/111-88"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 200,
+            "self": "/api/players/200",
+            "name": "Arnau Ayats",
+            "short_name": "Ayats",
+            "nationality": "AE",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/arnau-ayats.webp",
+            "connections": {
+              "pair": "/api/pairs/200-199"
+            }
+          },
+          {
+            "id": 199,
+            "self": "/api/players/199",
+            "name": "Pablo Garcia",
+            "short_name": "Garcia",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/pablo-garcia-rodrigo.webp",
+            "connections": {
+              "pair": "/api/pairs/200-199"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:20:34+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/258/headtohead",
+        "stats": "/api/matches/258/stats",
+        "live": "/api/matches/258/live",
+        "video": "/api/videos/713"
+      }
+    },
+    {
+      "id": 259,
+      "self": "/api/matches/259",
+      "name": "Goenaga/Zapata - Diestro/Collado",
+      "url": "https://fantasypadeltour.com/match/1576/goenaga-zapata-collado-diestro",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 9,
+      "seeds": {
+        "team_1": null,
+        "team_2": null
+      },
+      "played_at": "2025-04-23",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 163,
+            "self": "/api/players/163",
+            "name": "Enrique Goenaga",
+            "short_name": "Goenaga",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/enrique-goenaga.webp",
+            "connections": {
+              "pair": "/api/pairs/163-164"
+            }
+          },
+          {
+            "id": 164,
+            "self": "/api/players/164",
+            "name": "Teodoro Zapata",
+            "short_name": "Zapata",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/teodoro-zapata.webp",
+            "connections": {
+              "pair": "/api/pairs/163-164"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 110,
+            "self": "/api/players/110",
+            "name": "Jose Antonio Diestro",
+            "short_name": "Diestro",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/jose-antonio-diestro.webp",
+            "connections": {
+              "pair": "/api/pairs/110-210"
+            }
+          },
+          {
+            "id": 210,
+            "self": "/api/players/210",
+            "name": "Guillermo Collado",
+            "short_name": "Collado",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/guillermo-collado.webp",
+            "connections": {
+              "pair": "/api/pairs/110-210"
+            }
+          }
+        ]
+      },
+      "updated_at": "2025-10-16T17:03:15+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/259/headtohead",
+        "stats": "/api/matches/259/stats",
+        "live": "/api/matches/259/live",
+        "video": "/api/videos/713"
+      }
+    },
+    {
+      "id": 260,
+      "self": "/api/matches/260",
+      "name": "Barahona/Garcia - Valenzuela/Hernandez",
+      "url": "https://fantasypadeltour.com/match/1577/barahona-garcia-valenzuela-hernandez",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 10,
+      "seeds": {
+        "team_1": null,
+        "team_2": "Q"
+      },
+      "played_at": "2025-04-23",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 70,
+            "self": "/api/players/70",
+            "name": "Javier Barahona",
+            "short_name": "Barahona",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/javier-barahona.webp",
+            "connections": {
+              "pair": "/api/pairs/70-71"
+            }
+          },
+          {
+            "id": 71,
+            "self": "/api/players/71",
+            "name": "Javier Garcia",
+            "short_name": "Garcia",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/javier-garcia.webp",
+            "connections": {
+              "pair": "/api/pairs/70-71"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 156,
+            "self": "/api/players/156",
+            "name": "Ramiro Valenzuela",
+            "short_name": "Valenzuela",
+            "nationality": "AR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/ramiro-valenzuela.webp",
+            "connections": {
+              "pair": "/api/pairs/156-157"
+            }
+          },
+          {
+            "id": 157,
+            "self": "/api/players/157",
+            "name": "Pol Hernandez",
+            "short_name": "Hernandez",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/pol-hernandez.webp",
+            "connections": {
+              "pair": "/api/pairs/156-157"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:20:34+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/260/headtohead",
+        "stats": "/api/matches/260/stats",
+        "live": "/api/matches/260/live",
+        "video": "/api/videos/713"
+      }
+    },
+    {
+      "id": 261,
+      "self": "/api/matches/261",
+      "name": "Benitez/Martinez - Di Nenno/Tello",
+      "url": "https://fantasypadeltour.com/match/1578/benitez-martinez-tello-di-nenno",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 11,
+      "seeds": {
+        "team_1": null,
+        "team_2": "6"
+      },
+      "played_at": "2025-04-23",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 99,
+            "self": "/api/players/99",
+            "name": "Miguel Benitez",
+            "short_name": "Benitez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/miguel-benitez.webp",
+            "connections": {
+              "pair": "/api/pairs/99-100"
+            }
+          },
+          {
+            "id": 100,
+            "self": "/api/players/100",
+            "name": "Javier Martinez",
+            "short_name": "Martinez",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/javier-martinez.webp",
+            "connections": {
+              "pair": "/api/pairs/99-100"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 103,
+            "self": "/api/players/103",
+            "name": "Martin Di Nenno",
+            "short_name": "Di Nenno",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/martin-di-nenno.webp",
+            "connections": {
+              "pair": "/api/pairs/103-94"
+            }
+          },
+          {
+            "id": 94,
+            "self": "/api/players/94",
+            "name": "Juan Tello",
+            "short_name": "Tello",
+            "nationality": "AR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/juan-tello.webp",
+            "connections": {
+              "pair": "/api/pairs/103-94"
+            }
+          }
+        ]
+      },
+      "updated_at": "2025-10-16T17:03:15+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/261/headtohead",
+        "stats": "/api/matches/261/stats",
+        "live": "/api/matches/261/live",
+        "video": "/api/videos/713"
+      }
+    },
+    {
+      "id": 262,
+      "self": "/api/matches/262",
+      "name": "Gonzalez/Sanz - Hernandez/Jofre",
+      "url": "https://fantasypadeltour.com/match/1579/sanz-gonzalez-jofre-hernandez",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 12,
+      "seeds": {
+        "team_1": "5",
+        "team_2": null
+      },
+      "played_at": "2025-04-23",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 78,
+            "self": "/api/players/78",
+            "name": "Momo Gonzalez",
+            "short_name": "Gonzalez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/momo-gonzalez.webp",
+            "connections": {
+              "pair": "/api/pairs/78-79"
+            }
+          },
+          {
+            "id": 79,
+            "self": "/api/players/79",
+            "name": "Jon Sanz",
+            "short_name": "Sanz",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/jon-sanz.webp",
+            "connections": {
+              "pair": "/api/pairs/78-79"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 154,
+            "self": "/api/players/154",
+            "name": "Luis Hernandez",
+            "short_name": "Hernandez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/luis-hernandez.webp",
+            "connections": {
+              "pair": "/api/pairs/154-155"
+            }
+          },
+          {
+            "id": 155,
+            "self": "/api/players/155",
+            "name": "Inigo Jofre",
+            "short_name": "Jofre",
+            "nationality": "AE",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/inigo-jofre.webp",
+            "connections": {
+              "pair": "/api/pairs/154-155"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:20:35+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/262/headtohead",
+        "stats": "/api/matches/262/stats",
+        "live": "/api/matches/262/live",
+        "video": "/api/videos/713"
+      }
+    },
+    {
+      "id": 263,
+      "self": "/api/matches/263",
+      "name": "Esbri/Oria - Mouriño/Fernandez",
+      "url": "https://fantasypadeltour.com/match/1580/oria-esbri-fernandez-mourino",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 13,
+      "seeds": {
+        "team_1": null,
+        "team_2": null
+      },
+      "played_at": "2025-04-23",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 153,
+            "self": "/api/players/153",
+            "name": "Juanlu Esbri",
+            "short_name": "Esbri",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/juanlu-esbri.webp",
+            "connections": {
+              "pair": "/api/pairs/153-211"
+            }
+          },
+          {
+            "id": 211,
+            "self": "/api/players/211",
+            "name": "Salvador Oria",
+            "short_name": "Oria",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/salvador-oria.webp",
+            "connections": {
+              "pair": "/api/pairs/153-211"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 107,
+            "self": "/api/players/107",
+            "name": "Federico Mouriño",
+            "short_name": "Mouriño",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/federico-mourino.webp",
+            "connections": {
+              "pair": "/api/pairs/107-108"
+            }
+          },
+          {
+            "id": 108,
+            "self": "/api/players/108",
+            "name": "Antonio Fernandez",
+            "short_name": "Fernandez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/antonio-fernandez.webp",
+            "connections": {
+              "pair": "/api/pairs/107-108"
+            }
+          }
+        ]
+      },
+      "updated_at": "2025-10-16T17:03:16+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/263/headtohead",
+        "stats": "/api/matches/263/stats",
+        "live": "/api/matches/263/live",
+        "video": "/api/videos/713"
+      }
+    },
+    {
+      "id": 264,
+      "self": "/api/matches/264",
+      "name": "Guerrero/Bautista - Ruiz/Santigosa",
+      "url": "https://fantasypadeltour.com/match/1581/guerrero-bautista-ruiz-santigosa",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 14,
+      "seeds": {
+        "team_1": null,
+        "team_2": null
+      },
+      "played_at": "2025-04-23",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 82,
+            "self": "/api/players/82",
+            "name": "Francisco Guerrero",
+            "short_name": "Guerrero",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/francisco-guerrero.webp",
+            "connections": {
+              "pair": "/api/pairs/82-81"
+            }
+          },
+          {
+            "id": 81,
+            "self": "/api/players/81",
+            "name": "Jairo Bautista",
+            "short_name": "Bautista",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/jairo-bautista.webp",
+            "connections": {
+              "pair": "/api/pairs/82-81"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 109,
+            "self": "/api/players/109",
+            "name": "Javier Ruiz",
+            "short_name": "Ruiz",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/javier-ruiz.webp",
+            "connections": {
+              "pair": "/api/pairs/109-198"
+            }
+          },
+          {
+            "id": 198,
+            "self": "/api/players/198",
+            "name": "Daniel Santigosa",
+            "short_name": "Santigosa",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/109-198"
+            }
+          }
+        ]
+      },
+      "updated_at": "2025-10-16T17:03:17+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/264/headtohead",
+        "stats": "/api/matches/264/stats",
+        "live": "/api/matches/264/live",
+        "video": "/api/videos/713"
+      }
+    },
+    {
+      "id": 265,
+      "self": "/api/matches/265",
+      "name": "Ruiz/Gil - Chingotto/Galan",
+      "url": "https://fantasypadeltour.com/match/1582/gil-ruiz-galan-chingotto",
+      "category": "men",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 15,
+      "seeds": {
+        "team_1": null,
+        "team_2": "2"
+      },
+      "played_at": "2025-04-23",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 68,
+            "self": "/api/players/68",
+            "name": "Victor Ruiz",
+            "short_name": "Ruiz",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/victor-ruiz.webp",
+            "connections": {
+              "pair": "/api/pairs/68-69"
+            }
+          },
+          {
+            "id": 69,
+            "self": "/api/players/69",
+            "name": "Francisco Gil",
+            "short_name": "Gil",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/francisco-gil.png",
+            "connections": {
+              "pair": "/api/pairs/68-69"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 114,
+            "self": "/api/players/114",
+            "name": "Federico Chingotto",
+            "short_name": "Chingotto",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/federico-chingotto.webp",
+            "connections": {
+              "pair": "/api/pairs/114-115"
+            }
+          },
+          {
+            "id": 115,
+            "self": "/api/players/115",
+            "name": "Alejandro Galan",
+            "short_name": "Galan",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/alejandro-galan.webp",
+            "connections": {
+              "pair": "/api/pairs/114-115"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:20:35+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/265/headtohead",
+        "stats": "/api/matches/265/stats",
+        "live": "/api/matches/265/live",
+        "video": "/api/videos/713"
+      }
+    },
+    {
+      "id": 3592,
+      "self": "/api/matches/3592",
+      "name": "Collombon/Martinez - Orsi/Rodriguez",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 1,
+      "seeds": {
+        "team_1": null,
+        "team_2": null
+      },
+      "played_at": "2025-04-23",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 392,
+            "self": "/api/players/392",
+            "name": "Alix Collombon",
+            "short_name": "Collombon",
+            "nationality": "FR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/alix-collombon.webp",
+            "connections": {
+              "pair": "/api/pairs/392-393"
+            }
+          },
+          {
+            "id": 393,
+            "self": "/api/players/393",
+            "name": "Araceli Martinez",
+            "short_name": "Martinez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/araceli-martinez.webp",
+            "connections": {
+              "pair": "/api/pairs/392-393"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 404,
+            "self": "/api/players/404",
+            "name": "Carolina Orsi",
+            "short_name": "Orsi",
+            "nationality": "IT",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/carolina-orsi.webp",
+            "connections": {
+              "pair": "/api/pairs/404-457"
+            }
+          },
+          {
+            "id": 457,
+            "self": "/api/players/457",
+            "name": "Nuria Rodriguez",
+            "short_name": "Rodriguez",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/nuria-rodriguez.webp",
+            "connections": {
+              "pair": "/api/pairs/404-457"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:24:17+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/3592/headtohead",
+        "stats": "/api/matches/3592/stats",
+        "live": "/api/matches/3592/live",
+        "video": "/api/videos/713"
+      }
+    },
+    {
+      "id": 3593,
+      "self": "/api/matches/3593",
+      "name": "Caldera/Goenaga - Icardo/Jensen",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 2,
+      "seeds": {
+        "team_1": null,
+        "team_2": null
+      },
+      "played_at": "2025-04-23",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 394,
+            "self": "/api/players/394",
+            "name": "Beatriz Caldera Sanchez",
+            "short_name": "Caldera",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/beatriz-caldera-sanchez.webp",
+            "connections": {
+              "pair": "/api/pairs/394-395"
+            }
+          },
+          {
+            "id": 395,
+            "self": "/api/players/395",
+            "name": "Carmen Goenaga Garcia",
+            "short_name": "Goenaga",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/carmen-goenaga-garcia.webp",
+            "connections": {
+              "pair": "/api/pairs/394-395"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 423,
+            "self": "/api/players/423",
+            "name": "Tamara Icardo Alcorisa",
+            "short_name": "Icardo",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/tamara-icardo-alcorisa.webp",
+            "connections": {
+              "pair": "/api/pairs/423-399"
+            }
+          },
+          {
+            "id": 399,
+            "self": "/api/players/399",
+            "name": "Claudia Jensen",
+            "short_name": "Jensen",
+            "nationality": "AR",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/claudia-jensen.webp",
+            "connections": {
+              "pair": "/api/pairs/423-399"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:24:17+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/3593/headtohead",
+        "stats": "/api/matches/3593/stats",
+        "live": "/api/matches/3593/live",
+        "video": "/api/videos/713"
+      }
+    },
+    {
+      "id": 3596,
+      "self": "/api/matches/3596",
+      "name": "Lobo/Saiz - Riera/Marrero",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 5,
+      "seeds": {
+        "team_1": "Q",
+        "team_2": null
+      },
+      "played_at": "2025-04-23",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "retired",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 456,
+            "self": "/api/players/456",
+            "name": "Marina Lobo",
+            "short_name": "Lobo",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/marina-lobo.webp",
+            "connections": {
+              "pair": "/api/pairs/456-455"
+            }
+          },
+          {
+            "id": 455,
+            "self": "/api/players/455",
+            "name": "Sofia Saiz Vallejo",
+            "short_name": "Saiz",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/sofia-saiz-vallejo.webp",
+            "connections": {
+              "pair": "/api/pairs/456-455"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 496,
+            "self": "/api/players/496",
+            "name": "Virginia Riera",
+            "short_name": "Riera",
+            "nationality": "AR",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/virginia-riera.webp",
+            "connections": {
+              "pair": "/api/pairs/496-419"
+            }
+          },
+          {
+            "id": 419,
+            "self": "/api/players/419",
+            "name": "Marta Marrero",
+            "short_name": "Marrero",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/marta-marrero.webp",
+            "connections": {
+              "pair": "/api/pairs/496-419"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:24:18+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/3596/headtohead",
+        "stats": "/api/matches/3596/stats",
+        "live": "/api/matches/3596/live",
+        "video": "/api/videos/713"
+      }
+    },
+    {
+      "id": 3597,
+      "self": "/api/matches/3597",
+      "name": "Borrero/Calvo",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 6,
+      "seeds": {
+        "team_1": "Q",
+        "team_2": null
+      },
+      "played_at": "2025-04-23",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 454,
+            "self": "/api/players/454",
+            "name": "Marta Borrero",
+            "short_name": "Borrero",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/marta-borrero.webp",
+            "connections": {
+              "pair": "/api/pairs/454-469"
+            }
+          },
+          {
+            "id": 469,
+            "self": "/api/players/469",
+            "name": "Martina Calvo Santamaria",
+            "short_name": "Calvo",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/martina-calvo-santamaria.webp",
+            "connections": {
+              "pair": "/api/pairs/454-469"
+            }
+          }
+        ],
+        "team_2": []
+      },
+      "updated_at": "2026-07-17T09:24:18+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/3597/headtohead",
+        "stats": "/api/matches/3597/stats",
+        "live": "/api/matches/3597/live",
+        "video": "/api/videos/713"
+      }
+    },
+    {
+      "id": 3600,
+      "self": "/api/matches/3600",
+      "name": "Mestach/Wyckaert - Aguilar/Polo",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 9,
+      "seeds": {
+        "team_1": "WC",
+        "team_2": "Q"
+      },
+      "played_at": "2025-04-23",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 517,
+            "self": "/api/players/517",
+            "name": "An-Sophie Mestach",
+            "short_name": "Mestach",
+            "nationality": "BE",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/517-518"
+            }
+          },
+          {
+            "id": 518,
+            "self": "/api/players/518",
+            "name": "Helena Wyckaert",
+            "short_name": "Wyckaert",
+            "nationality": "BE",
+            "side": "backhand",
+            "photo_url": null,
+            "connections": {
+              "pair": "/api/pairs/517-518"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 462,
+            "self": "/api/players/462",
+            "name": "Noemi Aguilar Carrillo",
+            "short_name": "Aguilar",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/noemi-aguilar-carrillo.webp",
+            "connections": {
+              "pair": "/api/pairs/462-463"
+            }
+          },
+          {
+            "id": 463,
+            "self": "/api/players/463",
+            "name": "Julia Polo Bautista",
+            "short_name": "Polo",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/julia-polo-bautista.webp",
+            "connections": {
+              "pair": "/api/pairs/462-463"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:24:19+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/3600/headtohead",
+        "stats": "/api/matches/3600/stats",
+        "live": "/api/matches/3600/live",
+        "video": "/api/videos/713"
+      }
+    },
+    {
+      "id": 3601,
+      "self": "/api/matches/3601",
+      "name": "Carnicero/Las Heras - Eugenio/Rodriguez",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 10,
+      "seeds": {
+        "team_1": null,
+        "team_2": "Q"
+      },
+      "played_at": "2025-04-23",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 470,
+            "self": "/api/players/470",
+            "name": "Esther Carnicero Martin",
+            "short_name": "Carnicero",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/esther-carnicero-martin.webp",
+            "connections": {
+              "pair": "/api/pairs/470-448"
+            }
+          },
+          {
+            "id": 448,
+            "self": "/api/players/448",
+            "name": "Barbara Las Heras",
+            "short_name": "Las Heras",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/barbara-las-heras.webp",
+            "connections": {
+              "pair": "/api/pairs/470-448"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 409,
+            "self": "/api/players/409",
+            "name": "Raquel Eugenio Barrera",
+            "short_name": "Eugenio",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/raquel-eugenio-barrera.webp",
+            "connections": {
+              "pair": "/api/pairs/409-426"
+            }
+          },
+          {
+            "id": 426,
+            "self": "/api/players/426",
+            "name": "Maria Eulalia Rodriguez Abajo",
+            "short_name": "Rodriguez",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/maria-eulalia-rodriguez-abajo.webp",
+            "connections": {
+              "pair": "/api/pairs/409-426"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:24:19+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/3601/headtohead",
+        "stats": "/api/matches/3601/stats",
+        "live": "/api/matches/3601/live",
+        "video": "/api/videos/713"
+      }
+    },
+    {
+      "id": 3604,
+      "self": "/api/matches/3604",
+      "name": "Velasco/Canovas - Marchetti/Ruiz",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 13,
+      "seeds": {
+        "team_1": null,
+        "team_2": null
+      },
+      "played_at": "2025-04-23",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 415,
+            "self": "/api/players/415",
+            "name": "Jimena Velasco Postiguillo",
+            "short_name": "Velasco",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/jimena-velasco-postiguillo.webp",
+            "connections": {
+              "pair": "/api/pairs/415-414"
+            }
+          },
+          {
+            "id": 414,
+            "self": "/api/players/414",
+            "name": "Noa Canovas Paredes",
+            "short_name": "Canovas",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/noa-canovas-paredes.webp",
+            "connections": {
+              "pair": "/api/pairs/415-414"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 449,
+            "self": "/api/players/449",
+            "name": "Giorgia Marchetti",
+            "short_name": "Marchetti",
+            "nationality": "IT",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/giorgia-marchetti.webp",
+            "connections": {
+              "pair": "/api/pairs/449-402"
+            }
+          },
+          {
+            "id": 402,
+            "self": "/api/players/402",
+            "name": "Sara Ruiz Soto",
+            "short_name": "Ruiz",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/sara-ruiz-soto.webp",
+            "connections": {
+              "pair": "/api/pairs/449-402"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:24:19+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/3604/headtohead",
+        "stats": "/api/matches/3604/stats",
+        "live": "/api/matches/3604/live",
+        "video": "/api/videos/713"
+      }
+    },
+    {
+      "id": 3605,
+      "self": "/api/matches/3605",
+      "name": "Martinez/Rufo - Guinart/Iglesias",
+      "url": null,
+      "category": "women",
+      "draw": "main",
+      "watchability": "hidden_free_plan",
+      "round": 16,
+      "round_name": "Round of 32",
+      "index": 14,
+      "seeds": {
+        "team_1": null,
+        "team_2": null
+      },
+      "played_at": "2025-04-23",
+      "schedule_label": null,
+      "scheduled_at": null,
+      "scheduled_at_local": null,
+      "court": null,
+      "court_order": null,
+      "status": "finished",
+      "score": "hidden_free_plan",
+      "winner": "hidden_free_plan",
+      "started_time": "hidden_free_plan",
+      "started_time_local": "hidden_free_plan",
+      "duration": "hidden_free_plan",
+      "players": {
+        "team_1": [
+          {
+            "id": 418,
+            "self": "/api/players/418",
+            "name": "Lucia Martinez Gomez",
+            "short_name": "Martinez",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/lucia-martinez-gomez.webp",
+            "connections": {
+              "pair": "/api/pairs/418-417"
+            }
+          },
+          {
+            "id": 417,
+            "self": "/api/players/417",
+            "name": "Lorena Rufo Ortiz",
+            "short_name": "Rufo",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/lorena-rufo-ortiz.webp",
+            "connections": {
+              "pair": "/api/pairs/418-417"
+            }
+          }
+        ],
+        "team_2": [
+          {
+            "id": 429,
+            "self": "/api/players/429",
+            "name": "Marina Guinart",
+            "short_name": "Guinart",
+            "nationality": "ES",
+            "side": "drive",
+            "photo_url": "https://media.padelapi.org/player-api/marina-guinart-espana.webp",
+            "connections": {
+              "pair": "/api/pairs/429-430"
+            }
+          },
+          {
+            "id": 430,
+            "self": "/api/players/430",
+            "name": "Victoria Iglesias Segador",
+            "short_name": "Iglesias",
+            "nationality": "ES",
+            "side": "backhand",
+            "photo_url": "https://media.padelapi.org/player-api/victoria-iglesias-segador.webp",
+            "connections": {
+              "pair": "/api/pairs/429-430"
+            }
+          }
+        ]
+      },
+      "updated_at": "2026-07-17T09:24:20+02:00",
+      "connections": {
+        "tournament": "/api/tournaments/524",
+        "headtohead": "/api/matches/3605/headtohead",
+        "stats": "/api/matches/3605/stats",
+        "live": "/api/matches/3605/live",
+        "video": "/api/videos/713"
+      }
+    }
+  ]
+}
