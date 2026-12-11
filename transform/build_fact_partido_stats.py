@@ -187,13 +187,18 @@ def filas_de_partido(item: dict[str, Any], slug: str, cruce: CruceJugadores, sin
     return filas
 
 
-def build() -> Path:
+def build(historico: bool = False) -> Path:
+    """`historico=True` (11/12/2026): temporadas pasadas de
+    `bronze/premierpadel/match_stats_historico/anio=*/` a
+    `silver/fact_partido_stats_historico` (solo para el PadelDB Score)."""
     dim_dirs = sorted(p for p in (SILVER_ROOT / "dim_jugador").glob("dt=*") if p.is_dir())
     cruce = CruceJugadores(json.loads((dim_dirs[-1] / "data.json").read_text(encoding="utf-8")))
 
     # Un partido puede aparecer en varios snapshots; manda el más reciente.
     por_partido: dict[str, tuple[str, dict[str, Any]]] = {}
-    for f in sorted(BRONZE_ROOT.glob("tournament=*/dt=*/data.json")):
+    raiz = BRONZE_ROOT.parent / "match_stats_historico" if historico else BRONZE_ROOT
+    patron = "anio=*/tournament=*/dt=*/data.json" if historico else "tournament=*/dt=*/data.json"
+    for f in sorted(raiz.glob(patron)):
         slug = f.parent.parent.name.removeprefix("tournament=")
         for item in json.loads(f.read_text(encoding="utf-8"))["items"]:
             por_partido[str(item["match"]["match_id"])] = (slug, item)
@@ -203,6 +208,13 @@ def build() -> Path:
     for slug, item in por_partido.values():
         filas += filas_de_partido(item, slug, cruce, sin_cruzar)
 
+    if historico:
+        out = SILVER_ROOT / "fact_partido_stats_historico" / "data.json"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(filas, indent=2, ensure_ascii=False), encoding="utf-8")
+        print(f"fact_partido_stats_historico: {len({r['partido_id'] for r in filas})} partidos, "
+              f"{len({(r['player_id_f1v2'], r['nombre']) for r in sin_cruzar})} jugadores sin cruzar -> {out.relative_to(REPO_ROOT)}")
+        return out
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(json.dumps(filas, indent=2, ensure_ascii=False), encoding="utf-8")
     RECONCILIACION.parent.mkdir(parents=True, exist_ok=True)
@@ -217,4 +229,6 @@ def build() -> Path:
 
 
 if __name__ == "__main__":
-    build()
+    import sys
+
+    build(historico="--historico" in sys.argv)

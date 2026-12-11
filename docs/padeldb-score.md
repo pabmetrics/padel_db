@@ -54,8 +54,9 @@ probabilidad final, la del Score solo y el ajuste del F2F.
 - Parejas nuevas (Pablo): en sus 5 primeros partidos juntas rinden 3-4 puntos
   de probabilidad por debajo de lo esperado, y las asentadas algo por encima.
   Pero penalizarlo no mejoró la predicción fuera de muestra, así que de momento
-  solo se marca (`pareja_nueva`, menos de 6 partidos juntos). Revisar con el
-  histórico, que tiene muchas más formaciones de pareja.
+  solo se marca (`pareja_nueva`, menos de 6 partidos juntos). Revisado con el
+  histórico 2025 (11/12/2026): rinden ~1,5 puntos por debajo (dentro del ruido)
+  y la penalización mejora el Brier fuera de muestra en 0,0002. Sigue solo marcado.
 - El Score es individual: la pareja vale la media de sus dos jugadores y una
   pareja nueva arranca con esa media. Dentro de una pareja estable los dos
   suben y bajan lo mismo; las diferencias entre ellos salen de sus otras parejas.
@@ -64,24 +65,35 @@ probabilidad final, la del Score solo y el ajuste del F2F.
 
 Antes de cada partido se predice el ganador con el Score de ese momento (sin
 mirar el futuro) y se compara con la semilla oficial en los mismos partidos.
-Con solo 2026 (11/12/2026):
+Temporada 2026 validada (11/12/2026):
 
-| | Score | Semilla |
-|---|---|---|
-| Toda la temporada, partidos con semilla | 65,1% | 72,8% |
-| Últimas 8 semanas, partidos con semilla | 70,4% | 67,3% |
-| Toda la temporada, todos los partidos | 70,9% | — |
+| | Score solo 2026 (K=48) | Score con 2025 (K=64) | Semilla |
+|---|---|---|---|
+| Toda la temporada, partidos con semilla | 65,1% | 71,0% | 72,7% |
+| Últimas 8 semanas, partidos con semilla | 70,4% | 73,0% | 67,5% |
+| Toda la temporada, todos los partidos | 70,9% | 74,8% | — |
+| Predicción (Score + F2F), todos | 71,6% | 75,3% (Brier 0,169) | — |
 
-El Score arranca de cero en febrero y la semilla recoge 12 meses de ranking:
-pierde al principio y gana cuando ya tiene historia. Por eso el histórico.
+Sin historia el Score arrancaba de cero en febrero. Con 2025 de Premier Padel
+recorta casi toda la distancia: sigue ~2 puntos por debajo de la semilla en la
+temporada (gana en abril y noviembre, pierde por 3-8 de mayo a octubre) y gana
+en las últimas 8 semanas. Con más historia K=64 resultó mejor que 48 (probado
+32-128; por encima de 64 la mejora es ruido).
 
 **Regla editorial:** no se dice que el Score «predice mejor que el ranking»
 salvo que lo diga la validación de esa semana.
 
 ## Histórico
 
-`ingest_padelapi_historico` (workflow manual) baja temporadas pasadas a
-`bronze/padelapi/matches_historico` y construye `silver/fact_partido_historico`.
-Va aparte para no mezclar temporadas en h2h, sorpresas, dim_pareja… El Score
-lo recorre antes de la temporada si existe. Una temporada ≈ 45 min (plan
-gratuito, 10 peticiones/minuto); se puede relanzar sin repetir torneos.
+`ingest_padelapi_historico` (workflow manual, entradas `desde`/`hasta`) baja
+temporadas pasadas. Va aparte para no mezclar temporadas en h2h, sorpresas,
+dim_pareja… El Score lo recorre antes de la temporada.
+
+- **padelapi** → `bronze/padelapi/matches_historico` → `silver/fact_partido_historico`.
+  En el plan gratuito los partidos antiguos llegan con ganador y marcador
+  ocultos (`hidden_free_plan`): no sirven para el Score y se descartan solos.
+- **Premier Padel (API pública)** → `ingest.premierpadel.match_stats --anio N`
+  → `bronze/premierpadel/match_stats_historico/anio=N/` →
+  `build_fact_partido_stats.py --historico` → `silver/fact_partido_stats_historico`.
+  Es lo que da resultado y puntos de temporadas pasadas (2025: 24 torneos,
+  2.221 partidos, ~1 h a 1 petición/s). Solo circuito Premier Padel: sin FIP.

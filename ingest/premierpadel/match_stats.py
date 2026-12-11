@@ -21,6 +21,11 @@ endpoints no documentados de un tercero).
 Uso:
     python -m ingest.premierpadel.match_stats                   # torneos de la temporada ya empezados
     python -m ingest.premierpadel.match_stats --slug paris-major
+    python -m ingest.premierpadel.match_stats --anio 2025          # temporada pasada (histórico)
+
+Histórico (11/12/2026, PadelDB Score): `--anio` baja una temporada ya
+terminada a `bronze/premierpadel/match_stats_historico/anio=<año>/`, aparte
+porque los slugs se repiten cada año (riyadh-season-p1 es de 2025 y de 2026).
 """
 
 from __future__ import annotations
@@ -37,6 +42,7 @@ import httpx
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 BRONZE_ROOT = REPO_ROOT / "bronze" / "premierpadel" / "match_stats"
+BRONZE_HISTORICO = REPO_ROOT / "bronze" / "premierpadel" / "match_stats_historico"
 CALENDARIO_ROOT = REPO_ROOT / "bronze" / "premierpadel" / "tournaments"
 
 BASE_URL = "https://api-prod.premierpadel.com/api/"
@@ -133,26 +139,27 @@ def slugs_del_calendario(hoy: date) -> list[str]:
     return [s for s, _ in sorted(slugs.items(), key=lambda kv: kv[1])]
 
 
-def cerrado_en_bronze(slug: str) -> bool:
+def cerrado_en_bronze(slug: str, raiz: Path | None = None) -> bool:
     """Un snapshot ya se hizo con el torneo terminado: no queda nada por
     bajar (el torneo no cambia una vez cerrado)."""
-    for f in (BRONZE_ROOT / f"tournament={slug}").glob("dt=*/data.json"):
+    for f in ((raiz or BRONZE_ROOT) / f"tournament={slug}").glob("dt=*/data.json"):
         if json.loads(f.read_text(encoding="utf-8")).get("torneo_status") == ESTADO_TERMINADO:
             return True
     return False
 
 
-def ya_guardados(slug: str) -> set[str]:
+def ya_guardados(slug: str, raiz: Path | None = None) -> set[str]:
     ids: set[str] = set()
-    for f in (BRONZE_ROOT / f"tournament={slug}").glob("dt=*/data.json"):
+    for f in ((raiz or BRONZE_ROOT) / f"tournament={slug}").glob("dt=*/data.json"):
         ids |= {str(i["match"]["match_id"]) for i in json.loads(f.read_text(encoding="utf-8"))["items"]}
     return ids
 
 
-def ingerir_torneo(api: PremierPadelApi, slug: str, hoy: date, status: str | None = None) -> Path | None:
-    if status == ESTADO_TERMINADO and cerrado_en_bronze(slug):
+def ingerir_torneo(api: PremierPadelApi, slug: str, hoy: date, status: str | None = None,
+                   raiz: Path | None = None) -> Path | None:
+    if status == ESTADO_TERMINADO and cerrado_en_bronze(slug, raiz):
         return None
-    previos = ya_guardados(slug)
+    previos = ya_guardados(slug, raiz)
     nuevos: list[dict[str, Any]] = []
     for fecha in api.fechas(slug):
         if fecha > hoy.isoformat():
@@ -164,13 +171,13 @@ def ingerir_torneo(api: PremierPadelApi, slug: str, hoy: date, status: str | Non
             previos.add(mid)
             nuevos.append({"match": m, "stats": api.stats(mid)})
     if not nuevos:
-        if status == ESTADO_TERMINADO and previos and not cerrado_en_bronze(slug):
+        if status == ESTADO_TERMINADO and previos and not cerrado_en_bronze(slug, raiz):
             # Todo estaba ya bajado, pero hay que dejar constancia del cierre.
             nuevos_vacio = _snapshot(slug, [], status)
-            return _escribir(slug, hoy, nuevos_vacio)
+            return _escribir(slug, hoy, nuevos_vacio, raiz)
         return None
 
-    return _escribir(slug, hoy, _snapshot(slug, nuevos, status))
+    return _escribir(slug, hoy, _snapshot(slug, nuevos, status), raiz)
 
 
 def _snapshot(slug: str, items: list[dict[str, Any]], status: str | None) -> dict[str, Any]:
@@ -186,8 +193,8 @@ def _snapshot(slug: str, items: list[dict[str, Any]], status: str | None) -> dic
     }
 
 
-def _escribir(slug: str, hoy: date, snapshot: dict[str, Any]) -> Path:
-    out_dir = BRONZE_ROOT / f"tournament={slug}" / f"dt={hoy.isoformat()}"
+def _escribir(slug: str, hoy: date, snapshot: dict[str, Any], raiz: Path | None = None) -> Path:
+    out_dir = (raiz or BRONZE_ROOT) / f"tournament={slug}" / f"dt={hoy.isoformat()}"
     out_dir.mkdir(parents=True, exist_ok=True)
     out_file = out_dir / "data.json"
     if out_file.exists():  # segunda pasada el mismo día: se suman, no se pisan
@@ -201,9 +208,23 @@ def _escribir(slug: str, hoy: date, snapshot: dict[str, Any]) -> Path:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--slug", action="append", help="torneo concreto (repetible); por defecto, el calendario de F1")
+    parser.add_argument("--anio", type=int, help="temporada pasada entera, a bronze/premierpadel/match_stats_historico")
     args = parser.parse_args()
 
     hoy = datetime.now(timezone.utc).date()
+    if args.anio:
+        raiz = BRONZE_HISTORICO / f"anio={args.anio}"
+        with PremierPadelApi() as api:
+            for t in sorted(api.torneos_jugados(args.anio), key=lambda t: t.get("start_date_utc") or ""):
+                if t.get("status") != ESTADO_TERMINADO:
+                    continue
+                try:
+                    out = ingerir_torneo(api, t["slug"], hoy, t.get("status"), raiz)
+                except httpx.HTTPError as e:
+                    print(f"  {t['slug']}: ERROR {type(e).__name__}: {e}")
+                    continue
+                print(f"  {args.anio} {t['slug']}: {'ya estaba' if out is None else out.relative_to(REPO_ROOT)}")
+        return
     with PremierPadelApi() as api:
         torneos: list[tuple[str, str | None]] = [(s, None) for s in args.slug or []]
         if not torneos:

@@ -2,7 +2,7 @@ name: ingest_padelapi_historico
 
 # Backfill puntual de temporadas pasadas para el PadelDB Score (11/12/2026).
 # Solo a mano. Plan gratuito de padelapi: 10 peticiones/minuto, así que una
-# temporada entera tarda ~45 min. Se puede relanzar: no repite torneos ya bajados.
+# temporada entera tarda ~45 min (padelapi) + ~1 h (Premier Padel, 1 petición/s). Se puede relanzar: no repite torneos ya bajados.
 on:
   workflow_dispatch:
     inputs:
@@ -37,6 +37,16 @@ jobs:
       - name: Silver — fact_partido_historico
         run: python transform/build_fact_partido.py --historico
 
+      # padelapi (plan gratuito) oculta ganador y marcador de los partidos antiguos:
+      # el resultado y los puntos de temporadas pasadas salen de Premier Padel (API pública).
+      - name: Premier Padel — temporada pasada (marcador y estadísticas)
+        run: |
+          anio=$(echo "${{ github.event.inputs.desde }}" | cut -c1-4)
+          python -m ingest.premierpadel.match_stats --anio "$anio"
+
+      - name: Silver — fact_partido_stats_historico
+        run: python transform/build_fact_partido_stats.py --historico
+
       - name: Gold — padeldb_score (ya con el histórico)
         run: python transform/build_gold_padeldb_score.py
 
@@ -44,7 +54,7 @@ jobs:
         run: |
           git config user.name "padeldb-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add bronze/padelapi/matches_historico silver/fact_partido_historico gold/padeldb_score gold/padeldb_score_parejas gold/padeldb_prediccion gold/padeldb_score_validacion
+          git add bronze/padelapi/matches_historico bronze/premierpadel/match_stats_historico silver/fact_partido_historico silver/fact_partido_stats_historico gold/padeldb_score gold/padeldb_score_parejas gold/padeldb_prediccion gold/padeldb_score_validacion
           git diff --cached --quiet || git commit -m "ingest_padelapi_historico: ${{ github.event.inputs.desde }}..${{ github.event.inputs.hasta }}"
           for intento in 1 2 3 4 5; do
             git push && break

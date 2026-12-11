@@ -60,20 +60,23 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 FACT_PARTIDO = REPO_ROOT / "silver" / "fact_partido" / "data.json"
 FACT_HISTORICO = REPO_ROOT / "silver" / "fact_partido_historico" / "data.json"
 FACT_STATS = REPO_ROOT / "silver" / "fact_partido_stats" / "data.json"
+# Temporadas pasadas desde Premier Padel (marcador y puntos). padelapi, en el plan
+# gratuito, oculta ganador y marcador de los partidos antiguos («hidden_free_plan»).
+FACT_STATS_HISTORICO = REPO_ROOT / "silver" / "fact_partido_stats_historico" / "data.json"
 DIM_JUGADOR_ROOT = REPO_ROOT / "silver" / "dim_jugador"
 GOLD_ROOT = REPO_ROOT / "gold" / "padeldb_score"
 GOLD_VALIDACION = REPO_ROOT / "gold" / "padeldb_score_validacion"
 GOLD_PAREJAS = REPO_ROOT / "gold" / "padeldb_score_parejas"
 
 INICIAL = 1500.0
-K = 48  # elegido con el backtest de 2026 (16-64): mejor acierto y Brier
+K = 64  # backtest 2025-2026 con histórico Premier Padel (32-128): mejor acierto con semilla sin pasarse
 ESCALA = 400.0
 PESO_MARGEN = 0.5  # mitad margen, mitad resultado
 PENDIENTE_PUNTOS = 12.0  # 55% de puntos ≈ 0,65 de «resultado»
 PENDIENTE_JUEGOS = 6.0  # el % de juegos se separa más del 50% que el de puntos
 # Peso del partido según el nivel del torneo: los circuitos FIP menores son casi
 # un mundo aparte (pocos cruces con el top), y ganar allí inflaba el Score.
-PESO_NIVEL = {"major": 1.0, "fip_finals": 1.0, "p1": 1.0, "p2": 0.9,
+PESO_NIVEL = {"major": 1.0, "finals": 1.0, "fip_finals": 1.0, "p1": 1.0, "p2": 0.9,
               "fip_platinum": 0.7, "fip_gold": 0.5, "fip_silver": 0.35, "fip_other": 0.35}
 # Jugadores «provisionales» (como en la FIDE): con pocos partidos el Score se
 # mueve más deprisa para llegar antes a su nivel real; a partir de
@@ -122,6 +125,41 @@ def _puntos_por_equipo(stats: list[dict]) -> dict[tuple[str, frozenset[str]], tu
             continue
         out[(r["fecha"], frozenset((r["jugador_1_id"], r["jugador_2_id"])))] = (
             r["puntos_totales_ganados"], r["puntos_totales_jugados"])
+    return out
+
+
+def _nivel_por_slug(slug: str) -> str:
+    if "major" in slug:
+        return "major"
+    if "finals" in slug:
+        return "finals"
+    if slug.endswith("-p1") or "-p1-" in slug:
+        return "p1"
+    return "p2"
+
+
+def partidos_desde_stats(filas: list[dict]) -> list[dict]:
+    """Partidos en el formato de fact_partido a partir de fact_partido_stats (una fila por equipo)."""
+    por_partido: dict[str, dict[int, dict]] = defaultdict(dict)
+    for r in filas:
+        if r.get("bloque") == "partido":
+            por_partido[r["partido_id"]][r["equipo"]] = r
+    out = []
+    for pid, eq in por_partido.items():
+        if set(eq) != {1, 2} or not all(eq[n].get("jugador_1_id") and eq[n].get("jugador_2_id") for n in (1, 2)):
+            continue
+        j1, j2 = sum(eq[1].get("juegos_por_set") or []), sum(eq[2].get("juegos_por_set") or [])
+        if eq[1]["gana"] == eq[2]["gana"] or j1 + j2 == 0:
+            continue
+        jug = lambda r, k: {"jugador_id": r[f"jugador_{k}_id"], "nombre_padelapi": r.get(f"jugador_{k}_nombre_fuente")}  # noqa: E731
+        out.append({
+            "partido_id": pid, "fecha": eq[1]["fecha"], "torneo_nivel_padelapi": _nivel_por_slug(eq[1].get("torneo_slug", "")),
+            "equipo_1_jugador_1": jug(eq[1], 1), "equipo_1_jugador_2": jug(eq[1], 2),
+            "equipo_2_jugador_1": jug(eq[2], 1), "equipo_2_jugador_2": jug(eq[2], 2),
+            "ganador": "team_1" if eq[1]["gana"] else "team_2",
+            "juegos_equipo_1": j1, "juegos_equipo_2": j2,
+            "semilla_equipo_1": eq[1].get("semilla"), "semilla_equipo_2": eq[2].get("semilla"),
+        })
     return out
 
 
@@ -426,9 +464,13 @@ def build(hoy: date | None = None) -> Path:
     hoy = hoy or date.today()
     partidos = json.loads(FACT_PARTIDO.read_text(encoding="utf-8"))
     desde_temporada = min(m["fecha"] for m in partidos)
-    if FACT_HISTORICO.exists():
-        partidos = json.loads(FACT_HISTORICO.read_text(encoding="utf-8")) + partidos
     puntos = _puntos_por_equipo(json.loads(FACT_STATS.read_text(encoding="utf-8"))) if FACT_STATS.exists() else {}
+    if FACT_HISTORICO.exists():  # padelapi: solo sirve si trae ganador (plan de pago)
+        partidos = json.loads(FACT_HISTORICO.read_text(encoding="utf-8")) + partidos
+    if FACT_STATS_HISTORICO.exists():
+        stats_hist = json.loads(FACT_STATS_HISTORICO.read_text(encoding="utf-8"))
+        partidos = partidos_desde_stats(stats_hist) + partidos
+        puntos.update(_puntos_por_equipo(stats_hist))
 
     estado, predicciones = calcular(partidos, puntos, desde_validacion=desde_temporada)
     sexos = _sexo_por_jugador()
