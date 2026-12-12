@@ -5,9 +5,11 @@ on:
   # en vez de con cron propio porque GitHub dispara los cron con horas de
   # retraso y en otro orden: el 27/09 corrió antes que la previa y no vio el
   # cuadro de Rotterdam P2.
-  workflow_run:
-    workflows: [ingest_torneo_previa]
-    types: [completed]
+  # Desactivado el 13/12/2026 a petición de Pablo: las propuestas las hace ahora el
+  # editor del agente (un solo bot). Para reactivarlo, descomentar estas tres líneas.
+  # workflow_run:
+  #   workflows: [ingest_torneo_previa]
+  #   types: [completed]
   workflow_dispatch:
     inputs:
       serie:
