@@ -1,0 +1,15 @@
+---
+// Un cruce con su probabilidad: nombres a los lados y barra partida (turquesa / coral, como en los gráficos).
+import { pcts } from '../lib/score.js';
+const { a, b, prob, etiqueta, detalle } = Astro.props;  // prob = P(a gana)
+const [pa, pb] = pcts(prob);
+---
+<div class="duelo">
+  {etiqueta && <div class="duelo-etiqueta">{etiqueta}</div>}
+  <div class="duelo-nombres"><span>{a}</span><span>{b}</span></div>
+  <div class="barra-prob" role="img" aria-label={`${a}: ${pa} %. ${b}: ${pb} %.`}>
+    <div class="lado a" style={`width:${pa}%`}><span>{pa} %</span></div>
+    <div class="lado b" style={`width:${pb}%`}><span>{pb} %</span></div>
+  </div>
+  {detalle && <p class="duelo-detalle">{detalle}</p>}
+</div>

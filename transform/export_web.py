@@ -59,6 +59,9 @@ TABLAS: dict[str, tuple[str, str]] = {
     "torneo_sorpresas": ("Sorpresas de torneo", "Derrotas de cabezas de serie por diferencia de semilla."),
     "ganancias_temporada": ("Ganancias de la temporada", "Prize money acumulado por jugador con el detalle por torneo."),
     "puntos_a_defender": ("Puntos a defender", "Puntos del ranking que caducan en las próximas semanas."),
+    "padeldb_score": ("PadelDB Score", "Nivel de cada jugador (rating propio tipo Elo, partido a partido) y su Momentum en los últimos 10 partidos."),
+    "padeldb_score_parejas": ("PadelDB Score por pareja", "Nivel de cada pareja (media de sus dos jugadores) y su Momentum en sus últimos 10 partidos juntos."),
+    "padeldb_prediccion": ("Predicciones PadelDB", "Probabilidad de victoria (Score + cara a cara reciente) en el próximo cuadro y entre las mejores parejas actuales."),
     "pistas_provincia": ("Pistas por provincia", "Elementos de pádel de OpenStreetMap por provincia y por 10.000 habitantes."),
     "licencias_nacional": ("Licencias federativas", "Serie anual de licencias de pádel en España (CSD y FEP, sin mezclar)."),
     "mercado_pais": ("Mercado por país", "Cifras de mercado de los informes de la FIP y de Playtomic, sin mezclar."),
@@ -79,6 +82,27 @@ def _escribir_csv(filas: list[dict[str, Any]], destino: Path) -> None:
         w.writerows(filas)
 
 
+def _etiquetas_cortas(r: dict[str, Any]) -> dict[str, Any]:
+    """«Coello / Tapia» para tablas y matrices de la web (apellidos compuestos y partículas, lideres.apellido)."""
+    from content.chart_factory.lideres import apellido
+    corta = lambda nombre: " / ".join(apellido(n.strip()) for n in nombre.split(" / "))  # noqa: E731
+    out = dict(r)
+    if "jugador_nombre" in r and "score" in r:
+        out["apellido"] = apellido(r["jugador_nombre"])
+    for k in ("pareja", "pareja_1", "pareja_2"):
+        if isinstance(r.get(k), str):
+            out[f"{k}_corta"] = corta(r[k])
+    return out
+
+
+def export_validacion() -> None:
+    """Acierto del PadelDB Score y de la predicción (un objeto, no una tabla de filas)."""
+    dt_dir = _latest_dir(GOLD_ROOT / "padeldb_score_validacion")
+    if dt_dir is not None:
+        shutil.copyfile(dt_dir / "data.json", DATOS / "padeldb_validacion.json")
+        print(f"  padeldb_validacion: {dt_dir.name}")
+
+
 def export_gold() -> None:
     DATOS.mkdir(parents=True, exist_ok=True)
     catalogo: list[dict[str, Any]] = []
@@ -90,6 +114,7 @@ def export_gold() -> None:
         todas = json.loads((dt_dir / "data.json").read_text(encoding="utf-8"))
         # Las grafías de nombres salen de data/manual/alias_jugadores.csv (CLAUDE.md).
         filas = [normalizar_nombres(r) for r in todas if r.get("publicable", True)]
+        filas = [_etiquetas_cortas(r) for r in filas]
         fecha = dt_dir.name.split("=", 1)[1]
 
         (DATOS / f"{tabla}.json").write_text(json.dumps(filas, ensure_ascii=False), encoding="utf-8")
@@ -187,6 +212,7 @@ def export_assets() -> None:
 def main() -> None:
     print("Gold:")
     export_gold()
+    export_validacion()
     print("Gráficos:")
     export_charts()
     print("Cola:")

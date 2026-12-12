@@ -1,43 +1,75 @@
 ---
-// Landing provisional: solo esta página se publica. El resto de secciones
-// están en src/pendientes/ y se activan moviéndolas a src/pages/.
+// Portada (12/2026): el enfoque es la estadística propia — PadelDB Score y predicciones.
 import Base from '../layouts/Base.astro';
-import Figura from '../components/Figura.astro';
+import Tabla from '../components/Tabla.astro';
+import Duelo from '../components/Duelo.astro';
+import { fechaDe, fechaLarga, num, delta } from '../lib/datos.js';
+import { SEXOS, topJugadores, parejasActivas, duelo, validacion } from '../lib/score.js';
 
-const series = [
-  ['#RankingLunes', 'Ranking: quién sube, quién baja', 'Movimientos del top 100 y forma de las últimas semanas.'],
-  ['El torneo en datos', 'Sorpresas y ganancias', 'Qué cabezas de serie caen y cuánto ha ganado cada jugador.'],
-  ['#ParejasEnDatos', 'Parejas y cara a cara', 'Cuánto duran las parejas y quién gana los cruces repetidos.'],
-  ['Perfil del top 100', 'Quién es el top 100', 'Edad, nacionalidad, altura y lado de pista.'],
-  ['#MapaDelPádel', 'Pistas por provincia', 'Dónde hay más pádel por habitante en España.'],
-  ['Pádel Mercado', 'Licencias, pistas y jugadores', 'El tamaño del pádel en España y en el mundo.'],
+const fecha = fechaDe('padeldb_score');
+const v = validacion();
+const t = v?.temporada;
+const u = v?.ultimas_8_semanas;
+const pred = v?.prediccion_con_f2f?.todos;
+// Regla editorial: solo se dice que gana al ranking si la validación lo respalda.
+const ganaRanking = u && u.acierto_score_con_semilla_pct > u.acierto_semilla_pct;
+
+const cols = [
+  { k: 'puesto_score', etiqueta: '#', num: true },
+  { k: 'jugador_nombre', etiqueta: 'Jugador' },
+  { k: 'score', etiqueta: 'Score', num: true, f: (x) => num(x) },
+  { k: 'puesto_oficial', etiqueta: 'Oficial', num: true, f: (x) => (x ? `${x}.º` : '—') },
 ];
+const enForma = (sexo) => parejasActivas(sexo).filter((r) => r.score_pareja >= 1800).sort((a, b) => b.momentum - a.momentum).slice(0, 3);
 ---
-<Base minimo titulo="PadelDB" descripcion="La base de datos abierta del pádel, y un gráfico al día que sale de ella. Ranking, torneos, parejas, pistas y mercado, con las fuentes a la vista.">
-  <div class="pagina-titulo">
-    <div class="pildora">El pádel, en datos</div>
-    <h1>Cada día, un dato del pádel que no vas a ver en ningún otro sitio.</h1>
-    <p class="subtitulo">Y la base de datos para comprobarlo. PadelDB reúne resultados, rankings, pistas y mercado del pádel, los ordena y los publica con su fuente.</p>
+<Base titulo="PadelDB" descripcion="El PadelDB Score mide el nivel real de cada jugador de pádel, partido a partido, y con él predecimos cada cruce. Con los aciertos y los fallos a la vista.">
+  <section class="portada">
+    <div class="pildora">El pádel, en datos propios</div>
+    <h1>Medimos el nivel de cada jugador, partido a partido. Y predecimos cada cruce.</h1>
+    <p class="subtitulo">El PadelDB Score no suma puntos de ranking: mide cómo juega cada uno según contra quién y por cuánto gana o pierde. Con él calculamos la probabilidad de cada partido, y publicamos los aciertos y los fallos.</p>
+    <div class="botones">
+      <a class="boton" href="/score/">Ver el PadelDB Score</a>
+      <a class="boton secundario" href="/predicciones/">Predicciones</a>
+    </div>
+  </section>
+
+  {t && (
+    <div class="cifras">
+      <div class="cifra"><div class="valor">{num(pred?.acierto_prediccion_pct ?? t.acierto_score_pct, 0)} %</div><div class="etiqueta">de acierto prediciendo el ganador en {num(pred?.partidos ?? t.partidos)} partidos de la temporada, antes de jugarse</div></div>
+      <div class="cifra"><div class="valor">{num(u.acierto_score_pct, 0)} %</div><div class="etiqueta">en las últimas 8 semanas ({num(u.partidos)} partidos)</div></div>
+      {ganaRanking && <div class="cifra"><div class="valor">{num(u.acierto_score_con_semilla_pct, 0)} % <span class="nota-num">vs {num(u.acierto_semilla_pct, 0)} %</span></div><div class="etiqueta">frente a apostar siempre por la pareja con mejor ranking (últimas 8 semanas)</div></div>}
+    </div>
+  )}
+
+  <h2>Si se cruzaran hoy</h2>
+  <p>Las dos mejores parejas de cada circuito según el PadelDB Score, frente a frente. <a href="/predicciones/">Todos los cruces</a>.</p>
+  <div class="duelos">
+    {SEXOS.map(([_, cat, nombre]) => {
+      const d = duelo(cat);
+      return d && <Duelo etiqueta={nombre} a={d.a.corta} b={d.b.corta} prob={d.prob_equipo_1}
+        detalle={`Solo con el nivel: ${num(100 * d.prob_score, 0)} %. El cara a cara reciente ${d.ajuste_f2f >= 0 ? 'suma' : 'resta'} el resto.`} />;
+    })}
   </div>
 
-  <h2>Un vistazo</h2>
-  <div class="graficos">
-    <Figura enlace={false} archivo="perfil_top100_m_16x9.png" alt="Nacionalidades del top 100 masculino" />
-    <Figura enlace={false} archivo="ganancias_temporada_m_16x9.png" alt="Ranking de ganancias de la temporada, masculino" />
-    <Figura enlace={false} archivo="pistas_provincia_16x9.png" alt="Provincias con más pistas de pádel por 10.000 habitantes" />
-    <Figura enlace={false} archivo="licencias_nacional_16x9.png" alt="Licencias federativas de pádel en España" />
+  <h2>El PadelDB Score hoy</h2>
+  <p>Top 10 por nivel a {fechaLarga(fecha)}, con su puesto en el ranking oficial («Oficial»). <a href="/score/">Ranking completo</a>.</p>
+  <div class="dos-columnas">
+    {SEXOS.map(([s, _, nombre]) => <Tabla titulo={nombre} columnas={cols} filas={topJugadores(s)} />)}
   </div>
 
-  <h2>Lo que viene</h2>
-  <p>Estamos construyendo la web por secciones. Estas son las series en las que trabajamos:</p>
-  <div class="rejilla">
-    {series.map(([pildora, titulo, texto]) => (
-      <div class="tarjeta">
-        <div class="pildora">{pildora}</div>
-        <h3>{titulo}</h3>
-        <p>{texto}</p>
-        <div class="meta">próximamente</div>
-      </div>
+  <h2>Quién llega mejor</h2>
+  <p>Momentum: puntos de Score ganados o perdidos en los últimos 10 partidos juntos. No mide cuánto ganan, sino cuánto rinden por encima de lo esperado.</p>
+  <div class="dos-columnas">
+    {SEXOS.map(([s, _, nombre]) => (
+      <Tabla titulo={nombre} columnas={[
+        { k: 'pareja_corta', etiqueta: 'Pareja' },
+        { k: 'momentum', etiqueta: 'Momentum', num: true, f: (x) => delta(x, 0) },
+        { k: 'victorias_ult', etiqueta: 'Victorias', num: true, f: (x, r) => `${x} de ${r.momentum_partidos}` },
+      ]} filas={enForma(s)} />
     ))}
+  </div>
+
+  <div class="aviso">
+    ¿Cómo se calcula y cuánto acierta de verdad? Lo contamos todo, también lo que no tiene en cuenta: <a href="/como-funciona/">cómo funciona</a>.
   </div>
 </Base>

@@ -26,3 +26,9 @@ def test_la_pareja_ocupa_el_sitio_del_primero():
     filas = [fila("a", "Delfina Brea Senesi", 10), fila("e", "Sofia Araujo", 9), fila("b", "Gemma Triay Pons", 10)]
     out = agrupar_parejas(filas, "v", parejas=PAREJAS)
     assert [etiqueta(r) for r in out] == ["Brea / Triay", "Sofia Araujo"]
+
+
+def test_segundo_nombre_que_no_es_apellido():
+    from content.chart_factory.lideres import apellido
+    assert apellido("Leandro Roman Augsburger") == "Augsburger"
+    assert apellido("Beatriz Gonzalez Fernandez") == "Gonzalez"

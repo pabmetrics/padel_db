@@ -41,12 +41,16 @@ PARTICULAS = {"de", "di", "del", "dal", "della", "la", "van", "von", "da", "dos"
 SEGUNDOS_NOMBRES = {"ignacio", "martin", "manuel", "jose", "antonio", "carlos", "pablo", "maria", "cruz",
                     "luis", "andres", "pedro", "jesus", "francisco", "javier", "ramon", "angel"}
 COMPUESTOS = {"juan", "jose", "maria", "luis", "jesus", "pedro", "francisco", "miguel"}
+# Segundos nombres que nunca son apellido, sea cual sea el primero («Leandro Roman Augsburger»).
+SIEMPRE_NOMBRE = {"roman"}
 
 
 def apellido(nombre: str) -> str:
     """Primer apellido: «Delfina Brea Senesi» → «Brea», «Martin Di Nenno» → «Di Nenno»,
     «Juan Ignacio De Pascual» → «De Pascual»."""
     partes = nombre.split()
+    if len(partes) >= 3 and partes[1].lower() in SIEMPRE_NOMBRE:
+        partes = [f"{partes[0]} {partes[1]}"] + partes[2:]
     if len(partes) >= 3 and partes[0].lower() in COMPUESTOS and partes[1].lower() in SEGUNDOS_NOMBRES:
         partes = [f"{partes[0]} {partes[1]}"] + partes[2:]
     if len(partes) < 2:

@@ -131,6 +131,42 @@
     "csv": null
   },
   {
+    "tabla": "padeldb_score",
+    "titulo": "PadelDB Score",
+    "descripcion": "Nivel de cada jugador (rating propio tipo Elo, partido a partido) y su Momentum en los últimos 10 partidos.",
+    "fecha_dato": "2026-12-13",
+    "filas": 372,
+    "fuentes": [
+      "padelapi.org + Premier Padel · PadelDB Score, elaboración propia"
+    ],
+    "json": "/datos/padeldb_score.json",
+    "csv": "/datos/padeldb_score.csv"
+  },
+  {
+    "tabla": "padeldb_score_parejas",
+    "titulo": "PadelDB Score por pareja",
+    "descripcion": "Nivel de cada pareja (media de sus dos jugadores) y su Momentum en sus últimos 10 partidos juntos.",
+    "fecha_dato": "2026-12-13",
+    "filas": 220,
+    "fuentes": [
+      "padelapi.org + Premier Padel · PadelDB Score, elaboración propia"
+    ],
+    "json": "/datos/padeldb_score_parejas.json",
+    "csv": "/datos/padeldb_score_parejas.csv"
+  },
+  {
+    "tabla": "padeldb_prediccion",
+    "titulo": "Predicciones PadelDB",
+    "descripcion": "Probabilidad de victoria (Score + cara a cara reciente) en el próximo cuadro y entre las mejores parejas actuales.",
+    "fecha_dato": "2026-12-13",
+    "filas": 56,
+    "fuentes": [
+      "padelapi.org + Premier Padel · PadelDB Score, elaboración propia"
+    ],
+    "json": "/datos/padeldb_prediccion.json",
+    "csv": "/datos/padeldb_prediccion.csv"
+  },
+  {
     "tabla": "pistas_provincia",
     "titulo": "Pistas por provincia",
     "descripcion": "Elementos de pádel de OpenStreetMap por provincia y por 10.000 habitantes.",

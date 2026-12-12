@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import { num } from '../lib/datos.js';
+import { validacion } from '../lib/score.js';
+
+const v = validacion();
+const t = v?.temporada;
+const u = v?.ultimas_8_semanas;
+const pred = v?.prediccion_con_f2f?.todos;
+---
+<Base titulo="Cómo funciona" descripcion="Cómo se calcula el PadelDB Score, cómo se predice cada partido y cuánto acierta: método, validación y límites.">
+  <section class="portada">
+  <h1>Cómo funciona</h1>
+  <p class="subtitulo">El PadelDB Score y las predicciones son elaboración propia. Aquí está todo: cómo se calculan, cuánto aciertan y lo que no tienen en cuenta.</p>
+  </section>
+
+  <h2>El PadelDB Score</h2>
+  <p>Es un sistema tipo Elo, como el del ajedrez, adaptado al pádel por parejas:</p>
+  <ul>
+    <li>Cada jugador tiene un Score. El de una pareja es la media de los dos.</li>
+    <li>Antes de cada partido se calcula qué resultado se espera según la diferencia de Score. Después, los cuatro jugadores suben o bajan según lo que pasó frente a lo esperado.</li>
+    <li>Cuenta el margen: ganar 6-1 6-2 mueve más que ganar en el tercer set.</li>
+    <li>Pesan más los torneos grandes (Major, Finals) que los previos.</li>
+    <li>Los jugadores con pocos partidos se mueven más rápido hasta que el Score se asienta. Las retiradas a mitad de partido no cuentan.</li>
+    <li>El historial empieza en 2025 y se actualiza cada día, también con los partidos del torneo en curso.</li>
+  </ul>
+  <p><strong>Momentum</strong>: los puntos de Score ganados o perdidos en los últimos 10 partidos. Es positivo cuando alguien rinde por encima de lo que se esperaba de él, aunque ya estuviera arriba.</p>
+
+  <h2>Las predicciones</h2>
+  <p>La probabilidad de cada partido sale de la diferencia de Score entre las dos parejas, y se corrige con los cara a cara recientes entre esos jugadores: los de los últimos meses pesan más que los antiguos. Las parejas que no pueden jugar (por lesión, por ejemplo) no aparecen en los cruces.</p>
+
+  <h2>Cuánto acierta</h2>
+  {t ? (
+    <>
+      <p>Cada predicción se hace con los datos anteriores al partido, nunca con los de después. Resultados de la temporada:</p>
+      <ul>
+        <li>Predicción con cara a cara: <strong>{num(pred.acierto_prediccion_pct, 1)} %</strong> de ganadores acertados en {num(pred.partidos)} partidos (Brier {num(pred.brier_prediccion, 3)}; tirar una moneda da 0,250).</li>
+        <li>Solo con el Score: {num(t.acierto_score_pct, 1)} %.</li>
+        <li>En los partidos con una pareja con mejor ranking, toda la temporada: Score {num(t.acierto_score_con_semilla_pct, 1)} % frente a {num(t.acierto_semilla_pct, 1)} % apostando siempre por la de mejor ranking. Últimas 8 semanas: {num(u.acierto_score_con_semilla_pct, 1)} % frente a {num(u.acierto_semilla_pct, 1)} %.</li>
+      </ul>
+      <p>Las cifras se recalculan cada día y se publican tal cual, salgan como salgan.</p>
+    </>
+  ) : <p>La validación se publicará en cuanto esté disponible.</p>}
+
+  <h2>Lo que no tiene en cuenta</h2>
+  <ul>
+    <li><strong>El estado físico</strong>: lesiones recientes, cansancio o semanas sin competir. Un jugador que vuelve tras un parón entra con el Score que tenía.</li>
+    <li><strong>Las parejas nuevas</strong>: se estiman con el Score de cada uno, pero la química no se mide hasta que juegan juntos.</li>
+    <li><strong>Las condiciones de pista</strong>: probamos interior frente a exterior, altitud y temperatura, y ninguno mejoraba la predicción de forma clara. Seguimos mirándolo.</li>
+  </ul>
+  <p>El modelo se revisará antes de la temporada 2027, y cualquier cambio se contará aquí con su validación.</p>
+
+  <h2>Fuentes</h2>
+  <p>Resultados de Padel API y de Premier Padel; ranking oficial de Premier Padel. El código es abierto.</p>
+  <div class="aviso">PadelDB no es una web de apuestas ni da consejos para apostar.</div>
+</Base>

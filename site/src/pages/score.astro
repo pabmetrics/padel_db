@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Tabla from '../components/Tabla.astro';
+import { fechaDe, fechaLarga, num, delta } from '../lib/datos.js';
+import { SEXOS, topJugadores, parejasActivas } from '../lib/score.js';
+
+const fecha = fechaDe('padeldb_score');
+const cols = [
+  { k: 'puesto_score', etiqueta: '#', num: true },
+  { k: 'jugador_nombre', etiqueta: 'Jugador' },
+  { k: 'score', etiqueta: 'Score', num: true, f: (x) => num(x) },
+  { k: 'puesto_oficial', etiqueta: 'Oficial', num: true, f: (x) => (x ? `${x}.º` : '—') },
+  { k: 'momentum', etiqueta: 'Momentum', num: true, f: (x) => delta(x, 0), clase: (x) => (x > 0 ? 'sube' : x < 0 ? 'baja' : '') },
+  { k: 'partidos', etiqueta: 'Partidos', num: true },
+];
+const colsParejas = [
+  { k: 'pareja_corta', etiqueta: 'Pareja' },
+  { k: 'score_pareja', etiqueta: 'Score', num: true, f: (x) => num(x) },
+  { k: 'momentum', etiqueta: 'Momentum', num: true, f: (x) => delta(x, 0), clase: (x) => (x > 0 ? 'sube' : x < 0 ? 'baja' : '') },
+  { k: 'partidos_juntos', etiqueta: 'Partidos juntos', num: true },
+];
+---
+<Base titulo="PadelDB Score" descripcion="El nivel de cada jugador y jugadora del circuito profesional según el PadelDB Score, con su puesto en el ranking oficial y su momentum.">
+  <section class="portada">
+  <div class="pildora">Datos a {fechaLarga(fecha)}</div>
+  <h1>PadelDB Score</h1>
+  <p class="subtitulo">El nivel de cada jugador según sus resultados: cada partido sube o baja el Score según lo esperado antes de jugarlo. Ganar a quien está por encima vale mucho; ganar a quien está muy por debajo, casi nada. No caduca con el calendario ni premia jugar más torneos.</p>
+  </section>
+  <p>El <strong>ranking oficial</strong> suma puntos por ronda alcanzada en los últimos 12 meses. El <strong>Momentum</strong> son los puntos de Score ganados o perdidos en los últimos 10 partidos. <a href="/como-funciona/">Cómo se calcula</a>.</p>
+
+  {SEXOS.map(([s, _, nombre]) => (
+    <>
+      <h2>{nombre}: top 50</h2>
+      <Tabla columnas={cols} filas={topJugadores(s, 50)} pie="Solo jugadores con partidos suficientes para que el Score sea fiable." />
+    </>
+  ))}
+
+  <h2>Parejas</h2>
+  <p>Parejas que siguen jugando juntas (algún partido en los últimos 90 días). El Score de la pareja es la media de los dos.</p>
+  <div class="dos-columnas">
+    {SEXOS.map(([s, _, nombre]) => <Tabla titulo={nombre} columnas={colsParejas} filas={parejasActivas(s).slice(0, 15)} />)}
+  </div>
+</Base>

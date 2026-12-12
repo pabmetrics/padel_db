@@ -91,6 +91,16 @@ DIAS_ACTIVO = 90
 FUENTE_TXT = "padelapi.org + Premier Padel · PadelDB Score, elaboración propia"
 GOLD_PREDICCION = REPO_ROOT / "gold" / "padeldb_prediccion"
 FACT_CUADRO = REPO_ROOT / "silver" / "fact_cuadro_previo" / "data.json"
+# Jugadores que ahora no compiten (sin motivo): fuera de «si se cruzaran hoy». Lo mantiene el editor.
+NO_DISPONIBLES = REPO_ROOT / "data" / "manual" / "no_disponibles.csv"
+
+
+def no_disponibles() -> set[str]:
+    if not NO_DISPONIBLES.exists():
+        return set()
+    import csv
+    with NO_DISPONIBLES.open(encoding="utf-8") as f:
+        return {r["jugador_id"] for r in csv.DictReader(f) if r.get("jugador_id")}
 F2F_VIDA_DIAS = 60  # vida media del peso de un cruce anterior
 F2F_PRIOR = 0.5  # encoge el F2F cuando hay pocos cruces
 F2F_BETA = 1.0  # peso del F2F en escala logit
@@ -375,8 +385,9 @@ def filas_prediccion(estado: dict, parejas: list[dict], hoy: date) -> list[dict]
     # 2) «Si se cruzaran hoy»: las mejores parejas actuales de cada circuito
     for sexo, categoria in (("M", "men"), ("F", "women")):
         actuales: dict[str, dict] = {}
+        fuera = no_disponibles()
         for r in parejas:
-            if r["sexo"] != sexo or not r["publicable"]:
+            if r["sexo"] != sexo or not r["publicable"] or {r["jugador_1_id"], r["jugador_2_id"]} & fuera:
                 continue
             for j in (r["jugador_1_id"], r["jugador_2_id"]):
                 if j not in actuales or r["ultimo_partido"] > actuales[j]["ultimo_partido"]:

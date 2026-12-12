@@ -1,0 +1,47 @@
+{
+  "fecha_dato": "2026-12-13",
+  "temporada": {
+    "partidos": 2537,
+    "acierto_score_pct": 74.8,
+    "brier": 0.1798,
+    "partidos_con_semilla": 885,
+    "acierto_score_con_semilla_pct": 70.7,
+    "acierto_semilla_pct": 72.7
+  },
+  "ultimas_8_semanas": {
+    "partidos": 529,
+    "acierto_score_pct": 75.8,
+    "brier": 0.1755,
+    "partidos_con_semilla": 151,
+    "acierto_score_con_semilla_pct": 72.2,
+    "acierto_semilla_pct": 65.6
+  },
+  "parametros": {
+    "K": 64,
+    "escala": 400.0,
+    "peso_margen": 0.5,
+    "n_momentum": 10
+  },
+  "prediccion_con_f2f": {
+    "todos": {
+      "partidos": 2537,
+      "acierto_prediccion_pct": 75.4,
+      "acierto_score_pct": 74.8,
+      "brier_prediccion": 0.1683,
+      "brier_score": 0.1798
+    },
+    "cruces_repetidos": {
+      "partidos": 1634,
+      "acierto_prediccion_pct": 75.2,
+      "acierto_score_pct": 74.3,
+      "brier_prediccion": 0.1668,
+      "brier_score": 0.1774
+    },
+    "parametros": {
+      "vida_dias": 60,
+      "prior": 0.5,
+      "beta": 1.0,
+      "factor_confianza": 1.6
+    }
+  }
+}

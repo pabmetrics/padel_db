@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import Duelo from '../components/Duelo.astro';
+import { fechaDe, fechaLarga, num } from '../lib/datos.js';
+import { SEXOS, matriz, cuadro, validacion, pcts } from '../lib/score.js';
+
+const fecha = fechaDe('padeldb_prediccion');
+const v = validacion();
+const pred = v?.prediccion_con_f2f?.todos;
+const u = v?.ultimas_8_semanas;
+const ganaRanking = u && u.acierto_score_con_semilla_pct > u.acierto_semilla_pct;
+const proximos = cuadro();
+// Un solo tono (turquesa) cuya intensidad sigue a la probabilidad; tope para que el texto se lea.
+const fondo = (p) => `background: color-mix(in srgb, var(--cristal) ${Math.round(Math.max(0, p - 0.5) * 2 * 70)}%, transparent)`;
+---
+<Base titulo="Predicciones" descripcion="La probabilidad de victoria de cada cruce entre las mejores parejas del pádel profesional, según el PadelDB Score y el cara a cara reciente.">
+  <section class="portada">
+  <div class="pildora">Datos a {fechaLarga(fecha)}</div>
+  <h1>Predicciones</h1>
+  <p class="subtitulo">Probabilidad de que gane cada pareja, calculada con el PadelDB Score de los cuatro jugadores y corregida con sus cara a cara recientes. Se calcula antes de cada partido y no se toca después.</p>
+  </section>
+
+  <h2>Próximos partidos</h2>
+  {proximos.length ? (
+    <div class="duelos">
+      {proximos.map((r) => <Duelo etiqueta={r.ronda ?? r.categoria} a={r.pareja_1_corta} b={r.pareja_2_corta} prob={r.prob_equipo_1} />)}
+    </div>
+  ) : (
+    <div class="aviso">La temporada 2026 ha terminado. Cuando salga el cuadro del primer torneo de 2027, aquí aparecerá la predicción de cada partido.</div>
+  )}
+
+  <h2>Si se cruzaran hoy</h2>
+  <p>Las 8 mejores parejas de cada circuito que siguen jugando juntas. Cada celda es la probabilidad de que gane la pareja de la fila a la de la columna.</p>
+  {SEXOS.map(([_, cat, nombre]) => {
+    const m = matriz(cat);
+    if (!m.parejas.length) return null;
+    return (
+      <div class="tabla-wrap">
+        <table class="matriz">
+          <caption>{nombre}</caption>
+          <thead><tr><th scope="col"></th>{m.parejas.map((c) => <th scope="col">{c.corta.split(' / ').map((x, i) => <>{i ? <br /> : null}{x}</>)}</th>)}</tr></thead>
+          <tbody>
+            {m.parejas.map((f) => (
+              <tr>
+                <th scope="row">{f.corta} <span class="nota-num">{num(f.score)}</span></th>
+                {m.parejas.map((c) => {
+                  if (c.nombre === f.nombre) return <td class="vacia"></td>;
+                  const r = m.celda(f.nombre, c.nombre);
+                  return r ? <td style={fondo(r.prob_equipo_1)} title={`${f.corta} contra ${c.corta}: ${pcts(r.prob_equipo_1)[0]} %`}><span class="p">{pcts(r.prob_equipo_1)[0]}</span></td> : <td>—</td>;
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  })}
+  <p class="leyenda">En %. Cuanto más intenso el color, más favorita es la pareja de la fila. Junto a cada pareja, su Score.</p>
+
+  {pred && (
+    <>
+      <h2>¿Cuánto acierta?</h2>
+      <div class="cifras">
+        <div class="cifra"><div class="valor">{num(pred.acierto_prediccion_pct, 0)} %</div><div class="etiqueta">de ganadores acertados en {num(pred.partidos)} partidos de la temporada, con la predicción hecha antes de cada uno</div></div>
+        <div class="cifra"><div class="valor">{num(pred.brier_prediccion, 3)}</div><div class="etiqueta">Brier: el error medio de las probabilidades (0 es perfecto; tirar una moneda da 0,250)</div></div>
+        {ganaRanking && <div class="cifra"><div class="valor">{num(u.acierto_score_con_semilla_pct, 0)} % <span class="nota-num">vs {num(u.acierto_semilla_pct, 0)} %</span></div><div class="etiqueta">frente a apostar siempre por la pareja con mejor ranking (últimas 8 semanas)</div></div>}
+      </div>
+      <p>Que una pareja tenga un 70 % significa que pierde 3 de cada 10 veces: los fallos son parte del modelo. <a href="/como-funciona/">Cómo se valida</a>.</p>
+    </>
+  )}
+</Base>
