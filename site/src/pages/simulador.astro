@@ -1,0 +1,101 @@
+---
+// «¿Y si jugaran juntos?»: el aficionado arma dos parejas y ve quién ganaría según el Score.
+// Solo Score (sin cara a cara: con parejas inventadas no lo hay). Fuera los no disponibles (lesión).
+import fs from 'node:fs';
+import path from 'node:path';
+import Base from '../layouts/Base.astro';
+import { fechaDe, fechaLarga } from '../lib/datos.js';
+import { jugadores } from '../lib/score.js';
+
+const csv = path.join(process.cwd(), '..', 'data', 'manual', 'no_disponibles.csv');
+const fuera = new Set(fs.existsSync(csv) ? fs.readFileSync(csv, 'utf8').trim().split('\n').slice(1).map((l) => l.split(',')[0]) : []);
+const lista = jugadores()
+  .filter((r) => !fuera.has(r.jugador_id))
+  .sort((a, b) => a.puesto_score - b.puesto_score)
+  .map((r) => ({ id: r.jugador_id, n: r.jugador_nombre, a: r.apellido, s: r.score, x: r.sexo }));
+const top = (x) => lista.filter((r) => r.x === x).slice(0, 4).map((r) => r.id);
+const inicial = { M: top('M'), F: top('F') };
+const fecha = fechaDe('padeldb_score');
+---
+<Base titulo="¿Y si jugaran juntos?" descripcion="Arma dos parejas con cualquier jugador del circuito y mira quién ganaría según el PadelDB Score.">
+  <section class="portada">
+    <div class="pildora">Simulador · Score a {fechaLarga(fecha)}</div>
+    <h1>¿Y si jugaran juntos?</h1>
+    <p class="subtitulo">Elige cuatro jugadores, arma dos parejas y mira quién ganaría según el PadelDB Score. Sin química ni cara a cara: solo el nivel de cada uno.</p>
+  </section>
+
+  <div class="sim" id="sim">
+    <div class="sim-sexo" role="radiogroup" aria-label="Circuito">
+      <label><input type="radio" name="sexo" value="M" checked /> Masculino</label>
+      <label><input type="radio" name="sexo" value="F" /> Femenino</label>
+    </div>
+    <div class="sim-parejas">
+      <fieldset class="sim-pareja a"><legend>Pareja A</legend><select data-i="0"></select><select data-i="1"></select><div class="sim-score"></div></fieldset>
+      <div class="sim-vs">vs</div>
+      <fieldset class="sim-pareja b"><legend>Pareja B</legend><select data-i="2"></select><select data-i="3"></select><div class="sim-score"></div></fieldset>
+    </div>
+    <div class="duelo">
+      <div class="duelo-nombres"><span id="na"></span><span id="nb"></span></div>
+      <div class="barra-prob" role="img" id="barra">
+        <div class="lado a" id="la"><span></span></div>
+        <div class="lado b" id="lb"><span></span></div>
+      </div>
+      <p class="duelo-detalle" id="frase"></p>
+    </div>
+    <div class="botones"><button class="boton" type="button" id="compartir">Copiar enlace</button></div>
+  </div>
+
+  <div class="aviso">El Score de una pareja es la media de sus dos jugadores. En la realidad, las parejas nuevas suelen rendir algo menos hasta que se conocen, y el cara a cara cuenta: por eso las <a href="/predicciones/">predicciones</a> de partidos reales pueden dar otra cifra. <a href="/como-funciona/">Cómo funciona</a>.</div>
+
+  <script type="application/json" id="datos-sim" set:html={JSON.stringify({ lista, inicial })} />
+  <script>
+    const { lista, inicial } = JSON.parse(document.getElementById('datos-sim').textContent);
+    const porId = new Map(lista.map((r) => [r.id, r]));
+    const sel = [...document.querySelectorAll('#sim select')];
+    const num = (n) => Math.round(n).toLocaleString('es-ES', { useGrouping: 'always' });
+    const pareja = (i, j) => [porId.get(sel[i].value), porId.get(sel[j].value)];
+    const corta = (p) => p.map((r) => r.a).join(' / ');
+
+    function rellenar(sexo, ids) {
+      const opciones = lista.filter((r) => r.x === sexo)
+        .map((r) => `<option value="${r.id}">${r.n} · ${num(r.s)}</option>`).join('');
+      sel.forEach((s, i) => { s.innerHTML = opciones; s.value = ids[i]; });
+    }
+    function calcular() {
+      const ids = sel.map((s) => s.value);
+      const repetido = new Set(ids).size < 4;
+      const A = pareja(0, 1), B = pareja(2, 3);
+      const sA = (A[0].s + A[1].s) / 2, sB = (B[0].s + B[1].s) / 2;
+      document.querySelectorAll('.sim-score').forEach((d, k) => { d.textContent = `Score de pareja: ${num(k ? sB : sA)}`; });
+      const p = 1 / (1 + 10 ** ((sB - sA) / 400));
+      const pa = Math.round(100 * p), pb = 100 - pa;
+      document.getElementById('na').textContent = corta(A);
+      document.getElementById('nb').textContent = corta(B);
+      const la = document.getElementById('la'), lb = document.getElementById('lb');
+      la.style.width = pa + '%'; lb.style.width = pb + '%';
+      la.firstChild.textContent = pa + ' %'; lb.firstChild.textContent = pb + ' %';
+      document.getElementById('barra').setAttribute('aria-label', `${corta(A)}: ${pa} %. ${corta(B)}: ${pb} %.`);
+      const fav = pa >= pb ? corta(A) : corta(B), m = Math.max(pa, pb);
+      document.getElementById('frase').textContent = repetido ? 'Ojo: hay un jugador repetido.'
+        : m < 55 ? 'Partido a cara o cruz.' : m < 70 ? `Ligeramente favoritos ${fav}.` : m < 85 ? `Favoritos claros ${fav}.` : `${fav} ganarían casi siempre.`;
+      const sexo = document.querySelector('input[name=sexo]:checked').value;
+      history.replaceState(null, '', `?${sexo}=${ids.join(',')}`);
+    }
+    function desdeUrl() {
+      const q = new URLSearchParams(location.search);
+      for (const sexo of ['M', 'F']) {
+        const ids = (q.get(sexo) || '').split(',');
+        if (ids.length === 4 && ids.every((id) => porId.get(id)?.x === sexo)) return [sexo, ids];
+      }
+      return ['M', inicial.M];
+    }
+    const [sexo0, ids0] = desdeUrl();
+    document.querySelector(`input[name=sexo][value=${sexo0}]`).checked = true;
+    rellenar(sexo0, ids0); calcular();
+    sel.forEach((s) => s.addEventListener('change', calcular));
+    document.querySelectorAll('input[name=sexo]').forEach((r) => r.addEventListener('change', () => { rellenar(r.value, inicial[r.value]); calcular(); }));
+    document.getElementById('compartir').addEventListener('click', async (e) => {
+      try { await navigator.clipboard.writeText(location.href); e.target.textContent = 'Enlace copiado'; } catch { e.target.textContent = location.href; }
+    });
+  </script>
+</Base>

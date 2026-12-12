@@ -165,3 +165,16 @@ td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-
 
 .matriz thead th { font-size: 0.7rem; line-height: 1.25; vertical-align: bottom; }
 .matriz td, .matriz th { padding: 6px 8px; }
+
+/* Simulador «¿Y si jugaran juntos?» */
+.sim { border: 1px solid var(--linea); background: var(--superficie); padding: 16px; margin: 1rem 0 1.5rem; }
+.sim-sexo { display: flex; gap: 18px; margin-bottom: 12px; font-weight: 600; }
+.sim-parejas { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; margin-bottom: 16px; }
+.sim-pareja { border: 0; border-top: 3px solid var(--cristal); padding: 8px 0 0; margin: 0; display: grid; gap: 8px; min-width: 0; }
+.sim-pareja.b { border-top-color: var(--coral); }
+.sim-pareja legend { float: left; width: 100%; font-family: var(--font-mono); font-size: 0.8rem; text-transform: uppercase; padding: 0 0 4px; }
+.sim-pareja select { width: 100%; padding: 8px; font: inherit; background: var(--bg); color: var(--texto); border: 1px solid var(--linea); }
+.sim-score { font-family: var(--font-mono); font-size: 0.85rem; color: var(--texto-suave); }
+.sim-vs { font-family: var(--font-title); font-size: 1.4rem; }
+.sim .duelo { border: 0; padding: 0; background: none; }
+@media (max-width: 640px) { .sim-parejas { grid-template-columns: 1fr; } .sim-vs { text-align: center; } }
