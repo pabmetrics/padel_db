@@ -132,7 +132,6 @@ td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-
 .lista-fuentes li { margin: 0.35rem 0; }
 
 @media (max-width: 640px) {
-  .site-header nav { margin-left: 0; }
   th, td { padding: 8px; }
 }
 
@@ -238,3 +237,30 @@ tr.yo td { background: color-mix(in srgb, var(--cristal) 14%, transparent); }
 .fan-alin { display: grid !important; grid-template-columns: auto 1fr auto auto; gap: 8px; align-items: center; font-weight: 400 !important; padding: 6px 0; border-top: 1px solid var(--linea); }
 tr.modelo td { font-style: italic; color: var(--texto-suave); }
 #saldo, #valor-plantilla { white-space: nowrap; }
+
+/* ── Menú lateral (12/2026): barra fija a la izquierda en escritorio, cajón en móvil ── */
+.lateral .lateral-barra { display: flex; align-items: center; justify-content: space-between; padding: 12px var(--gutter); }
+.lateral nav { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px 20px; }
+.lateral nav a { border-bottom: 0 !important; color: var(--arena); text-decoration: none; font-size: 1rem; padding: 10px 12px; border-left: 3px solid transparent; border-radius: 0 4px 4px 0; }
+.lateral nav a:hover { background: rgba(244, 241, 234, 0.08); }
+.lateral nav a[aria-current="page"] { border-left-color: var(--bola); background: rgba(244, 241, 234, 0.1); font-weight: 500; }
+.menu-boton { display: none; background: none; border: 0; color: var(--arena); padding: 6px; cursor: pointer; }
+.menu-boton svg { width: 28px; height: 28px; display: block; }
+.menu-fondo { position: fixed; inset: 0; background: rgba(11, 39, 75, 0.55); z-index: 40; }
+
+@media (min-width: 901px) {
+  body.con-lateral { display: grid; grid-template-columns: 220px minmax(0, 1fr); }
+  .lateral { position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  .lateral .lateral-barra { padding: 22px 20px 14px; }
+  .contenido { min-width: 0; }
+}
+
+@media (max-width: 900px) {
+  .lateral { position: sticky; top: 0; z-index: 50; }
+  .menu-boton { display: block; }
+  .lateral nav { position: fixed; top: 0; left: 0; bottom: 0; width: min(78vw, 300px); background: var(--pista); padding-top: 70px; z-index: 45;
+    transform: translateX(-100%); transition: transform 0.2s ease; visibility: hidden; }
+  .lateral.abierto nav { transform: none; visibility: visible; }
+  .lateral .lateral-barra { position: relative; z-index: 46; }
+}
+@media (prefers-reduced-motion: reduce) { .lateral nav { transition: none; } }
