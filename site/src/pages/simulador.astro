@@ -43,6 +43,7 @@ const fecha = fechaDe('padeldb_score');
       <p class="duelo-detalle" id="frase"></p>
     </div>
     <div class="botones"><button class="boton" type="button" id="compartir">Copiar enlace</button></div>
+    <input class="enlace-manual" id="enlace-manual" type="text" readonly aria-label="Enlace para copiar" hidden />
   </div>
 
   <div class="aviso">El Score de una pareja es la media de sus dos jugadores. En la realidad, las parejas nuevas suelen rendir algo menos hasta que se conocen, y el cara a cara cuenta: por eso las <a href="/predicciones/">predicciones</a> de partidos reales pueden dar otra cifra. <a href="/como-funciona/">Cómo funciona</a>.</div>
@@ -94,8 +95,26 @@ const fecha = fechaDe('padeldb_score');
     rellenar(sexo0, ids0); calcular();
     sel.forEach((s) => s.addEventListener('change', calcular));
     document.querySelectorAll('input[name=sexo]').forEach((r) => r.addEventListener('change', () => { rellenar(r.value, inicial[r.value]); calcular(); }));
-    document.getElementById('compartir').addEventListener('click', async (e) => {
-      try { await navigator.clipboard.writeText(location.href); e.target.textContent = 'Enlace copiado'; } catch { e.target.textContent = location.href; }
+    // Copiar: portapapeles moderno → copia clásica → compartir del móvil → mostrar el enlace para copiarlo a mano
+    // (los navegadores internos de Telegram o Instagram suelen bloquear el portapapeles).
+    const boton = document.getElementById('compartir');
+    const manual = document.getElementById('enlace-manual');
+    const aviso = (t) => { boton.textContent = t; setTimeout(() => { boton.textContent = 'Copiar enlace'; }, 2500); };
+    function copiaClasica(texto) {
+      const t = document.createElement('textarea');
+      t.value = texto; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch { ok = false; }
+      t.remove(); return ok;
+    }
+    boton.addEventListener('click', async () => {
+      const url = location.href;
+      manual.hidden = true;
+      try { await navigator.clipboard.writeText(url); return aviso('Enlace copiado ✓'); } catch {}
+      if (copiaClasica(url)) return aviso('Enlace copiado ✓');
+      if (navigator.share) { try { await navigator.share({ title: '¿Y si jugaran juntos? · PadelDB', url }); return; } catch {} }
+      manual.value = url; manual.hidden = false; manual.focus(); manual.select();
+      aviso('Cópialo de aquí abajo');
     });
   </script>
 </Base>
