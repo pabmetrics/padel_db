@@ -17,6 +17,14 @@ const UID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12
 const MAX_BYTES = 8192;
 const CACHE_S = 300; // la clasificación se recalcula como mucho cada 5 minutos
 const TOP = 100;
+const RESERVADOS = ['padeldb', 'padel db', 'modelo', 'el modelo', 'admin', 'administrador', 'moderador'];
+
+// Límites por IP (bindings de Rate Limiting de Workers, en wrangler.jsonc). Si un binding
+// no está configurado, no limita: así un despliegue sin él no rompe la porra.
+async function dentroDelLimite(limite, clave) {
+  if (!limite?.limit || !clave) return true;
+  try { return (await limite.limit({ key: clave })).success; } catch { return true; }
+}
 
 function respuesta(estado, cuerpo, extra = {}) {
   return new Response(JSON.stringify(cuerpo), {
@@ -28,7 +36,9 @@ function respuesta(estado, cuerpo, extra = {}) {
 // Alias público: 3-20 caracteres, letras (con tildes), números, espacio, punto, guion y guion bajo.
 export function limpiarAlias(alias) {
   const a = String(alias ?? '').normalize('NFC').replace(/\s+/g, ' ').trim();
-  return /^[\p{L}\p{N} ._-]{3,20}$/u.test(a) ? a : null;
+  if (!/^[\p{L}\p{N} ._-]{3,20}$/u.test(a)) return null;
+  // nadie puede hacerse pasar por la marca o por el modelo
+  return RESERVADOS.includes(a.toLowerCase().replace(/[._-]+/g, ' ').replace(/\s+/g, ' ').trim()) ? null : a;
 }
 
 // Votos en texto compacto para los metadatos: «19249:1,19250:2».
@@ -48,7 +58,8 @@ export function descompactar(txt) {
 export function fusionar(guardados, nuevos, partidos, ahora) {
   const abiertos = new Map(partidos.filter((p) => p.prob_modelo != null && p.cierre && Date.parse(p.cierre) > ahora).map((p) => [p.id, p]));
   const out = { ...guardados };
-  for (const [id, eleccion] of Object.entries(nuevos || {})) {
+  if (!nuevos || typeof nuevos !== 'object' || Array.isArray(nuevos)) return out;
+  for (const [id, eleccion] of Object.entries(nuevos)) {
     if (!abiertos.has(id)) continue;
     if (eleccion === 1 || eleccion === 2) out[id] = eleccion;
     else if (eleccion === 0 || eleccion === null) delete out[id];
@@ -139,16 +150,24 @@ export async function atenderPorra(request, env, ctx) {
   }
 
   if (request.method === 'POST') {
+    const ip = request.headers.get('cf-connecting-ip') || '';
+    if (!(await dentroDelLimite(env.PORRA_LIMITE, ip))) return respuesta(429, { error: 'Demasiados intentos, espera un minuto' }, { 'retry-after': '60' });
+    if (Number(request.headers.get('content-length') || 0) > MAX_BYTES) return respuesta(413, { error: 'Demasiado grande' });
     const texto = await request.text();
-    if (texto.length > MAX_BYTES) return respuesta(413, { error: 'Demasiado grande' });
+    if (new TextEncoder().encode(texto).length > MAX_BYTES) return respuesta(413, { error: 'Demasiado grande' });
     let cuerpo;
     try { cuerpo = JSON.parse(texto); } catch { return respuesta(400, { error: 'JSON no válido' }); }
     if (!UID.test(cuerpo?.uid || '')) return respuesta(400, { error: 'uid no válido' });
     const alias = limpiarAlias(cuerpo.alias);
     if (!alias) return respuesta(400, { error: 'El alias debe tener de 3 a 20 letras o números' });
     const clave = `${PREFIJO}${torneo}:${cuerpo.uid}`;
-    const guardado = (await env.ADHOC_KV.get(clave, 'json')) || { votos: {} };
+    const previo = await env.ADHOC_KV.get(clave, 'json');
+    const guardado = previo || { votos: {} };
     const votos = fusionar(guardado.votos, cuerpo.votos, datos.partidos, Date.now());
+    // sin votos no se guarda nada; y si no cambia nada, tampoco (KV tiene escrituras limitadas)
+    if (!previo && !Object.keys(votos).length) return respuesta(400, { error: 'Elige al menos un partido abierto' });
+    if (previo && previo.alias === alias && compactar(previo.votos) === compactar(votos)) return respuesta(200, { torneo, alias, votos });
+    if (!previo && !(await dentroDelLimite(env.PORRA_ALTAS, ip))) return respuesta(429, { error: 'Demasiadas participaciones nuevas desde esta conexión' }, { 'retry-after': '60' });
     const valor = { alias, votos, actualizado: new Date().toISOString() };
     await env.ADHOC_KV.put(clave, JSON.stringify(valor), { metadata: { a: alias, v: compactar(votos) } });
     return respuesta(200, { torneo, alias, votos });
