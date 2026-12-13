@@ -1,0 +1,31 @@
+# Web de PadelDB en Hostinger (docs/hostinger.md). El despliegue lo copia como .htaccess.
+Options -Indexes
+AddDefaultCharset utf-8
+AddType application/json .json
+
+RewriteEngine On
+
+# Todo por https y sin www
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://padeldb.es%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://padeldb.es%{REQUEST_URI} [L,R=301]
+
+# La configuración del puente no se sirve nunca
+RewriteRule ^puente-config\.php$ - [F,L]
+
+# /api/* → Worker de Cloudflare a través del puente
+RewriteRule ^api(/.*)?$ puente.php [L,QSA]
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(ttf|woff2?|svg|png|jpe?g|webp|ico)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.(html|json|xml|txt)$">
+    Header set Cache-Control "public, max-age=300"
+  </FilesMatch>
+  # Igual que public/_headers en Cloudflare
+  <If "%{REQUEST_URI} =~ m#^/cola/#">
+    Header set X-Robots-Tag "noindex, nofollow"
+  </If>
+</IfModule>

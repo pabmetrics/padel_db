@@ -36,6 +36,8 @@ const canonica = new URL(ruta, Astro.site).href;
     {noindex && <meta name="robots" content="noindex" />}
     <!-- Analítica: Cloudflare Web Analytics, inyectada automáticamente en el borde de red
          (Automatic setup, sin script propio) porque el dominio está proxied por Cloudflare. -->
+    {/* En Hostinger (docs/hostinger.md) Cloudflare ya no inyecta la analítica: el despliegue pasa el token. */}
+    {import.meta.env.PUBLIC_CF_BEACON && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: import.meta.env.PUBLIC_CF_BEACON })}></script>}
     <link rel="preload" href="/fonts/SpaceGrotesk-Medium.ttf" as="font" type="font/ttf" crossorigin />
   </head>
   <body class={minimo ? undefined : 'con-lateral'}>

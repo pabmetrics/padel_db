@@ -7,7 +7,12 @@ import { atenderFantasy } from './fantasy.js';
 
 export default {
   async fetch(request, env, ctx) {
-    const { pathname } = new URL(request.url);
+    const url = new URL(request.url);
+    const { pathname } = url;
+    // api.padeldb.es es solo la puerta del puente de Hostinger (docs/hostinger.md): la web vive en padeldb.es.
+    if (url.hostname.startsWith('api.') && !pathname.startsWith('/api/')) {
+      return Response.redirect(`https://${url.hostname.slice(4)}${pathname}${url.search}`, 301);
+    }
     if (pathname === '/api/fantasy' || pathname.startsWith('/api/fantasy/')) return atenderFantasy(request, env, ctx);
     if (pathname === '/api/porra' || pathname.startsWith('/api/porra/')) return atenderPorra(request, env, ctx);
     if (pathname === '/api/adhoc' || pathname === '/api/adhoc/') {

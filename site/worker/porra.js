@@ -12,6 +12,8 @@
 //   POST /api/porra  { uid, alias, votos: { id: 1|2 } }
 //   GET  /api/porra/clasificacion    → { participantes, modelo, aficion, ranking, por_partido }
 
+import { ipCliente } from './ip.js';
+
 const PREFIJO = 'porra:v:';
 const UID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const MAX_BYTES = 8192;
@@ -150,7 +152,7 @@ export async function atenderPorra(request, env, ctx) {
   }
 
   if (request.method === 'POST') {
-    const ip = request.headers.get('cf-connecting-ip') || '';
+    const ip = await ipCliente(request, env);
     if (!(await dentroDelLimite(env.PORRA_LIMITE, ip))) return respuesta(429, { error: 'Demasiados intentos, espera un minuto' }, { 'retry-after': '60' });
     if (Number(request.headers.get('content-length') || 0) > MAX_BYTES) return respuesta(413, { error: 'Demasiado grande' });
     const texto = await request.text();
