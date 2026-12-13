@@ -61,6 +61,7 @@ TABLAS: dict[str, tuple[str, str]] = {
     "puntos_a_defender": ("Puntos a defender", "Puntos del ranking que caducan en las próximas semanas."),
     "padeldb_score": ("PadelDB Score", "Nivel de cada jugador (rating propio tipo Elo, partido a partido) y su Momentum en los últimos 10 partidos."),
     "padeldb_score_parejas": ("PadelDB Score por pareja", "Nivel de cada pareja (media de sus dos jugadores) y su Momentum en sus últimos 10 partidos juntos."),
+    "padeldb_fichas": ("Fichas PadelDB", "Ficha de temporada de cada jugador: Score, estadísticas de su pareja (saque, resto, duración, remontadas, terceros sets, rachas) e insignias."),
     "padeldb_prediccion": ("Predicciones PadelDB", "Probabilidad de victoria (Score + cara a cara reciente) en el próximo cuadro y entre las mejores parejas actuales."),
     "pistas_provincia": ("Pistas por provincia", "Elementos de pádel de OpenStreetMap por provincia y por 10.000 habitantes."),
     "licencias_nacional": ("Licencias federativas", "Serie anual de licencias de pádel en España (CSD y FEP, sin mezclar)."),
@@ -101,6 +102,9 @@ def export_validacion() -> None:
     if dt_dir is not None:
         shutil.copyfile(dt_dir / "data.json", DATOS / "padeldb_validacion.json")
         print(f"  padeldb_validacion: {dt_dir.name}")
+    insignias = GOLD_ROOT / "padeldb_fichas" / "insignias.json"
+    if insignias.exists():
+        shutil.copyfile(insignias, DATOS / "padeldb_insignias.json")
 
 
 def export_gold() -> None:

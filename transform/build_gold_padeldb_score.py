@@ -497,8 +497,8 @@ def filas_jugadores(estado: dict, sexo_por_jugador: dict[str, str], hoy: date) -
     return rows
 
 
-def build(hoy: date | None = None) -> Path:
-    hoy = hoy or date.today()
+def estado_actual() -> tuple[dict, list[dict], str, list[dict]]:
+    """Recorre todo el historial. Devuelve (estado, predicciones, inicio de temporada, partidos del torneo en curso)."""
     partidos = json.loads(FACT_PARTIDO.read_text(encoding="utf-8"))
     desde_temporada = min(m["fecha"] for m in partidos)
     stats = json.loads(FACT_STATS.read_text(encoding="utf-8")) if FACT_STATS.exists() else []
@@ -513,6 +513,12 @@ def build(hoy: date | None = None) -> Path:
         puntos.update(_puntos_por_equipo(stats_hist))
 
     estado, predicciones = calcular(partidos, puntos, desde_validacion=desde_temporada)
+    return estado, predicciones, desde_temporada, en_curso
+
+
+def build(hoy: date | None = None) -> Path:
+    hoy = hoy or date.today()
+    estado, predicciones, desde_temporada, en_curso = estado_actual()
     sexos = _sexo_por_jugador()
     rows = filas_jugadores(estado, sexos, hoy)
     parejas = filas_parejas(estado, sexos, hoy)

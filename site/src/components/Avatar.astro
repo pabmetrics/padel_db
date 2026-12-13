@@ -1,0 +1,9 @@
+---
+// Avatar de diseño propio (sin fotos): iniciales sobre la «pista», con bandera.
+import { iniciales, bandera } from '../lib/score.js';
+const { nombre, iso, grande = false } = Astro.props;
+---
+<span class:list={['avatar', { grande }]} aria-hidden="true">
+  <span class="avatar-ini">{iniciales(nombre)}</span>
+  {iso && <span class="avatar-bandera">{bandera(iso)}</span>}
+</span>

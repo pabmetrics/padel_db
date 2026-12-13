@@ -1,0 +1,140 @@
+---
+// «Gánale al modelo»: juego sin dinero. Partidos de /porra/actual.json (transform/build_porra.py),
+// votos y clasificación en /api/porra (worker/porra.js). Todo se carga en el navegador.
+import Base from '../layouts/Base.astro';
+---
+<Base titulo="Gánale al modelo" descripcion="Elige quién gana cada partido del torneo y compite contra el PadelDB Score. Un juego entre aficionados: sin apuestas ni dinero.">
+  <section class="portada">
+    <div class="pildora">Juego · sin apuestas ni dinero</div>
+    <h1>Gánale al modelo</h1>
+    <p class="subtitulo">Elige quién gana cada partido del torneo. El PadelDB Score también elige. Al final, ¿quién acierta más: la afición o el modelo?</p>
+  </section>
+
+  <div id="porra-vacia" class="aviso" hidden>La temporada 2026 ha terminado. El juego arranca con el primer torneo de 2027: vuelve cuando salga el cuadro.</div>
+
+  <div id="porra" hidden>
+    <h2 id="porra-torneo"></h2>
+    <div class="marcador">
+      <div class="marcador-lado"><div class="valor" id="m-aficion">—</div><div class="etiqueta">Afición<br /><span id="m-aficion-det"></span></div></div>
+      <div class="marcador-vs">vs</div>
+      <div class="marcador-lado"><div class="valor" id="m-modelo">—</div><div class="etiqueta">Modelo<br /><span id="m-modelo-det"></span></div></div>
+    </div>
+
+    <div class="porra-alias">
+      <label for="alias">Tu alias en la clasificación</label>
+      <div class="porra-alias-fila">
+        <input id="alias" maxlength="20" placeholder="Ej.: BandejaMágica" autocomplete="nickname" />
+        <button class="boton" type="button" id="guardar">Guardar mis votos</button>
+      </div>
+      <p class="leyenda" id="estado-guardado">Sin cuenta ni correo: tus votos se guardan en este navegador con un alias público.</p>
+    </div>
+
+    <div id="partidos"></div>
+
+    <h2>Clasificación</h2>
+    <p>Aciertos en los partidos ya jugados que has votado. «vs modelo»: tus aciertos menos los del modelo en esos mismos partidos.</p>
+    <div class="tabla-wrap"><table>
+      <thead><tr><th class="num">#</th><th>Alias</th><th class="num">Aciertos</th><th class="num">Votados</th><th class="num">vs modelo</th></tr></thead>
+      <tbody id="clasificacion"><tr><td colspan="5">Todavía no hay partidos terminados.</td></tr></tbody>
+    </table></div>
+  </div>
+
+  <div class="aviso">Es un juego entre aficionados: no hay dinero, premios ni apuestas, y PadelDB no las promueve. La probabilidad del modelo se fija antes de cada partido y no se toca. <a href="/como-funciona/">Cómo funciona el modelo</a>.</div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+    let uid = localStorage.getItem('porra_uid');
+    if (!uid) { uid = crypto.randomUUID(); localStorage.setItem('porra_uid', uid); }
+    $('alias').value = localStorage.getItem('porra_alias') || '';
+    let datos, votos = {}, guardados = {}, clasif = null;
+
+    const abierto = (p) => p.prob_modelo != null && p.cierre && Date.parse(p.cierre) > Date.now();
+    const pct = (x) => Math.round(100 * x);
+    const fechaTxt = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+
+    function pintarMarcador() {
+      const m = clasif?.modelo ?? datos.modelo, a = clasif?.aficion;
+      $('m-modelo').textContent = m.partidos ? `${pct(m.aciertos / m.partidos)} %` : '—';
+      $('m-modelo-det').textContent = `${m.aciertos} de ${m.partidos} partidos`;
+      $('m-aficion').textContent = a?.votos ? `${pct(a.aciertos / a.votos)} %` : '—';
+      $('m-aficion-det').textContent = a ? `${clasif.participantes} participantes` : '';
+    }
+
+    function pintarPartidos() {
+      const caja = $('partidos'); caja.replaceChildren();
+      let fecha = null;
+      for (const p of datos.partidos.filter((p) => p.prob_modelo != null)) {
+        if (p.fecha !== fecha) { fecha = p.fecha; { const t = fechaTxt(fecha); caja.append(el('h3', 'porra-dia', t[0].toUpperCase() + t.slice(1))); }; }
+        const ab = abierto(p), mio = votos[p.id];
+        const card = el('div', 'porra-partido' + (ab ? '' : ' cerrado'));
+        card.append(el('div', 'duelo-etiqueta', `${p.categoria} · ${p.ronda}` + (ab ? ` · se cierra ${new Date(p.cierre).toLocaleString('es-ES', { weekday: 'short', hour: '2-digit', minute: '2-digit' })}` : p.ganador ? '' : ' · cerrado')));
+        const fila = el('div', 'porra-opciones');
+        [1, 2].forEach((n) => {
+          const b = el('button', 'porra-opcion' + (mio === n ? ' elegida' : '') + (p.ganador === n && !p.anulado ? ' ganadora' : ''));
+          b.type = 'button'; b.disabled = !ab;
+          b.append(el('span', 'porra-pareja', p[`pareja_${n}`]));
+          const prob = n === 1 ? p.prob_modelo : 1 - p.prob_modelo;
+          b.append(el('span', 'porra-modelo', `Modelo ${n === 1 ? pct(prob) : 100 - pct(p.prob_modelo)} %` + ((prob >= 0.5) ? ' · su elección' : '')));
+          const af = clasif?.por_partido?.[p.id];
+          if (af && af[0] + af[1]) b.append(el('span', 'porra-modelo', `Afición ${pct(af[n - 1] / (af[0] + af[1]))} %`));
+          if (p.ganador === n && !p.anulado) b.append(el('span', 'porra-resultado', mio ? (mio === n ? '✓ Acertaste' : '✗ Fallaste') : 'Ganó'));
+          b.addEventListener('click', () => { votos[p.id] = votos[p.id] === n ? 0 : n; if (!votos[p.id]) delete votos[p.id]; pintarPartidos(); marcarPendiente(); });
+          fila.append(b);
+        });
+        if (p.anulado) card.append(el('p', 'leyenda', 'Retirada: no cuenta.'));
+        card.append(fila); caja.append(card);
+      }
+    }
+
+    function marcarPendiente() {
+      const cambios = JSON.stringify(votos) !== JSON.stringify(guardados);
+      $('estado-guardado').textContent = cambios ? 'Tienes cambios sin guardar.' : 'Votos guardados.';
+    }
+
+    function pintarClasificacion() {
+      const t = $('clasificacion'); if (!clasif?.ranking?.length) return;
+      t.replaceChildren();
+      const yo = localStorage.getItem('porra_alias');
+      for (const f of clasif.ranking) {
+        const tr = el('tr', f.alias === yo ? 'yo' : '');
+        tr.append(el('td', 'num', f.puesto), el('td', '', f.alias), el('td', 'num', f.aciertos), el('td', 'num', f.votados),
+          el('td', 'num ' + (f.diferencia > 0 ? 'sube' : f.diferencia < 0 ? 'baja' : ''), f.diferencia > 0 ? `+${f.diferencia}` : String(f.diferencia)));
+        t.append(tr);
+      }
+    }
+
+    $('guardar').addEventListener('click', async () => {
+      const alias = $('alias').value.trim();
+      const envio = {};
+      for (const p of datos.partidos) if (abierto(p) && (votos[p.id] || guardados[p.id])) envio[p.id] = votos[p.id] || 0;
+      $('estado-guardado').textContent = 'Guardando…';
+      try {
+        const r = await fetch('/api/porra', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ uid, alias, votos: envio }) });
+        const j = await r.json();
+        if (!r.ok) { $('estado-guardado').textContent = j.error || 'No se pudo guardar.'; return; }
+        localStorage.setItem('porra_alias', j.alias);
+        votos = { ...j.votos }; guardados = { ...j.votos };
+        pintarPartidos(); marcarPendiente();
+      } catch { $('estado-guardado').textContent = 'No se pudo guardar. Prueba otra vez.'; }
+    });
+
+    (async () => {
+      const r = await fetch('/porra/actual.json', { cache: 'no-store' }).catch(() => null);
+      if (!r?.ok) { $('porra-vacia').hidden = false; return; }
+      datos = await r.json();
+      if (datos.estado === 'terminado' && !datos.partidos.some(abierto) && Date.now() - Date.parse(datos.actualizado) > 7 * 864e5) { $('porra-vacia').hidden = false; return; }
+      $('porra').hidden = false;
+      $('porra-torneo').textContent = datos.nombre;
+      try {
+        const [mios, cl] = await Promise.all([
+          fetch(`/api/porra?uid=${uid}`).then((x) => (x.ok ? x.json() : null)),
+          fetch('/api/porra/clasificacion').then((x) => (x.ok ? x.json() : null)),
+        ]);
+        if (mios) { votos = { ...mios.votos }; guardados = { ...mios.votos }; if (mios.alias && !$('alias').value) $('alias').value = mios.alias; }
+        clasif = cl;
+      } catch {}
+      pintarMarcador(); pintarPartidos(); pintarClasificacion();
+    })();
+  </script>
+</Base>

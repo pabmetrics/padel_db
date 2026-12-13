@@ -1,0 +1,8 @@
+---
+import { ICONOS, MEDALLA } from '../lib/score.js';
+const { clave, titulo, puesto, valor_txt } = Astro.props;
+---
+<span class:list={['insignia', MEDALLA[puesto]]} title={`${titulo}: ${puesto}.º de su circuito (${valor_txt})`}>
+  <span class="insignia-icono" aria-hidden="true">{ICONOS[clave]}</span>
+  <span><strong>{titulo}</strong> <span class="insignia-puesto">{puesto}.º</span><br /><span class="insignia-valor">{valor_txt}</span></span>
+</span>

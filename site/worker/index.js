@@ -1,11 +1,13 @@
 // Punto de entrada del Worker padel-db (Cloudflare Workers con assets
 // estáticos, ver wrangler.jsonc). La web es dist/ tal cual; el único código
-// que corre en el borde es /api/adhoc.
+// que corre en el borde es /api/adhoc y /api/porra («Gánale al modelo», worker/porra.js).
 import { atenderGet, atenderPost } from './adhoc.js';
+import { atenderPorra } from './porra.js';
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
+    if (pathname === '/api/porra' || pathname.startsWith('/api/porra/')) return atenderPorra(request, env, ctx);
     if (pathname === '/api/adhoc' || pathname === '/api/adhoc/') {
       if (request.method === 'POST') return atenderPost(request, env);
       if (request.method === 'GET') return atenderGet(request, env);

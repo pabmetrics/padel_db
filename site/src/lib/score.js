@@ -87,3 +87,44 @@ export function pcts(p) {
   const a = Math.round(100 * p);
   return [a, 100 - a];
 }
+
+// Fichas de jugador e insignias (transform/build_gold_padeldb_fichas.py).
+export const ICONOS = {
+  numero_uno: '👑', en_llamas: '🔥', rey_saque: '🎯', ladron: '🥷', remontador: '🔄',
+  hielo: '🧊', racha: '⚡', maratoniano: '🏃', expres: '⏱️',
+};
+export const MEDALLA = { 1: 'oro', 2: 'plata', 3: 'bronce' };
+
+export function slug(nombre) {
+  return nombre.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+export function fichas() {
+  const oficial = new Map(leer('ranking_semana').map((r) => [r.jugador_id, r.posicion]));
+  return leer('padeldb_fichas').map((r) => ({ ...r, slug: slug(r.jugador_nombre), puesto_oficial: oficial.get(r.jugador_id) ?? null }));
+}
+
+export function catalogoInsignias() {
+  const f = path.join(DIR, 'padeldb_insignias.json');
+  return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : [];
+}
+
+// Podio de una insignia en un circuito: [{ puesto, valor_txt, ficha }]
+export function podio(todas, clave, sexo) {
+  const out = [];
+  for (const f of todas) {
+    if (f.sexo !== sexo) continue;
+    for (const i of f.insignias) if (i.clave === clave) out.push({ ...i, ficha: f });
+  }
+  return out.sort((a, b) => a.puesto - b.puesto || a.ficha.puesto_score - b.ficha.puesto_score);
+}
+
+export function bandera(iso) {
+  if (!iso || iso.length !== 2) return '';
+  return String.fromCodePoint(...[...iso.toUpperCase()].map((c) => 0x1f1a5 + c.charCodeAt(0)));
+}
+
+export function iniciales(nombre) {
+  const p = nombre.split(' ').filter(Boolean);
+  return ((p[0]?.[0] ?? '') + (p[1]?.[0] ?? '')).toUpperCase();
+}

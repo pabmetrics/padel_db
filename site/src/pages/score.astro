@@ -3,11 +3,12 @@ import Base from '../layouts/Base.astro';
 import Tabla from '../components/Tabla.astro';
 import { fechaDe, fechaLarga, num, delta } from '../lib/datos.js';
 import { SEXOS, topJugadores, parejasActivas } from '../lib/score.js';
+import { slug } from '../lib/score.js';
 
 const fecha = fechaDe('padeldb_score');
 const cols = [
   { k: 'puesto_score', etiqueta: '#', num: true },
-  { k: 'jugador_nombre', etiqueta: 'Jugador' },
+  { k: 'jugador_nombre', etiqueta: 'Jugador', enlace: (r) => `/jugadores/${slug(r.jugador_nombre)}/` },
   { k: 'score', etiqueta: 'Score', num: true, f: (x) => num(x) },
   { k: 'puesto_oficial', etiqueta: 'Oficial', num: true, f: (x) => (x ? `${x}.º` : '—') },
   { k: 'momentum', etiqueta: 'Momentum', num: true, f: (x) => delta(x, 0), clase: (x) => (x > 0 ? 'sube' : x < 0 ? 'baja' : '') },

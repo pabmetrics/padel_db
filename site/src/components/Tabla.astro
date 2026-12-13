@@ -1,5 +1,5 @@
 ---
-// Tabla de datos. `columnas`: [{ k, etiqueta, num?: boolean, f?: (valor, fila) => string, clase?: (valor, fila) => string }]
+// Tabla de datos. `columnas`: [{ k, etiqueta, num?: boolean, f?: (valor, fila) => string, enlace?: (fila) => url, clase?: (valor, fila) => string }]
 const { titulo, columnas, filas, pie } = Astro.props;
 ---
 <div class="tabla-wrap">
@@ -12,7 +12,7 @@ const { titulo, columnas, filas, pie } = Astro.props;
       {filas.map((fila) => (
         <tr>
           {columnas.map((c) => (
-            <td class:list={[{ num: c.num }, c.clase?.(fila[c.k], fila)]}>{c.f ? c.f(fila[c.k], fila) : fila[c.k]}</td>
+            <td class:list={[{ num: c.num }, c.clase?.(fila[c.k], fila)]}>{c.enlace ? <a href={c.enlace(fila)}>{c.f ? c.f(fila[c.k], fila) : fila[c.k]}</a> : c.f ? c.f(fila[c.k], fila) : fila[c.k]}</td>
           ))}
         </tr>
       ))}

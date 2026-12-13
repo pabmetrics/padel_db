@@ -5,6 +5,7 @@ import Tabla from '../components/Tabla.astro';
 import Duelo from '../components/Duelo.astro';
 import { fechaDe, fechaLarga, num, delta } from '../lib/datos.js';
 import { SEXOS, topJugadores, parejasActivas, duelo, validacion } from '../lib/score.js';
+import { slug } from '../lib/score.js';
 
 const fecha = fechaDe('padeldb_score');
 const v = validacion();
@@ -16,7 +17,7 @@ const ganaRanking = u && u.acierto_score_con_semilla_pct > u.acierto_semilla_pct
 
 const cols = [
   { k: 'puesto_score', etiqueta: '#', num: true },
-  { k: 'jugador_nombre', etiqueta: 'Jugador' },
+  { k: 'jugador_nombre', etiqueta: 'Jugador', enlace: (r) => `/jugadores/${slug(r.jugador_nombre)}/` },
   { k: 'score', etiqueta: 'Score', num: true, f: (x) => num(x) },
   { k: 'puesto_oficial', etiqueta: 'Oficial', num: true, f: (x) => (x ? `${x}.º` : '—') },
 ];

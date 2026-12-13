@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Avatar from '../components/Avatar.astro';
+import { fechaDe, fechaLarga } from '../lib/datos.js';
+import { SEXOS, ICONOS, MEDALLA, fichas, catalogoInsignias, podio } from '../lib/score.js';
+
+const todas = fichas();
+const cat = catalogoInsignias();
+const fecha = fechaDe('padeldb_fichas');
+const MAX = 5;  // con empates el podio puede alargarse: se muestran 5 y «y N más»
+---
+<Base titulo="Insignias" descripcion="Reyes del saque, ladrones de saques, remontadas, corazones de hielo y más: los rankings de la temporada del pádel profesional.">
+  <section class="portada">
+    <div class="pildora">Temporada {fecha?.slice(0, 4)} · datos a {fechaLarga(fecha)}</div>
+    <h1>Insignias</h1>
+    <p class="subtitulo">Los tres primeros de cada circuito en lo que no sale en el ranking: quién gana más puntos al saque, quién remonta, quién no tiembla en el tercer set o quién juega los partidos más largos.</p>
+    <p>Las estadísticas de pista son de la pareja (la fuente no las da por jugador): cada jugador suma las de su pareja en cada partido. Para entrar hace falta un mínimo de partidos.</p>
+  </section>
+
+  {cat.map((ins) => (
+    <section class="bloque-insignia">
+      <h2><span aria-hidden="true">{ICONOS[ins.clave]}</span> {ins.titulo}</h2>
+      <p>{ins.desc}.</p>
+      <div class="dos-columnas">
+        {SEXOS.map(([s, _, nombre]) => {
+          const p = podio(todas, ins.clave, s);
+          return (
+            <div class="podio">
+              <div class="duelo-etiqueta">{nombre}</div>
+              <ol>
+                {p.slice(0, MAX).map((x) => (
+                  <li class={MEDALLA[x.puesto]}>
+                    <span class="podio-puesto">{x.puesto}.º</span>
+                    <Avatar nombre={x.ficha.jugador_nombre} iso={x.ficha.nacionalidad} />
+                    <a href={`/jugadores/${x.ficha.slug}/`}>{x.ficha.jugador_nombre}</a>
+                    <span class="podio-valor">{x.valor_txt}</span>
+                  </li>
+                ))}
+              </ol>
+              {p.length > MAX && <p class="leyenda">Y {p.length - MAX} más empatados.</p>}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  ))}
+</Base>

@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import Avatar from '../../components/Avatar.astro';
+import Insignia from '../../components/Insignia.astro';
+import { fechaDe, fechaLarga, num, delta } from '../../lib/datos.js';
+import { fichas, parejasActivas } from '../../lib/score.js';
+
+export function getStaticPaths() {
+  return fichas().map((f) => ({ params: { slug: f.slug }, props: { f } }));
+}
+const { f } = Astro.props;
+const fecha = fechaDe('padeldb_fichas');
+const circuito = f.sexo === 'M' ? 'masculino' : 'femenino';
+const lado = { drive: 'Drive', backhand: 'Revés' }[f.lado_pista] ?? null;
+const pareja = parejasActivas(f.sexo).find((p) => p.jugador_1_id === f.jugador_id || p.jugador_2_id === f.jugador_id);
+const otro = pareja && (pareja.jugador_1_id === f.jugador_id ? pareja.jugador_2_id : pareja.jugador_1_id);
+const companero = otro && fichas().find((x) => x.jugador_id === otro);
+const pct = (x) => (x == null ? '—' : `${num(x, 1)} %`);
+const stats = f.partidos_temporada ? [
+  ['Partidos', num(f.partidos_temporada)],
+  ['Victorias', `${num(f.victorias_temporada)} (${num((100 * f.victorias_temporada) / f.partidos_temporada, 0)} %)`],
+  ['Puntos ganados al saque', pct(f.pct_saque)],
+  ['Puntos ganados al resto', pct(f.pct_resto)],
+  ['Remontadas', num(f.remontadas)],
+  ['Terceros sets ganados', f.terceros ? `${num(Math.round((f.pct_terceros * f.terceros) / 100))} de ${num(f.terceros)}` : '—'],
+  ['Minutos por partido', f.minutos_medios ? num(f.minutos_medios, 0) : '—'],
+  ['Racha máxima de puntos', f.racha_max ?? '—'],
+] : [];
+---
+<Base titulo={f.jugador_nombre} descripcion={`${f.jugador_nombre}: PadelDB Score, insignias y estadísticas de la temporada.`}>
+  <section class="ficha-cabecera">
+    <Avatar nombre={f.jugador_nombre} iso={f.nacionalidad} grande />
+    <div>
+      <div class="pildora">Circuito {circuito}{lado && ` · ${lado}`}</div>
+      <h1>{f.jugador_nombre}</h1>
+      {companero && <p class="subtitulo">Juega con <a href={`/jugadores/${companero.slug}/`}>{companero.jugador_nombre}</a> · Score de pareja {num(pareja.score_pareja)}</p>}
+    </div>
+  </section>
+
+  <div class="cifras">
+    <div class="cifra"><div class="valor">{num(f.score)}</div><div class="etiqueta">PadelDB Score · {f.puesto_score}.º del circuito</div></div>
+    <div class="cifra"><div class="valor">{f.puesto_oficial ? `${f.puesto_oficial}.º` : '—'}</div><div class="etiqueta">en el ranking oficial</div></div>
+    <div class="cifra"><div class="valor">{f.momentum != null ? delta(f.momentum, 0) : '—'}</div><div class="etiqueta">Momentum (últimos 10 partidos)</div></div>
+  </div>
+
+  <h2>Insignias</h2>
+  {f.insignias.length ? (
+    <div class="insignias">{f.insignias.map((i) => <Insignia {...i} />)}</div>
+  ) : <p>Todavía sin insignias esta temporada. <a href="/insignias/">Quién las tiene</a>.</p>}
+
+  {stats.length > 0 && (
+    <>
+      <h2>Temporada {fecha?.slice(0, 4)}</h2>
+      <dl class="ficha-stats">{stats.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <p class="leyenda">Las estadísticas de pista son las de su pareja en cada partido: la fuente no las da por jugador. Si ha cambiado de compañero, suma las de todos. Datos a {fechaLarga(fecha)}.</p>
+    </>
+  )}
+  <p><a href="/simulador/">Ponle a jugar con quien quieras en el simulador</a> · <a href="/score/">PadelDB Score completo</a></p>
+</Base>
