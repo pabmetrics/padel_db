@@ -224,3 +224,17 @@ td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-
 .porra-modelo { font-family: var(--font-mono); font-size: 0.78rem; color: var(--texto-suave); }
 .porra-resultado { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; }
 tr.yo td { background: color-mix(in srgb, var(--cristal) 14%, transparent); }
+
+/* Fantasy PadelDB */
+.fan-bloque { margin-bottom: 1.4rem; }
+.fan-caja { background: var(--superficie); border: 1px solid var(--linea); padding: 12px 14px; }
+.fan-caja h3 { margin: 0 0 8px; font-size: 1rem; }
+.fan-caja label { display: block; font-weight: 600; margin-bottom: 6px; }
+.fan-jugador { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--linea); }
+.fan-jugador .boton { grid-column: 2; grid-row: 1 / span 3; padding: 6px 10px; font-size: 0.85rem; }
+.fan-nombre { font-weight: 600; }
+.fan-precio { font-family: var(--font-mono); font-size: 0.85rem; }
+.fan-meta { font-family: var(--font-mono); font-size: 0.75rem; color: var(--texto-suave); }
+.fan-alin { display: grid !important; grid-template-columns: auto 1fr auto auto; gap: 8px; align-items: center; font-weight: 400 !important; padding: 6px 0; border-top: 1px solid var(--linea); }
+tr.modelo td { font-style: italic; color: var(--texto-suave); }
+#saldo, #valor-plantilla { white-space: nowrap; }

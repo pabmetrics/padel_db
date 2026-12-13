@@ -1,0 +1,235 @@
+---
+// Fantasy PadelDB (docs/fantasy.md). Datos: /fantasy/*.json (transform/build_fantasy.py); cuenta,
+// plantilla y alineaciones: /api/fantasy (worker/fantasy.js). Todo se pinta en el navegador.
+import Base from '../layouts/Base.astro';
+---
+<Base titulo="Fantasy PadelDB" descripcion="Ficha jugadores del circuito profesional con 40 M, alinéalos en cada torneo y suma puntos con lo que hacen en la pista. Precios que salen del PadelDB Score. Gratis y sin apuestas.">
+  <section class="portada">
+    <div class="pildora">Juego gratis · sin apuestas ni dinero real</div>
+    <h1>Fantasy PadelDB</h1>
+    <p class="subtitulo">Empiezas con 40 M. Ficha en el mercado, alinea 4 por circuito en cada torneo y suma puntos con lo que hacen en la pista. Los precios salen del PadelDB Score: suben y bajan con el nivel de cada uno.</p>
+  </section>
+
+  <div id="aviso-cerrado" class="aviso" hidden>El fantasy abre antes del primer torneo de 2027. Mientras, puedes ver cómo está el mercado.</div>
+
+  <section id="cuenta" class="fan-bloque" hidden>
+    <h2>Entra en el juego</h2>
+    <div class="dos-columnas">
+      <div class="fan-caja">
+        <h3>Nuevo equipo</h3>
+        <label for="nuevo-alias">Tu alias público</label>
+        <div class="porra-alias-fila"><input id="nuevo-alias" maxlength="20" placeholder="Ej.: BandejaMágica" /><button class="boton" id="registrar" type="button">Crear equipo</button></div>
+      </div>
+      <div class="fan-caja">
+        <h3>Ya tengo equipo</h3>
+        <label for="codigo">Tu código de acceso</label>
+        <div class="porra-alias-fila"><input id="codigo" placeholder="XXXX-XXXX-XXXX" autocomplete="off" /><button class="boton secundario" id="entrar" type="button">Entrar</button></div>
+      </div>
+    </div>
+    <p class="leyenda" id="msg-cuenta">Sin correo ni contraseña: te damos un código para entrar desde cualquier móvil.</p>
+  </section>
+
+  <div id="codigo-nuevo" class="aviso atencion" hidden></div>
+
+  <section id="panel" hidden>
+    <div class="marcador">
+      <div class="marcador-lado"><div class="valor" id="saldo">—</div><div class="etiqueta">Saldo</div></div>
+      <div class="marcador-vs" id="alias"></div>
+      <div class="marcador-lado"><div class="valor" id="valor-plantilla">—</div><div class="etiqueta">Valor de tu plantilla</div></div>
+    </div>
+    <p class="leyenda" id="aviso-saldo"></p>
+
+    <h2 id="titulo-jornada">Próximo torneo</h2>
+    <p id="info-jornada" class="leyenda"></p>
+    <div class="dos-columnas" id="alineacion"></div>
+    <div class="botones"><button class="boton" id="guardar-alineacion" type="button">Guardar alineación</button> <span class="leyenda" id="msg-alineacion"></span></div>
+
+    <h2>Tu plantilla</h2>
+    <div class="dos-columnas" id="plantilla"></div>
+  </section>
+
+  <h2>Mercado de hoy</h2>
+  <p class="leyenda" id="info-mercado">Cada día salen 8 jugadores por circuito. Precio en millones (M); ▲▼ cambio desde ayer.</p>
+  <div class="dos-columnas" id="mercado"></div>
+  <p class="leyenda" id="msg-mercado"></p>
+
+  <h2>Clasificación</h2>
+  <div id="clasificacion"><p class="leyenda">Aparecerá cuando termine la primera jornada.</p></div>
+
+  <h2>Cómo se juega</h2>
+  <ul>
+    <li><strong>Empiezas con 40 M</strong> y sin jugadores. Cada día salen 8 por circuito al mercado: fichas al precio del día y vendes cuando quieras al precio del día.</li>
+    <li>Hasta <strong>6 por circuito</strong> en la plantilla. Antes de cada torneo alineas <strong>4 por circuito</strong> y un <strong>capitán</strong>, que puntúa x1,5. Se cierra al empezar el primer partido del cuadro.</li>
+    <li><strong>Solo puntúas si empiezas el torneo con saldo positivo.</strong> Puedes bajar hasta −10 M fichando, pero esa jornada no cuenta.</li>
+    <li><strong>Puntos</strong> (de la pareja, iguales para los dos): por cada partido ganado, 1 en 1/32, 2 en 1/16, 4 en octavos, 6 en cuartos, 9 en semifinal y 13 en la final (campeón desde 1/32: 35). P1 x1,25; Major y Finals x1,5.</li>
+    <li><strong>Extras</strong>: ganar siendo menos favorito según el modelo suma 10 × (0,5 − su probabilidad) (con un 20 %, +3). Ganar tras perder el primer set, +3.</li>
+    <li><strong>Precios</strong>: salen del PadelDB Score y cambian cada día con él. Están calibrados para que cada millón rinda parecido en todos los precios: ni los caros ni los baratos son un chollo fijo.</li>
+    <li><strong>El Modelo PadelDB</strong> también juega: ficha antes de cada torneo, con 40 M, el equipo con más puntos esperados según el Score. ¿Le ganas?</li>
+  </ul>
+  <div class="aviso">Juego gratuito entre aficionados: no hay dinero, premios ni apuestas. Los datos de los partidos son de Premier Padel; los precios y el modelo, elaboración propia. <a href="/como-funciona/">Cómo funciona el PadelDB Score</a>.</div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+    const M = (x) => `${(Math.round(x * 10) / 10).toLocaleString('es-ES')} M`;
+    const CIR = { M: 'Masculino', F: 'Femenino' };
+    let precios, mercado, jornadas, yo = null, abierto = true;
+    let codigo = localStorage.getItem('fantasy_codigo');
+
+    async function api(ruta, cuerpo) {
+      const r = await fetch('/api/fantasy/' + ruta, {
+        method: cuerpo ? 'POST' : 'GET',
+        headers: { 'content-type': 'application/json', ...(codigo ? { 'x-codigo': codigo } : {}) },
+        body: cuerpo ? JSON.stringify(cuerpo) : undefined,
+      });
+      const j = await r.json().catch(() => ({}));
+      if (r.status === 503) abierto = false;
+      if (!r.ok) throw new Error(j.error || 'Algo ha fallado');
+      return j;
+    }
+
+    const proxima = () => (jornadas || []).find((j) => j.cierre && Date.parse(j.cierre) > Date.now());
+    const jugador = (id) => precios.jugadores[id] || { a: id, n: id, p: 0, pa: 0, s: 0, m: 0, x: '?' };
+    function flecha(j) { const d = j.p - j.pa; return d > 0 ? ` ▲${M(d)}` : d < 0 ? ` ▼${M(-d)}` : ''; }
+
+    function tarjeta(id, boton) {
+      const j = jugador(id);
+      const f = el('div', 'fan-jugador');
+      const a = el('a', 'fan-nombre', j.n); a.href = `/jugadores/${j.n.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}/`;
+      f.append(a, el('span', 'fan-precio', M(j.p) + flecha(j)), el('span', 'fan-meta', `Score ${j.s.toLocaleString('es-ES')} · Momentum ${j.m > 0 ? '+' : ''}${j.m}`));
+      if (boton) f.append(boton);
+      return f;
+    }
+
+    function pintarMercado() {
+      const caja = $('mercado'); caja.replaceChildren();
+      $('info-mercado').textContent = `Mercado del ${new Date(mercado.fecha + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })}: 8 jugadores por circuito. Precio en millones (M); ▲▼ cambio desde ayer.`;
+      for (const x of ['M', 'F']) {
+        const col = el('div', 'fan-caja'); col.append(el('h3', '', CIR[x]));
+        for (const id of mercado[x] || []) {
+          let b = null;
+          if (yo) {
+            const tengo = yo.plantilla.some((p) => p.jugador === id);
+            b = el('button', 'boton', tengo ? 'En tu plantilla' : 'Fichar'); b.type = 'button'; b.disabled = tengo;
+            b.addEventListener('click', () => operar('comprar', id, $('msg-mercado')));
+          }
+          col.append(tarjeta(id, b));
+        }
+        caja.append(col);
+      }
+    }
+
+    async function operar(ruta, id, msg) {
+      msg.textContent = '…';
+      try {
+        const r = await api(ruta, { jugador: id });
+        yo.saldo = r.saldo; yo.plantilla = r.plantilla;
+        if (ruta === 'vender') yo = await api('yo');
+        msg.textContent = ruta === 'comprar' ? `Fichado: ${jugador(id).n}` : `Vendido: ${jugador(id).n}`;
+        pintarTodo();
+      } catch (e) { msg.textContent = e.message; }
+    }
+
+    function pintarPanel() {
+      $('panel').hidden = false; $('cuenta').hidden = true;
+      $('alias').textContent = yo.alias;
+      $('saldo').textContent = M(yo.saldo);
+      $('valor-plantilla').textContent = M(yo.plantilla.reduce((s, p) => s + jugador(p.jugador).p, 0));
+      $('aviso-saldo').textContent = yo.saldo < 0 ? '⚠ Saldo negativo: si empieza el torneo así, esa jornada no puntúas. Vende a alguien.' : '';
+      // Plantilla
+      const caja = $('plantilla'); caja.replaceChildren();
+      for (const x of ['M', 'F']) {
+        const col = el('div', 'fan-caja'); col.append(el('h3', '', `${CIR[x]} (${yo.plantilla.filter((p) => p.circuito === x).length}/6)`));
+        for (const p of yo.plantilla.filter((p) => p.circuito === x)) {
+          const b = el('button', 'boton secundario', `Vender por ${M(jugador(p.jugador).p)}`); b.type = 'button';
+          b.addEventListener('click', () => { if (confirm(`¿Vender a ${jugador(p.jugador).n} por ${M(jugador(p.jugador).p)}?`)) operar('vender', p.jugador, $('msg-alineacion')); });
+          const t = tarjeta(p.jugador, b);
+          t.append(el('span', 'fan-meta', `Fichado por ${M(p.precio_compra)}`));
+          col.append(t);
+        }
+        if (!yo.plantilla.some((p) => p.circuito === x)) col.append(el('p', 'leyenda', 'Todavía nadie. Ficha en el mercado.'));
+        caja.append(col);
+      }
+      pintarAlineacion();
+    }
+
+    function pintarAlineacion() {
+      const j = proxima(); const caja = $('alineacion'); caja.replaceChildren();
+      if (!j) { $('titulo-jornada').textContent = 'Próximo torneo'; $('info-jornada').textContent = 'Todavía no hay torneo en el calendario. Ve montando la plantilla.'; $('guardar-alineacion').hidden = true; return; }
+      $('guardar-alineacion').hidden = false;
+      $('titulo-jornada').textContent = j.nombre;
+      $('info-jornada').textContent = `Alineación hasta el ${new Date(j.cierre).toLocaleString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}. Marca 4 por circuito y la ⭐ del capitán.`;
+      for (const x of ['M', 'F']) {
+        const actual = yo.alineaciones.find((a) => a.torneo === j.torneo && a.circuito === x) || { jugadores: [], capitan: null };
+        const col = el('div', 'fan-caja'); col.dataset.circuito = x; col.append(el('h3', '', CIR[x]));
+        for (const p of yo.plantilla.filter((p) => p.circuito === x)) {
+          const fila = el('label', 'fan-alin');
+          const c = el('input'); c.type = 'checkbox'; c.value = p.jugador; c.checked = actual.jugadores.includes(p.jugador);
+          const r = el('input'); r.type = 'radio'; r.name = `cap-${x}`; r.value = p.jugador; r.checked = actual.capitan === p.jugador; r.title = 'Capitán';
+          const juega = (j.inscritos?.[x] || []).includes(p.jugador);
+          fila.append(c, el('span', '', jugador(p.jugador).n + (j.inscritos?.[x]?.length && !juega ? ' (no juega)' : '')), r, el('span', 'fan-meta', '⭐'));
+          col.append(fila);
+        }
+        caja.append(col);
+      }
+    }
+
+    $('guardar-alineacion').addEventListener('click', async () => {
+      const j = proxima(); const msg = $('msg-alineacion');
+      try {
+        for (const col of $('alineacion').children) {
+          const x = col.dataset.circuito;
+          const jugadores = [...col.querySelectorAll('input[type=checkbox]:checked')].map((c) => c.value);
+          const capitan = col.querySelector('input[type=radio]:checked')?.value || null;
+          if (jugadores.length > 4) throw new Error(`${CIR[x]}: como mucho 4`);
+          await api('alinear', { torneo: j.torneo, circuito: x, jugadores, capitan: jugadores.includes(capitan) ? capitan : null });
+        }
+        yo = await api('yo'); msg.textContent = 'Alineación guardada.';
+      } catch (e) { msg.textContent = e.message; }
+    });
+
+    async function pintarClasificacion() {
+      try {
+        const r = await fetch('/api/fantasy/clasificacion'); if (!r.ok) return;
+        const c = await r.json(); if (!c.general?.length) return;
+        const caja = $('clasificacion'); caja.replaceChildren();
+        const tabla = (titulo, filas) => {
+          const w = el('div', 'tabla-wrap'); const t = el('table'); t.append(el('caption', '', titulo));
+          const h = el('tr'); ['#', 'Equipo', 'Puntos'].forEach((x, i) => h.append(el('th', i !== 1 ? 'num' : '', x))); t.append(h);
+          for (const f of filas) { const tr = el('tr', (f.modelo ? 'modelo' : '') + (yo && f.alias === yo.alias ? ' yo' : '')); tr.append(el('td', 'num', f.puesto), el('td', '', f.alias + (f.valida === false ? ' (saldo negativo)' : '')), el('td', 'num', f.puntos.toLocaleString('es-ES'))); t.append(tr); }
+          w.append(t); return w;
+        };
+        caja.append(tabla('General', c.general));
+        if (c.jornadas[0]) caja.append(tabla(`Última jornada: ${c.jornadas[0].nombre}`, c.jornadas[0].ranking));
+      } catch {}
+    }
+
+    function pintarTodo() { pintarMercado(); if (yo) pintarPanel(); }
+
+    $('registrar').addEventListener('click', async () => {
+      try {
+        const r = await api('registro', { alias: $('nuevo-alias').value });
+        codigo = r.codigo; localStorage.setItem('fantasy_codigo', codigo);
+        const a = $('codigo-nuevo'); a.hidden = false;
+        a.textContent = `Tu código de acceso es ${r.codigo}. Guárdalo (captura de pantalla vale): es la única forma de entrar desde otro móvil y no se puede recuperar.`;
+        yo = await api('yo'); pintarTodo();
+      } catch (e) { $('msg-cuenta').textContent = e.message; }
+    });
+    $('entrar').addEventListener('click', async () => {
+      try {
+        codigo = $('codigo').value.trim().toUpperCase(); await api('entrar', { codigo });
+        localStorage.setItem('fantasy_codigo', codigo); yo = await api('yo'); pintarTodo();
+      } catch (e) { $('msg-cuenta').textContent = e.message; codigo = null; }
+    });
+
+    (async () => {
+      [precios, mercado, jornadas] = await Promise.all(['precios', 'mercado', 'jornadas'].map((n) => fetch(`/fantasy/${n}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
+      if (!precios || !mercado) { $('aviso-cerrado').hidden = false; return; }
+      jornadas = jornadas || [];
+      if (codigo) { try { yo = await api('yo'); } catch { if (abierto) { localStorage.removeItem('fantasy_codigo'); codigo = null; } } }
+      else { try { await api('yo'); } catch {} }
+      if (!abierto) $('aviso-cerrado').hidden = false; else if (!yo) $('cuenta').hidden = false;
+      pintarTodo(); pintarClasificacion();
+    })();
+  </script>
+</Base>

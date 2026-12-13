@@ -24,7 +24,7 @@ def test_tercer_puesto():
 
 def test_la_probabilidad_publicada_no_se_toca():
     ahora = datetime(2027, 2, 9, 12, tzinfo=timezone.utc)
-    nuevo = {"id": "1", "estado": "terminado", "cierre": "2027-02-09T10:00:00Z", "_ids": ["a", "b", "c", "d"],
+    nuevo = {"id": "1", "estado": "terminado", "cierre": "2027-02-09T10:00:00Z", "ids": ["a", "b", "c", "d"],
              "ganador": 1, "anulado": False, "categoria": "m"}
     out = porra.con_probabilidades([nuevo], {"1": {"prob_modelo": 0.7, "cierre": "2027-02-09T10:00:00Z"}}, ahora)
     assert out[0]["prob_modelo"] == 0.7

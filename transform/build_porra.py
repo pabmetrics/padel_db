@@ -53,15 +53,18 @@ def _cierre(m: dict) -> str | None:
     return datetime.strptime(txt, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc).isoformat().replace("+00:00", "Z")
 
 
-def _ganador(m: dict) -> tuple[int | None, bool]:
-    """(ganador, anulado). Anulado si terminó sin dos sets completos (retirada)."""
+def _ganador(m: dict) -> tuple[int | None, bool, int | None]:
+    """(ganador, anulado, remontada). Anulado si terminó sin dos sets completos (retirada).
+    `remontada` = el equipo que ganó tras perder el primer set (o None)."""
     if m.get("status") != "F" or str(m.get("winner_id")) not in ("1", "2"):
-        return None, False
+        return None, False, None
     eq = {t.get("team_no"): t for t in m.get("teams") or []}
     sets = [[(eq.get(n, {}).get("score") or {}).get(f"set{i}") for i in (1, 2, 3)] for n in (1, 2)]
     s1 = [x for x in sets[0] if isinstance(x, int)]
     s2 = [x for x in sets[1] if isinstance(x, int)]
-    return int(m["winner_id"]), not score._completo(s1, s2)
+    g = int(m["winner_id"])
+    perdio_primero = len(s1) == 3 and len(s2) == 3 and ((s1[0] < s2[0]) if g == 1 else (s2[0] < s1[0]))
+    return g, not score._completo(s1, s2), (g if perdio_primero else None)
 
 
 def partido(m: dict, cruce: CruceJugadores) -> dict[str, Any] | None:
@@ -77,7 +80,7 @@ def partido(m: dict, cruce: CruceJugadores) -> dict[str, Any] | None:
         for j in jug:
             ids.append(cruce.buscar(j.get("first_name", ""), j.get("last_name", ""), sexo))
             nombres.append(f"{j.get('first_name', '')} {j.get('last_name', '')}".strip())
-    ganador, anulado = _ganador(m)
+    ganador, anulado, remontada = _ganador(m)
     return {
         "id": str(m["match_id"]),
         "categoria": "masculino" if sexo == "M" else "femenino",
@@ -86,16 +89,17 @@ def partido(m: dict, cruce: CruceJugadores) -> dict[str, Any] | None:
         "cierre": _cierre(m),
         "pareja_1": " / ".join(apellido(x) for x in nombres[:2]),
         "pareja_2": " / ".join(apellido(x) for x in nombres[2:]),
-        "_ids": ids,
+        "ids": ids,
         "estado": "terminado" if m.get("status") == "F" else ("en_juego" if m.get("status") not in ("N", None, "") else "por_jugar"),
         "ganador": ganador,
         "anulado": anulado,
+        "remontada": remontada,
     }
 
 
 def con_probabilidades(nuevos: list[dict], anterior: dict[str, dict], ahora: datetime) -> list[dict]:
     """Conserva la probabilidad ya publicada; calcula la de los partidos nuevos que aún no han empezado."""
-    pendientes = [p for p in nuevos if p["id"] not in anterior and p["estado"] == "por_jugar" and all(p["_ids"])
+    pendientes = [p for p in nuevos if p["id"] not in anterior and p["estado"] == "por_jugar" and all(p["ids"])
                   and p["cierre"] and p["cierre"] > ahora.isoformat().replace("+00:00", "Z")]
     estado = cruces = None
     if pendientes:
@@ -106,8 +110,8 @@ def con_probabilidades(nuevos: list[dict], anterior: dict[str, dict], ahora: dat
         prev = anterior.get(p["id"], {})
         prob = prev.get("prob_modelo")
         if prob is None and p in pendientes:
-            prob = score.predecir(estado, cruces, p["_ids"][:2], p["_ids"][2:], ahora.date())["prob_equipo_1"]
-        q = {k: v for k, v in p.items() if k != "_ids"}
+            prob = score.predecir(estado, cruces, p["ids"][:2], p["ids"][2:], ahora.date())["prob_equipo_1"]
+        q = dict(p)
         q["prob_modelo"] = prob
         q["cierre"] = prev.get("cierre", p["cierre"]) if prob is not None else p["cierre"]
         out.append(q)
