@@ -140,8 +140,15 @@ def filas_de_partido(item: dict[str, Any], slug: str, cruce: CruceJugadores, sin
     equipos = {t.get("team_no"): t for t in m.get("teams") or []}
     ganador = _entero(m.get("winner_id"))
 
+    # Ranking oficial de cada jugador en el momento del partido (doubles_rank de las stats,
+    # mismo orden de equipos que `teams`): permite comparar con el ranking en todos los
+    # partidos con stats, no solo en los que tienen semilla (14/12/2026).
+    jugadores_stats = (item.get("stats") or {}).get("players") or []
+
     base_equipo: dict[int, dict[str, Any]] = {}
     for n in (1, 2):
+        rk = [_entero(p.get("doubles_rank")) for p in (jugadores_stats[n - 1] if len(jugadores_stats) >= n else [])][:2]
+        rk = [r for r in rk if r and r > 0]
         t = equipos.get(n) or {}
         jugadores = (t.get("players") or [])[:2]
         ids, nombres = [], []
@@ -160,6 +167,8 @@ def filas_de_partido(item: dict[str, Any], slug: str, cruce: CruceJugadores, sin
             "jugador_1_nombre_fuente": nombres[0] if nombres else None,
             "jugador_2_nombre_fuente": nombres[1] if len(nombres) > 1 else None,
             "semilla": _entero(t.get("seed_number")),
+            "ranking_jugadores": rk if len(rk) == 2 else None,
+            "ranking_pareja": sum(rk) / 2 if len(rk) == 2 else None,
             "juegos_por_set": juegos,
             "gana": ganador == n,
         }

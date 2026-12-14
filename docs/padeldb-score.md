@@ -90,6 +90,24 @@ temporada (gana en abril y noviembre, pierde por 3-8 de mayo a octubre) y gana
 en las últimas 8 semanas. Con más historia K=64 resultó mejor que 48 (probado
 32-128; por encima de 64 la mejora es ruido).
 
+**Contra el ranking del momento (14/12/2026).** La semilla solo existe cuando
+las dos parejas son cabezas de serie. Las stats de Premier Padel traen el
+`doubles_rank` de cada jugador en ese partido (cambia de un torneo a otro), así
+que `fact_partido_stats` guarda `ranking_pareja` (media de los dos) y
+`con_ranking_del_momento` lo cruza con los partidos de padelapi (mismas parejas,
+±1 día). Favorita = la pareja con mejor ranking medio; con empate, no cuenta.
+Gold: `partidos_con_ranking`, `acierto_score_con_ranking_pct`, `acierto_ranking_pct`.
+
+| 14/12/2026 | Partidos | Score | Ranking del momento |
+|---|---|---|---|
+| Temporada 2026 | 977 | 77,5% | 77,9% |
+| Últimas 8 semanas | 189 | 72,0% | 75,7% |
+
+Con más partidos que la semilla, el ranking va a la par del Score en la
+temporada y por delante en las últimas 8 semanas: no hay base para decir que el
+Score acierta más que el ranking. Lo que aporta el Score es la probabilidad
+(cuánto de favorita), los partidos sin ranking (FIP, qualys) y el Momentum.
+
 **Regla editorial:** no se dice que el Score «predice mejor que el ranking»
 salvo que lo diga la validación de esa semana.
 

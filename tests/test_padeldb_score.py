@@ -166,3 +166,41 @@ def test_torneo_en_curso_entra_si_padelapi_no_lo_trae():
     nuevos = s.faltan_en_padelapi(stats, padelapi)
     assert [m["partido_id"] for m in nuevos] == ["PP-2"]
     assert nuevos[0]["torneo_nivel_padelapi"] == "finals"
+
+
+def _fila_stats_rk(pid, fecha, equipo, ids, gana, juegos, ranking):
+    return {"partido_id": pid, "fecha": fecha, "equipo": equipo, "bloque": "partido", "torneo_slug": "x-p1",
+            "jugador_1_id": ids[0], "jugador_2_id": ids[1], "gana": gana, "juegos_por_set": juegos,
+            "ranking_pareja": ranking}
+
+
+def test_ranking_del_momento_se_cruza_con_padelapi_y_se_valida():
+    # el mismo partido en las stats de Premier Padel (equipos al revés y un día después) trae el ranking
+    stats = [_fila_stats_rk("PP2-1", "2026-03-21", 1, ("c", "d"), True, [6, 6], 3.0),
+             _fila_stats_rk("PP2-1", "2026-03-21", 2, ("a", "b"), False, [4, 4], 9.5)]
+    ps = [partido(n, ("a", "b"), ("c", "d")) for n in range(1, 7)]
+    ps.append(partido(7, ("a", "b"), ("c", "d"), gana1=False))
+    ps[-1]["fecha"] = "2026-03-20"  # lejos de los otros seis (03-02 a 03-07)
+    assert s.con_ranking_del_momento(ps, stats) == 1
+    assert (ps[-1]["ranking_equipo_1"], ps[-1]["ranking_equipo_2"]) == (9.5, 3.0)
+    _, pred = s.calcular(ps, {})
+    assert pred[-1]["ranking_acierta"] is True  # c/d tenía mejor ranking y ganó
+    v = s.validacion(pred, date(2026, 4, 30))["temporada"]
+    assert v["partidos_con_ranking"] == 1 and v["acierto_ranking_pct"] == 100.0 and v["acierto_score_con_ranking_pct"] == 0.0
+
+
+def test_stats_guardan_el_ranking_de_cada_pareja():
+    from transform.build_fact_partido_stats import filas_de_partido
+
+    class Cruce:
+        def buscar(self, nombre, apellido, sexo):
+            return "J" + apellido
+
+    eq = lambda n, a, b: {"team_no": n, "players": [{"first_name": "x", "last_name": a}, {"first_name": "y", "last_name": b}],  # noqa: E731
+                          "score": {"set1": 6, "set2": 6}}
+    item = {"match": {"match_id": 1, "draw_type": "MD", "date": "2026-03-01", "round_name": "QF", "winner_id": "1",
+                      "teams": [eq(1, "A", "B"), eq(2, "C", "D")]},
+            "stats": {"players": [[{"doubles_rank": 2}, {"doubles_rank": 5}], [{"doubles_rank": 10}, {"doubles_rank": 0}]]}}
+    filas = filas_de_partido(item, "x-p1", Cruce(), [])
+    assert filas[0]["ranking_pareja"] == 3.5 and filas[0]["ranking_jugadores"] == [2, 5]
+    assert filas[1]["ranking_pareja"] is None  # un jugador sin ranking: no hay media

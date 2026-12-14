@@ -174,6 +174,31 @@ def faltan_en_padelapi(stats: list[dict], partidos: list[dict]) -> list[dict]:
     return out
 
 
+def con_ranking_del_momento(partidos: list[dict], stats: list[dict]) -> int:
+    """Pone a cada partido de padelapi el ranking oficial de sus parejas en ese momento
+    (media del doubles_rank de Premier Padel), buscando el mismo partido en las stats:
+    mismas dos parejas con un día de margen. Solo para validar contra el ranking en
+    todos los partidos de Premier Padel, no solo en los que tienen semilla (14/12/2026)."""
+    indice: dict[tuple[frozenset, frozenset], list[tuple[date, float, float]]] = defaultdict(list)
+    for m in partidos_desde_stats(stats):
+        r1, r2 = m.get("ranking_equipo_1"), m.get("ranking_equipo_2")
+        if r1 and r2:
+            a, b = frozenset(x for x, _ in _equipo(m, 1)), frozenset(x for x, _ in _equipo(m, 2))
+            indice[(a, b)].append((date.fromisoformat(m["fecha"]), r1, r2))
+            indice[(b, a)].append((date.fromisoformat(m["fecha"]), r2, r1))
+    n = 0
+    for m in partidos:
+        if m.get("ranking_equipo_1"):
+            continue
+        a, b = frozenset(x for x, _ in _equipo(m, 1)), frozenset(x for x, _ in _equipo(m, 2))
+        d = date.fromisoformat(m["fecha"])
+        cands = [c for c in indice.get((a, b), []) if abs((c[0] - d).days) <= 1]
+        if cands:
+            _, m["ranking_equipo_1"], m["ranking_equipo_2"] = min(cands, key=lambda c: abs((c[0] - d).days))
+            n += 1
+    return n
+
+
 def partidos_desde_stats(filas: list[dict]) -> list[dict]:
     """Partidos en el formato de fact_partido a partir de fact_partido_stats (una fila por equipo)."""
     por_partido: dict[str, dict[int, dict]] = defaultdict(dict)
@@ -195,6 +220,7 @@ def partidos_desde_stats(filas: list[dict]) -> list[dict]:
             "ganador": "team_1" if eq[1]["gana"] else "team_2",
             "juegos_equipo_1": j1, "juegos_equipo_2": j2,
             "semilla_equipo_1": eq[1].get("semilla"), "semilla_equipo_2": eq[2].get("semilla"),
+            "ranking_equipo_1": eq[1].get("ranking_pareja"), "ranking_equipo_2": eq[2].get("ranking_pareja"),
         })
     return out
 
@@ -247,9 +273,12 @@ def calcular(partidos: list[dict], puntos: dict, desde_validacion: str | None = 
         if (desde_validacion is None or m["fecha"] >= desde_validacion) and min(
                 len(hist[x]) for x in ids_a + ids_b) >= MIN_PARTIDOS_PREDICCION:
             s1, s2 = m.get("semilla_equipo_1"), m.get("semilla_equipo_2")
+            r1, r2 = m.get("ranking_equipo_1"), m.get("ranking_equipo_2")
             predicciones.append({
                 "fecha": m["fecha"], "prob_equipo_1": ea, "gana_equipo_1": gana_a,
                 "semilla_acierta": (s1 < s2) == gana_a if (s1 and s2) else None,
+                # ranking oficial del momento (media de la pareja); con empate no hay favorito
+                "ranking_acierta": (r1 < r2) == gana_a if (r1 and r2 and r1 != r2) else None,
             })
 
         registro.append({"fecha": m["fecha"], "a": frozenset(ids_a), "b": frozenset(ids_b), "ea": ea,
@@ -411,6 +440,7 @@ def validacion(predicciones: list[dict], hoy: date) -> dict[str, Any]:
         if not ps:
             return {"partidos": 0}
         con_semilla = [p for p in ps if p["semilla_acierta"] is not None]
+        con_ranking = [p for p in ps if p.get("ranking_acierta") is not None]
         acierta = lambda p: (p["prob_equipo_1"] > 0.5) == p["gana_equipo_1"]  # noqa: E731
         return {
             "partidos": len(ps),
@@ -419,6 +449,9 @@ def validacion(predicciones: list[dict], hoy: date) -> dict[str, Any]:
             "partidos_con_semilla": len(con_semilla),
             "acierto_score_con_semilla_pct": round(100 * sum(map(acierta, con_semilla)) / len(con_semilla), 1) if con_semilla else None,
             "acierto_semilla_pct": round(100 * sum(p["semilla_acierta"] for p in con_semilla) / len(con_semilla), 1) if con_semilla else None,
+            "partidos_con_ranking": len(con_ranking),
+            "acierto_score_con_ranking_pct": round(100 * sum(map(acierta, con_ranking)) / len(con_ranking), 1) if con_ranking else None,
+            "acierto_ranking_pct": round(100 * sum(p["ranking_acierta"] for p in con_ranking) / len(con_ranking), 1) if con_ranking else None,
         }
     limite = (hoy - timedelta(days=56)).isoformat()
     return {
@@ -504,6 +537,7 @@ def estado_actual() -> tuple[dict, list[dict], str, list[dict]]:
     stats = json.loads(FACT_STATS.read_text(encoding="utf-8")) if FACT_STATS.exists() else []
     puntos = _puntos_por_equipo(stats)
     en_curso = faltan_en_padelapi(stats, partidos)  # torneo en curso: Premier Padel va un día por detrás, padelapi varios
+    con_ranking_del_momento(partidos, stats)
     partidos = partidos + en_curso
     if FACT_HISTORICO.exists():  # padelapi: solo sirve si trae ganador (plan de pago)
         partidos = json.loads(FACT_HISTORICO.read_text(encoding="utf-8")) + partidos
@@ -551,7 +585,8 @@ def build(hoy: date | None = None) -> Path:
         print(f"  {sexo}: " + ", ".join(f"{r['jugador_nombre']} {r['score']}" for r in top))
     t = val["temporada"]
     print(f"  validación: acierta {t.get('acierto_score_pct')}% ({t['partidos']} partidos); con semilla: "
-          f"Score {t.get('acierto_score_con_semilla_pct')}% vs semilla {t.get('acierto_semilla_pct')}%")
+          f"Score {t.get('acierto_score_con_semilla_pct')}% vs semilla {t.get('acierto_semilla_pct')}%; "
+          f"con ranking del momento ({t.get('partidos_con_ranking')}): Score {t.get('acierto_score_con_ranking_pct')}% vs ranking {t.get('acierto_ranking_pct')}%")
     vp = val["prediccion_con_f2f"]
     if vp.get("todos"):
         print(f"  predicción con F2F: {vp['todos']['acierto_prediccion_pct']}% (Score solo {vp['todos']['acierto_score_pct']}%); "
