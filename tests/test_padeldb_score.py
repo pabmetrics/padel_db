@@ -187,6 +187,10 @@ def test_ranking_del_momento_se_cruza_con_padelapi_y_se_valida():
     assert pred[-1]["ranking_acierta"] is True  # c/d tenía mejor ranking y ganó
     v = s.validacion(pred, date(2026, 4, 30))["temporada"]
     assert v["partidos_con_ranking"] == 1 and v["acierto_ranking_pct"] == 100.0 and v["acierto_score_con_ranking_pct"] == 0.0
+    est, _ = s.calcular(ps, {})
+    vp = s.validacion_prediccion(est["__registro__"], "2026-01-01", date(2026, 4, 30))
+    assert vp["con_ranking"]["partidos"] == 1 and vp["con_ranking"]["acierto_ranking_pct"] == 100.0
+    assert vp["con_ranking_ultimas_8_semanas"]["partidos"] == 1
 
 
 def test_stats_guardan_el_ranking_de_cada_pareja():

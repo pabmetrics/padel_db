@@ -283,6 +283,7 @@ def calcular(partidos: list[dict], puntos: dict, desde_validacion: str | None = 
 
         registro.append({"fecha": m["fecha"], "a": frozenset(ids_a), "b": frozenset(ids_b), "ea": ea,
                          "gana_a": gana_a, "semillas": (m.get("semilla_equipo_1"), m.get("semilla_equipo_2")),
+                         "rankings": (m.get("ranking_equipo_1"), m.get("ranking_equipo_2")),
                          "validable": min(len(hist[x]) for x in ids_a + ids_b) >= MIN_PARTIDOS_PREDICCION})
         pts = puntos.get((m["fecha"], frozenset(ids_a)))
         if pts and pts[1]:
@@ -360,7 +361,7 @@ def recorrer_f2f(registro: list[dict]) -> tuple[list[tuple[float, int]], dict]:
     return previos, cruces
 
 
-def validacion_prediccion(registro: list[dict], desde: str) -> dict[str, Any]:
+def validacion_prediccion(registro: list[dict], desde: str, hoy: date | None = None) -> dict[str, Any]:
     previos, _ = recorrer_f2f(registro)
     filas = [(r, f) for r, f in zip(registro, previos) if r["validable"] and r["fecha"] >= desde]
     if not filas:
@@ -378,7 +379,19 @@ def validacion_prediccion(registro: list[dict], desde: str) -> dict[str, Any]:
             "brier_prediccion": round(sum((p - g) ** 2 for p, g in zip(p1, y)) / n, 4),
             "brier_score": round(sum((p - g) ** 2 for p, g in zip(p0, y)) / n, 4),
         }
+    def contra_ranking(sub):
+        # partidos con ranking oficial del momento y favorita clara (sin empate de ranking medio)
+        sub = [(r, f) for r, f in sub if r.get("rankings") and all(r["rankings"]) and r["rankings"][0] != r["rankings"][1]]
+        if not sub:
+            return {"partidos": 0}
+        out = medir(sub)
+        out["acierto_ranking_pct"] = round(100 * sum((r["rankings"][0] < r["rankings"][1]) == r["gana_a"] for r, _ in sub) / len(sub), 1)
+        return out
+
+    limite = (hoy - timedelta(days=56)).isoformat() if hoy else None
     return {"todos": medir(filas), "cruces_repetidos": medir([(r, f) for r, f in filas if f[1] > 0]),
+            "con_ranking": contra_ranking(filas),
+            "con_ranking_ultimas_8_semanas": contra_ranking([(r, f) for r, f in filas if limite and r["fecha"] >= limite]),
             "parametros": {"vida_dias": F2F_VIDA_DIAS, "prior": F2F_PRIOR, "beta": F2F_BETA,
                            "factor_confianza": FACTOR_CONFIANZA}}
 
@@ -572,7 +585,7 @@ def build(hoy: date | None = None) -> Path:
     (pred_dir / "data.json").write_text(json.dumps(pred, indent=2, ensure_ascii=False), encoding="utf-8")
 
     val = validacion(predicciones, hoy)
-    val["prediccion_con_f2f"] = validacion_prediccion(estado["__registro__"], desde_temporada)
+    val["prediccion_con_f2f"] = validacion_prediccion(estado["__registro__"], desde_temporada, hoy)
     val_dir = GOLD_VALIDACION / f"fecha_dato={hoy.isoformat()}"
     val_dir.mkdir(parents=True, exist_ok=True)
     (val_dir / "data.json").write_text(json.dumps(val, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -591,6 +604,9 @@ def build(hoy: date | None = None) -> Path:
     if vp.get("todos"):
         print(f"  predicción con F2F: {vp['todos']['acierto_prediccion_pct']}% (Score solo {vp['todos']['acierto_score_pct']}%); "
               f"cruces repetidos {vp['cruces_repetidos'].get('acierto_prediccion_pct')}% vs {vp['cruces_repetidos'].get('acierto_score_pct')}%")
+        for clave in ("con_ranking", "con_ranking_ultimas_8_semanas"):
+            c = vp.get(clave) or {}
+            print(f"  {clave} ({c.get('partidos')}): predicción {c.get('acierto_prediccion_pct')}% · Score {c.get('acierto_score_pct')}% · ranking {c.get('acierto_ranking_pct')}%")
     print(f"-> {out_file.relative_to(REPO_ROOT)}")
     return out_file
 

@@ -98,14 +98,14 @@ que `fact_partido_stats` guarda `ranking_pareja` (media de los dos) y
 ±1 día). Favorita = la pareja con mejor ranking medio; con empate, no cuenta.
 Gold: `partidos_con_ranking`, `acierto_score_con_ranking_pct`, `acierto_ranking_pct`.
 
-| 14/12/2026 | Partidos | Score | Ranking del momento |
-|---|---|---|---|
-| Temporada 2026 | 977 | 77,5% | 77,9% |
-| Últimas 8 semanas | 189 | 72,0% | 75,7% |
+| 14/12/2026 | Partidos | Predicción (Score + F2F) | Score solo | Ranking del momento |
+|---|---|---|---|---|
+| Temporada 2026 | 977 | 77,7% | 77,5% | 77,9% |
+| Últimas 8 semanas | 189 | 75,7% | 72,0% | 75,7% |
 
-Con más partidos que la semilla, el ranking va a la par del Score en la
-temporada y por delante en las últimas 8 semanas: no hay base para decir que el
-Score acierta más que el ranking. Lo que aporta el Score es la probabilidad
+(`prediccion_con_f2f.con_ranking` y `con_ranking_ultimas_8_semanas` en gold.)
+Con más partidos que la semilla, la predicción empata con el ranking y el Score
+solo va algo por detrás: no hay base para decir que aciertan más que el ranking. Lo que aporta el Score es la probabilidad
 (cuánto de favorita), los partidos sin ranking (FIP, qualys) y el Momentum.
 
 **Regla editorial:** no se dice que el Score «predice mejor que el ranking»
