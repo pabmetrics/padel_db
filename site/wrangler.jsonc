@@ -20,7 +20,9 @@
   // Límites por IP de /api/porra (worker/porra.js): guardados por minuto y altas nuevas por minuto.
   "ratelimits": [
     { "name": "PORRA_LIMITE", "namespace_id": "1001", "simple": { "limit": 20, "period": 60 } },
-    { "name": "PORRA_ALTAS", "namespace_id": "1002", "simple": { "limit": 3, "period": 60 } }
+    { "name": "PORRA_ALTAS", "namespace_id": "1002", "simple": { "limit": 3, "period": 60 } },
+    { "name": "FANTASY_LIMITE", "namespace_id": "1003", "simple": { "limit": 30, "period": 60 } },
+    { "name": "FANTASY_ALTAS", "namespace_id": "1004", "simple": { "limit": 3, "period": 60 } }
   ],
   "keep_vars": true,
   "observability": { "enabled": true }
