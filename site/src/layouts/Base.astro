@@ -39,6 +39,7 @@ const canonica = new URL(ruta, Astro.site).href;
     {/* En Hostinger (docs/hostinger.md) Cloudflare ya no inyecta la analítica: el despliegue pasa el token. */}
     {import.meta.env.PUBLIC_CF_BEACON && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: import.meta.env.PUBLIC_CF_BEACON })}></script>}
     <link rel="preload" href="/fonts/SpaceGrotesk-Medium.ttf" as="font" type="font/ttf" crossorigin />
+    <slot name="head" />
   </head>
   <body class={minimo ? undefined : 'con-lateral'}>
     <header class={minimo ? 'site-header' : 'site-header lateral'} id="cabecera">
@@ -97,6 +98,7 @@ const canonica = new URL(ruta, Astro.site).href;
               Datos de Premier Padel, FIP y Padel API; PadelDB Score y predicciones, elaboración propia.
               <div>
                 <a href="/como-funciona/">Cómo funciona</a> ·
+                <a href="/datos/">Datos abiertos</a> ·
                 <a href="https://x.com/padeldb_">X @padeldb_</a> ·
                 <a href="https://www.instagram.com/padel.db/">Instagram @padel.db</a>
               </div>

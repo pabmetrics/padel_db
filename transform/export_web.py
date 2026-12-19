@@ -14,6 +14,9 @@ lee en el build (`site/src/lib/datos.js`):
   No se enlaza desde ningún menú y `_headers` (`X-Robots-Tag: noindex`) la
   deja fuera de los buscadores. `robots.txt` no la bloquea a propósito: el
   fetcher de Cowork respeta robots.txt y no podría leerla.
+- `llms.txt`: guía en Markdown para asistentes de IA (formato llmstxt.org):
+  qué es PadelDB, sus páginas y cada tabla con columnas, fecha y enlace de
+  descarga. Sale del catálogo, así que se actualiza sola cada día.
 - `fonts/` y `brand/`: copia de las fuentes y del logo del repo, para que el
   build de Cloudflare Pages no dependa de nada fuera de `site/`.
 
@@ -141,6 +144,64 @@ def export_gold() -> None:
     (DATOS / "catalogo.json").write_text(json.dumps(catalogo, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+PAGINAS_LLMS: list[tuple[str, str, str]] = [
+    ("/score/", "PadelDB Score", "Nivel de cada jugador y jugadora del circuito profesional según el PadelDB Score (rating propio tipo Elo), con su puesto en el ranking oficial y su momentum."),
+    ("/predicciones/", "Predicciones", "Probabilidad de victoria de cada cruce entre las mejores parejas, según el Score y el cara a cara reciente."),
+    ("/simulador/", "Simulador", "Arma dos parejas con cualquier jugador del circuito y mira quién ganaría según el Score."),
+    ("/insignias/", "Insignias", "Rankings de la temporada: saque, resto, remontadas, terceros sets, rachas."),
+    ("/como-funciona/", "Cómo funciona", "Cómo se calculan el Score y las predicciones, cuánto aciertan y sus límites."),
+    ("/datos/", "Datos abiertos", "Todas las tablas en CSV y JSON, con licencia CC BY 4.0."),
+]
+
+
+def _columnas(filas: list[dict[str, Any]]) -> list[str]:
+    vistas: dict[str, None] = {}
+    for fila in filas[:200]:
+        for k in fila:
+            vistas.setdefault(k, None)
+    return list(vistas)
+
+
+def export_llms() -> None:
+    """`llms.txt` a partir de `datos/catalogo.json`: lo que un asistente de IA
+    necesita para responder con datos de PadelDB y citarlos bien."""
+    catalogo = json.loads((DATOS / "catalogo.json").read_text(encoding="utf-8"))
+    lineas = [
+        "# PadelDB",
+        "",
+        "> Base de datos abierta del pádel profesional (Premier Padel y FIP): ranking, resultados, "
+        "PadelDB Score (rating propio partido a partido), predicciones, parejas, ganancias, y datos de "
+        "mercado y territorio del pádel en España. Se actualiza a diario. Datos en CSV y JSON con licencia CC BY 4.0.",
+        "",
+        "Cómo citar: «Fuente: PadelDB (padeldb.es)», y la fuente original que indica cada tabla. "
+        "Las tablas solo contienen filas que han pasado el control de calidad; cada una lleva la fecha del dato. "
+        "Los nombres de jugadores siguen la grafía de Premier Padel. En los CSV, las listas anidadas solo están en el JSON.",
+        "",
+        "## Páginas",
+        "",
+    ]
+    lineas += [f"- [{t}]({BASE_URL}{ruta}): {d}" for ruta, t, d in PAGINAS_LLMS]
+    lineas += ["", "## Datos", ""]
+    for t in catalogo:
+        filas = json.loads((DATOS / f"{t['tabla']}.json").read_text(encoding="utf-8"))
+        url = f"{BASE_URL}{t['csv'] or t['json']}"
+        fuentes = " · ".join(t["fuentes"]) or "elaboración propia"
+        extra = f" (también en JSON: {BASE_URL}{t['json']})" if t["csv"] else ""
+        lineas.append(
+            f"- [{t['titulo']}]({url}): {t['descripcion']} Datos a {t['fecha_dato']}, {t['filas']} filas{extra}. "
+            f"Columnas: {', '.join(_columnas(filas))}. Fuente: {fuentes}."
+        )
+    lineas += [
+        "",
+        "## Optional",
+        "",
+        f"- [Catálogo en JSON]({BASE_URL}/datos/catalogo.json): las mismas tablas con fecha, filas, fuentes y enlaces, en formato máquina.",
+        "",
+    ]
+    (SITE_PUBLIC / "llms.txt").write_text("\n".join(lineas), encoding="utf-8")
+    print(f"  llms.txt: {len(catalogo)} tablas")
+
+
 def export_charts() -> None:
     """El gráfico más reciente de cada nombre de fichero (los nombres no
     llevan fecha, así que la web puede referenciarlos sin listar nada)."""
@@ -217,6 +278,7 @@ def main() -> None:
     print("Gold:")
     export_gold()
     export_validacion()
+    export_llms()
     print("Gráficos:")
     export_charts()
     print("Cola:")
