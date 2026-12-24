@@ -46,6 +46,8 @@ NIVEL_PADELAPI_A_CATEGORIA = {
     "fip_finals": ("FIP Tour", "FIP Finals"),
 }
 
+PRIMERA_TABLA = 2026  # primera temporada con tabla en data/manual/
+
 RONDA_ORDEN = {"Round of 64": 0, "Round of 32": 1, "Round of 16": 2, "Quarter": 3, "Semifinals": 4, "Finals": 5}
 RONDA_CODIGO = {"Round of 64": "R64", "Round of 32": "R32", "Round of 16": "R16", "Quarter": "QF", "Semifinals": "SF"}
 
@@ -56,12 +58,31 @@ def _pareja_key(a: dict[str, Any] | None, b: dict[str, Any] | None) -> tuple[str
     return tuple(sorted((a["jugador_id"], b["jugador_id"])))
 
 
+def puntos_de(
+    tabla: dict[tuple[str, str, str], dict[int, int]], circuito: str, categoria: str, ronda: str, temporada: int
+) -> tuple[int | None, int | None]:
+    """(puntos, temporada de la tabla usada). Si esa temporada no tiene la fila
+    (en 2027 solo se han publicado Major, P1 y P2), vale la última anterior,
+    nunca una posterior. Los resultados previos a 2026 usan la de 2026."""
+
+    por_temporada = tabla.get((circuito, categoria, ronda))
+    if not por_temporada:
+        return None, None
+    anteriores = [t for t in por_temporada if t <= max(temporada, PRIMERA_TABLA)]
+    if not anteriores:
+        return None, None
+    usada = max(anteriores)
+    return por_temporada[usada], usada
+
+
 def build() -> Path:
     partidos = json.loads(FACT_PARTIDO.read_text(encoding="utf-8"))
     if FACT_PARTIDO_INCOMPLETO.exists():
         partidos += json.loads(FACT_PARTIDO_INCOMPLETO.read_text(encoding="utf-8"))
     puntos_tabla = json.loads(DIM_PUNTOS.read_text(encoding="utf-8"))
-    puntos_por_clave = {(p["circuito"], p["categoria"], p["ronda"]): p["puntos"] for p in puntos_tabla}
+    puntos_por_clave: dict[tuple[str, str, str], dict[int, int]] = {}
+    for p in puntos_tabla:
+        puntos_por_clave.setdefault((p["circuito"], p["categoria"], p["ronda"]), {})[p["temporada"]] = p["puntos"]
 
     dim_dir = REPO_ROOT / "silver" / "dim_jugador"
     dt_dirs = sorted((p for p in dim_dir.glob("dt=*") if p.is_dir()), key=lambda p: p.name)
@@ -186,6 +207,7 @@ def build() -> Path:
         else:
             ronda_alcanzada = RONDA_CODIGO[datos["ronda"]]
 
+        temporada_tabla = None
         mapeo = NIVEL_PADELAPI_A_CATEGORIA.get(datos["torneo_nivel_padelapi"])
         if mapeo is None:
             if datos["torneo_nivel_padelapi"]:
@@ -193,7 +215,9 @@ def build() -> Path:
             circuito = categoria = puntos = None
         else:
             circuito, categoria = mapeo
-            puntos = puntos_por_clave.get((circuito, categoria, ronda_alcanzada))
+            puntos, temporada_tabla = puntos_de(
+                puntos_por_clave, circuito, categoria, ronda_alcanzada, int(datos["fecha"][:4])
+            )
 
         rows.append(
             {
@@ -210,7 +234,7 @@ def build() -> Path:
                 "puntos_ganados": puntos,
                 "fecha": datos["fecha"],
                 "fuente_resultado": "padelearnings_respaldo" if "_ronda_alternativa" in datos else "padelapi",
-                "fuente_txt": "padelapi.org + FIP Ranking Point Table 2026 · elaboración propia",
+                "fuente_txt": f"padelapi.org + FIP Ranking Point Table {temporada_tabla or 2026} · elaboración propia",
             }
         )
 

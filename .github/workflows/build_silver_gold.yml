@@ -41,7 +41,7 @@ jobs:
       - name: Silver — dim_pareja (SCD2, desde fact_partido)
         run: python transform/build_dim_pareja.py
 
-      - name: Silver — dim_puntos_categoria (data/manual/puntos_prize_2026.csv)
+      - name: Silver — dim_puntos_categoria (data/manual/puntos_prize_AAAA.csv)
         run: python transform/build_dim_puntos_categoria.py
 
       - name: Ingesta resultados de respaldo — Premier Padel (padelearnings.com)
