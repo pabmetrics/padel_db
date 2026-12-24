@@ -13,6 +13,11 @@ on:
         description: "Último día (AAAA-MM-DD)"
         default: "2025-12-31"
 
+# Los parámetros van por variable de entorno, nunca interpolados en el comando.
+env:
+  DESDE: ${{ github.event.inputs.desde }}
+  HASTA: ${{ github.event.inputs.hasta }}
+
 jobs:
   ingest_padelapi_historico:
     runs-on: ubuntu-latest
@@ -32,7 +37,7 @@ jobs:
       - name: Partidos de temporadas pasadas (F2)
         env:
           PADEL_API_TOKEN: ${{ secrets.PADEL_API_TOKEN }}
-        run: python -m ingest.padelapi.matches --historico "${{ github.event.inputs.desde }}" "${{ github.event.inputs.hasta }}"
+        run: python -m ingest.padelapi.matches --historico "$DESDE" "$HASTA"
 
       - name: Silver — fact_partido_historico
         run: python transform/build_fact_partido.py --historico
@@ -41,7 +46,7 @@ jobs:
       # el resultado y los puntos de temporadas pasadas salen de Premier Padel (API pública).
       - name: Premier Padel — temporada pasada (marcador y estadísticas)
         run: |
-          anio=$(echo "${{ github.event.inputs.desde }}" | cut -c1-4)
+          anio=$(echo "$DESDE" | cut -c1-4)
           python -m ingest.premierpadel.match_stats --anio "$anio"
 
       - name: Silver — fact_partido_stats_historico
@@ -55,7 +60,7 @@ jobs:
           git config user.name "padeldb-bot"
           git config user.email "actions@users.noreply.github.com"
           git add bronze/padelapi/matches_historico bronze/premierpadel/match_stats_historico silver/fact_partido_historico silver/fact_partido_stats_historico gold/padeldb_score gold/padeldb_score_parejas gold/padeldb_prediccion gold/padeldb_score_validacion
-          git diff --cached --quiet || git commit -m "ingest_padelapi_historico: ${{ github.event.inputs.desde }}..${{ github.event.inputs.hasta }}"
+          git diff --cached --quiet || git commit -m "ingest_padelapi_historico: $DESDE..$HASTA"
           for intento in 1 2 3 4 5; do
             git push && break
             echo "push rechazado, reintento con rebase ($intento/5)..."

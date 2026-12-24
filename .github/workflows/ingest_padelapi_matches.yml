@@ -29,7 +29,8 @@ jobs:
       - name: Ingesta de partidos por torneo reciente (F2)
         env:
           PADEL_API_TOKEN: ${{ secrets.PADEL_API_TOKEN }}
-        run: python -m ingest.padelapi.matches --days-back "${{ github.event.inputs.days_back || '14' }}"
+          DIAS: ${{ github.event.inputs.days_back || '14' }}
+        run: python -m ingest.padelapi.matches --days-back "$DIAS"
 
       - name: Commit del nuevo snapshot
         run: |

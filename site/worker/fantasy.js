@@ -12,9 +12,15 @@
 //   POST /api/fantasy/alinear  {torneo, circuito, jugadores, capitan}
 //   GET  /api/fantasy/clasificacion               → {general, jornadas}
 
+import { ipCliente } from './ip.js';
+
 export const REGLAS = { saldoInicial: 40, saldoMinimo: -10, plantillaMax: 6, titulares: 4, capitan: 1.5 };
 const ALFABETO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // sin 0/O ni 1/I
 const CACHE_S = 300;
+// Se compra o vende solo si en ese momento se cumple la condición (en la misma transacción
+// de D1): dos peticiones a la vez no pueden vender dos veces el mismo jugador ni saltarse
+// el saldo mínimo o el máximo de plantilla.
+const TIENE = 'EXISTS (SELECT 1 FROM plantilla WHERE uid = ? AND jugador = ?)';
 
 function respuesta(estado, cuerpo) {
   return new Response(JSON.stringify(cuerpo), {
@@ -127,6 +133,14 @@ async function plantillaDe(env, uid) {
   return r.results;
 }
 
+// Límites por IP (bindings de Rate Limiting en wrangler.jsonc). Sin binding no limita.
+async function dentroDelLimite(limite, request, env) {
+  const ip = await ipCliente(request, env);
+  if (!limite?.limit || !ip) return true;
+  try { return (await limite.limit({ key: ip })).success; } catch { return true; }
+}
+const demasiados = () => respuesta(429, { error: 'Demasiados intentos, espera un minuto' });
+
 async function leerCuerpo(request) {
   const t = await request.text();
   if (t.length > 4096) return null;
@@ -166,6 +180,7 @@ export async function atenderFantasy(request, env, ctx) {
   }
 
   if (ruta === 'registro' && request.method === 'POST') {
+    if (!(await dentroDelLimite(env.FANTASY_ALTAS, request, env))) return demasiados();
     const c = await leerCuerpo(request);
     const alias = limpiarAlias(c?.alias);
     if (!alias) return error(400, 'El alias debe tener de 3 a 20 letras o números');
@@ -182,11 +197,13 @@ export async function atenderFantasy(request, env, ctx) {
   }
 
   if (ruta === 'entrar' && request.method === 'POST') {
+    if (!(await dentroDelLimite(env.FANTASY_LIMITE, request, env))) return demasiados();
     const c = await leerCuerpo(request);
     const u = await env.FANTASY_DB.prepare('SELECT alias FROM usuarios WHERE codigo_hash = ?').bind(await hashCodigo(c?.codigo)).first();
     return u ? respuesta(200, { alias: u.alias }) : error(404, 'Código no válido');
   }
 
+  if (!(await dentroDelLimite(env.FANTASY_LIMITE, request, env))) return demasiados();
   const u = await usuarioDe(request, env);
   if (!u) return error(401, 'Entra con tu código');
   const db = env.FANTASY_DB;
@@ -209,17 +226,24 @@ export async function atenderFantasy(request, env, ctx) {
     const motivo = puedeComprar({ saldo: u.saldo, plantilla, jugador: c?.jugador, precios, mercado });
     if (motivo) return error(400, motivo);
     const j = precios.jugadores[c.jugador];
+    let r;
     try {
-      await db.batch([
-        db.prepare('INSERT INTO plantilla (uid, jugador, circuito, precio_compra, desde) VALUES (?, ?, ?, ?, ?)').bind(u.uid, c.jugador, j.x, j.p, iso),
-        db.prepare('UPDATE usuarios SET saldo = saldo - ? WHERE uid = ?').bind(j.p, u.uid),
-        db.prepare("INSERT INTO movimientos (uid, tipo, jugador, precio, ts) VALUES (?, 'compra', ?, ?, ?)").bind(u.uid, c.jugador, j.p, iso),
+      r = await db.batch([
+        db.prepare(`INSERT INTO plantilla (uid, jugador, circuito, precio_compra, desde)
+          SELECT ?, ?, ?, ?, ? WHERE (SELECT saldo FROM usuarios WHERE uid = ?) - ? >= ?
+            AND (SELECT COUNT(*) FROM plantilla WHERE uid = ? AND circuito = ?) < ?`)
+          .bind(u.uid, c.jugador, j.x, j.p, iso, u.uid, j.p, REGLAS.saldoMinimo, u.uid, j.x, REGLAS.plantillaMax),
+        db.prepare(`UPDATE usuarios SET saldo = saldo - ? WHERE uid = ? AND ${TIENE}`).bind(j.p, u.uid, u.uid, c.jugador),
+        db.prepare(`INSERT INTO movimientos (uid, tipo, jugador, precio, ts) SELECT ?, 'compra', ?, ?, ? WHERE ${TIENE}`)
+          .bind(u.uid, c.jugador, j.p, iso, u.uid, c.jugador),
       ]);
     } catch (e) {
       if (String(e).includes('UNIQUE') || String(e).includes('PRIMARY')) return error(409, 'Ya lo tienes');
       throw e;
     }
-    return respuesta(200, { saldo: Math.round((u.saldo - j.p) * 10) / 10, plantilla: await plantillaDe(env, u.uid) });
+    if (!r[0].meta?.changes) return error(409, 'Tu saldo o tu plantilla han cambiado; recarga y vuelve a probar');
+    const yo = await db.prepare('SELECT saldo FROM usuarios WHERE uid = ?').bind(u.uid).first();
+    return respuesta(200, { saldo: Math.round(yo.saldo * 10) / 10, plantilla: await plantillaDe(env, u.uid) });
   }
 
   if (ruta === 'vender' && request.method === 'POST') {
@@ -242,13 +266,17 @@ export async function atenderFantasy(request, env, ctx) {
           .bind(JSON.stringify(js.filter((x) => x !== c.jugador)), a.capitan === c.jugador ? null : a.capitan, iso, u.uid, a.torneo, a.circuito));
       }
     }
-    await db.batch([
-      db.prepare('DELETE FROM plantilla WHERE uid = ? AND jugador = ?').bind(u.uid, c.jugador),
-      db.prepare('UPDATE usuarios SET saldo = saldo + ? WHERE uid = ?').bind(valor, u.uid),
-      db.prepare("INSERT INTO movimientos (uid, tipo, jugador, precio, ts) VALUES (?, 'venta', ?, ?, ?)").bind(u.uid, c.jugador, valor, iso),
+    // El borrado va el último: el abono y el movimiento solo cuentan si el jugador seguía en la plantilla.
+    const r = await db.batch([
+      db.prepare(`UPDATE usuarios SET saldo = saldo + ? WHERE uid = ? AND ${TIENE}`).bind(valor, u.uid, u.uid, c.jugador),
+      db.prepare(`INSERT INTO movimientos (uid, tipo, jugador, precio, ts) SELECT ?, 'venta', ?, ?, ? WHERE ${TIENE}`)
+        .bind(u.uid, c.jugador, valor, iso, u.uid, c.jugador),
       ...cambios,
+      db.prepare('DELETE FROM plantilla WHERE uid = ? AND jugador = ?').bind(u.uid, c.jugador),
     ]);
-    return respuesta(200, { saldo: Math.round((u.saldo + valor) * 10) / 10, plantilla: await plantillaDe(env, u.uid) });
+    if (!r[0].meta?.changes) return error(409, 'No lo tienes');
+    const yo = await db.prepare('SELECT saldo FROM usuarios WHERE uid = ?').bind(u.uid).first();
+    return respuesta(200, { saldo: Math.round(yo.saldo * 10) / 10, plantilla: await plantillaDe(env, u.uid) });
   }
 
   if (ruta === 'alinear' && request.method === 'POST') {
